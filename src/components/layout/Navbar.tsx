@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   Sparkles,
+  Settings as SettingsIcon,
 } from "lucide-react";
 
 // work on navbar
@@ -169,6 +170,14 @@ export const Navbar: React.FC = () => {
                       <UserIcon className="w-4 h-4 text-slate-400" />
                       My Profile
                     </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                    >
+                      <SettingsIcon className="w-4 h-4 text-slate-400" />
+                      Settings
+                    </Link>
 
                     <div className="border-t border-slate-100 my-1"></div>
 
@@ -251,6 +260,13 @@ export const Navbar: React.FC = () => {
                   <p className="text-xs font-semibold text-slate-900">{user.name}</p>
                   <p className="text-[11px] text-slate-500">{user.email}</p>
                 </div>
+                <Link
+                  href="/settings"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-md px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                >
+                  Settings
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="px-3 py-1.5 text-xs text-rose-600 bg-rose-50 rounded-md font-medium"
