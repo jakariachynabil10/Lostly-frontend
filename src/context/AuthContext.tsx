@@ -10,9 +10,13 @@ import {
   verifyEmail as verifyEmailApi,
   resendVerification,
 } from "../lib/auth-api";
+import { AccountStatus, TrustStatus, UserRole } from "../types";
 
 interface AuthContextType {
   user: User | null;
+  role: UserRole | null;
+  trustStatus: TrustStatus | null;
+  accountStatus: AccountStatus | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<RegisterResponse>;
@@ -119,6 +123,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider
       value={{
         user,
+        role: user?.role ?? null,
+        trustStatus: user?.trustStatus ?? null,
+        accountStatus: user?.accountStatus ?? null,
         loading,
         login,
         register,
@@ -141,3 +148,5 @@ export const useAuth = () => {
   }
   return context;
 };
+
+export const useRole = (): UserRole | null => useAuth().role;
