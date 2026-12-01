@@ -2,10 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../context/AuthContext";
 import { api } from "../../lib/api";
+import { TrustStatusBadge } from "../../components/trust/TrustStatusBadge";
+import { useOwnerTrustStatus } from "../../lib/trust-api";
 import {
   DashboardStats,
   ItemReport,
@@ -63,6 +66,31 @@ interface DisplayMatch {
   reportId?: string;
   factors?: MatchFactor[];
 }
+
+const fallbackMatches: DisplayMatch[] = [
+  {
+    id: "demo-match-1",
+    code: "N-7821",
+    itemName: "Leather Wallet",
+    type: "LOST",
+    location: "Central Park North",
+    timeAgo: "2 hours ago",
+    score: 94,
+    imageUrl:
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=300&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "demo-match-2",
+    code: "N-7019",
+    itemName: "Silver Keys",
+    type: "LOST",
+    location: "Starbucks 5th Ave",
+    timeAgo: "5 hours ago",
+    score: 81,
+    imageUrl:
+      "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=300&auto=format&fit=crop&q=80",
+  },
+];
 
 function formatTimeAgo(dateString?: string): string {
   if (!dateString) return "Recently";
@@ -123,6 +151,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, logout, loading: authLoading } = useAuth();
+  const trustStatusQuery = useOwnerTrustStatus(Boolean(user) && !authLoading);
 
   // Navigation & UI States
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -242,32 +271,6 @@ export default function DashboardPage() {
       showToast("Report deleted successfully.");
     },
   });
-
-  // Baseline Mockup Matches (shown if user has 0 matches so design is never empty)
-  const fallbackMatches: DisplayMatch[] = [
-    {
-      id: "demo-match-1",
-      code: "N-7821",
-      itemName: "Leather Wallet",
-      type: "LOST",
-      location: "Central Park North",
-      timeAgo: "2 hours ago",
-      score: 94,
-      imageUrl:
-        "https://images.unsplash.com/photo-1627123424574-724758594e93?w=300&auto=format&fit=crop&q=80",
-    },
-    {
-      id: "demo-match-2",
-      code: "N-7019",
-      itemName: "Silver Keys",
-      type: "LOST",
-      location: "Starbucks 5th Ave",
-      timeAgo: "5 hours ago",
-      score: 81,
-      imageUrl:
-        "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=300&auto=format&fit=crop&q=80",
-    },
-  ];
 
   // Dynamic Matches List
   const allMatches: DisplayMatch[] = useMemo(() => {
@@ -643,9 +646,12 @@ export default function DashboardPage() {
               >
                 <div className="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
                   {user?.profileImage ? (
-                    <img
+                    <Image
                       src={user.profileImage}
                       alt={fullName}
+                      width={32}
+                      height={32}
+                      unoptimized
                       className="w-full h-full object-cover"
                     />
                   ) : (
@@ -687,7 +693,7 @@ export default function DashboardPage() {
                     className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                    Trust Rating
+                    Trust Status
                   </button>
                   <div className="border-t border-slate-100 my-1" />
                   <button
@@ -729,9 +735,12 @@ export default function DashboardPage() {
             <div className="flex items-center gap-3.5">
               <div className="relative">
                 <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-800 ring-2 ring-slate-100 shrink-0">
-                  <img
+                  <Image
                     src={userAvatar}
                     alt={displayName}
+                    width={48}
+                    height={48}
+                    unoptimized
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -753,9 +762,11 @@ export default function DashboardPage() {
             </div>
 
             {/* Right: Security Status Card */}
-            <div
+            <button
+              type="button"
               onClick={() => setTrustModalOpen(true)}
-              className="flex items-center gap-4 bg-[#f3f4fd] hover:bg-[#eef0fc] border border-indigo-100/90 rounded-2xl px-5 py-3.5 transition-all cursor-pointer shadow-2xs self-start lg:self-auto"
+              aria-label="Open your trust status details"
+              className="flex items-center gap-4 bg-[#f3f4fd] hover:bg-[#eef0fc] border border-indigo-100/90 rounded-2xl px-5 py-3.5 transition-all cursor-pointer shadow-2xs self-start lg:self-auto text-left focus:outline-none focus:ring-2 focus:ring-indigo-600"
             >
               <div className="w-10 h-10 rounded-xl bg-[#4338ca] text-white flex items-center justify-center shrink-0 shadow-sm shadow-indigo-600/20">
                 <Shield className="w-5 h-5 text-white" />
@@ -763,23 +774,46 @@ export default function DashboardPage() {
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    Security Status
+                    Trust Status
                   </span>
-                  <span className="bg-[#4338ca] text-white text-[9px] font-semibold px-2 py-0.5 rounded-full">
-                    Verified
+                  <span className="border border-indigo-300 bg-white text-slate-800 text-[9px] font-semibold px-2 py-0.5 rounded-full">
+                    View details
                   </span>
                 </div>
-                <p className="text-xs font-bold text-slate-900">Elite Trust Rating</p>
-                <p className="text-[11px] text-slate-500">Your account is fully verified.</p>
+                <p className="max-w-xs text-xs font-semibold leading-5 text-slate-900">
+                  {trustStatusQuery.data?.message ||
+                    (trustStatusQuery.isError
+                      ? "Trust status is temporarily unavailable."
+                      : "Loading trust status...")}
+                </p>
               </div>
               <ArrowRight className="w-4 h-4 text-[#4338ca] ml-2 shrink-0" />
-            </div>
+            </button>
           </div>
 
+          <section
+            aria-labelledby="dashboard-trust-status-title"
+            className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"
+          >
+            <h2
+              id="dashboard-trust-status-title"
+              className="text-sm font-bold text-slate-900"
+            >
+              Trust Status
+            </h2>
+            <TrustStatusBadge
+              mode="owner"
+              status={trustStatusQuery.data}
+              isLoading={trustStatusQuery.isLoading}
+              isError={trustStatusQuery.isError}
+              onRetry={() => void trustStatusQuery.refetch()}
+            />
+          </section>
+
           {/* ======================================================= */}
-          {/* ROW 2: 6 STAT METRIC CARDS                              */}
+          {/* ROW 2: STAT METRIC CARDS                                */}
           {/* ======================================================= */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-5">
             {/* Card 1: Active Reports */}
             <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
@@ -828,23 +862,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Card 4: Trust Score */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between">
-                <ShieldCheck className="w-5 h-5 text-[#3b82f6]" />
-                <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
-                  Verified
-                </span>
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Trust Score</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">
-                  98%
-                </p>
-              </div>
-            </div>
-
-            {/* Card 5: Pending Claims */}
+            {/* Card 4: Pending Claims */}
             <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <Clock className="w-5 h-5 text-amber-500" />
@@ -860,7 +878,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Card 6: Successful Recoveries */}
+            {/* Card 5: Successful Recoveries */}
             <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
@@ -938,9 +956,12 @@ export default function DashboardPage() {
                             <div className="flex items-center gap-3.5">
                               {/* Thumbnail */}
                               <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/60 shrink-0">
-                                <img
+                                <Image
                                   src={item.imageUrl}
                                   alt={item.itemName}
+                                  width={64}
+                                  height={64}
+                                  unoptimized
                                   className="w-full h-full object-cover"
                                 />
                                 <span className="absolute top-1 left-1 bg-black/60 backdrop-blur-sm text-white text-[8px] font-mono px-1 py-0.5 rounded leading-none">
@@ -1049,9 +1070,12 @@ export default function DashboardPage() {
                         >
                           <div className="flex items-center gap-3.5">
                             {report.imageUrl ? (
-                              <img
+                              <Image
                                 src={report.imageUrl}
                                 alt={report.itemName}
+                                width={56}
+                                height={56}
+                                unoptimized
                                 className="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0"
                               />
                             ) : (
@@ -1487,9 +1511,12 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex items-center gap-4">
-              <img
+              <Image
                 src={selectedMatchModal.imageUrl}
                 alt={selectedMatchModal.itemName}
+                width={80}
+                height={80}
+                unoptimized
                 className="w-20 h-20 rounded-2xl object-cover border border-slate-200 shrink-0"
               />
               <div className="space-y-1">
@@ -1567,13 +1594,25 @@ export default function DashboardPage() {
       {/* Modal: Trust Settings Profile */}
       {trustModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-slide-up">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="trust-profile-dialog-title"
+            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-slide-up"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-indigo-600" />
-                <h3 className="text-base font-bold text-slate-900">Trust & Safety Profile</h3>
+                <h3
+                  id="trust-profile-dialog-title"
+                  className="text-base font-bold text-slate-900"
+                >
+                  Trust & Safety Profile
+                </h3>
               </div>
               <button
+                type="button"
+                aria-label="Close trust and safety profile"
                 onClick={() => setTrustModalOpen(false)}
                 className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 cursor-pointer"
               >
@@ -1581,11 +1620,17 @@ export default function DashboardPage() {
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs space-y-1">
-              <p className="font-bold text-indigo-900">Elite Trust Rating: 98%</p>
-              <p className="text-indigo-700 text-[11px] leading-relaxed">
-                Your trust rating gives your reports priority in algorithmic matching queues and fast-tracks recovery verification.
-              </p>
+            <div className="space-y-2">
+              <h4 className="text-xs font-semibold text-slate-700">
+                Your Trust Status
+              </h4>
+              <TrustStatusBadge
+                mode="owner"
+                status={trustStatusQuery.data}
+                isLoading={trustStatusQuery.isLoading}
+                isError={trustStatusQuery.isError}
+                onRetry={() => void trustStatusQuery.refetch()}
+              />
             </div>
 
             <div className="space-y-2 text-xs">
