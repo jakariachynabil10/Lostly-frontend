@@ -228,3 +228,22 @@ export interface VerificationAnswer {
   createdAt: string;
   updatedAt: string;
 }
+
+export type UserRole = "USER" | "MODERATOR" | "ADMIN";
+export type AccountStatus = "ACTIVE" | "SUSPENDED" | "BANNED" | "DEACTIVATED";
+export type TrustStatus = "GOOD" | "POTENTIAL_FRAUD" | "FRAUD";
+
+export interface TrustOwnerStatus {
+  status: TrustStatus;
+  message: string;
+}
+
+export interface TrustPublicBadge {
+  badge: "In good standing" | "Account under review" | "Account restricted";
+}
+
+export interface User {
+  role?: UserRole;
+  trustStatus?: TrustStatus;
+  accountStatus?: AccountStatus;
+}

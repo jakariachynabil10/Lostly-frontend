@@ -10,6 +10,7 @@ import { ClaimStatusBadge } from "../../../components/claims/ClaimStatusBadge";
 import { ClaimStatusTimeline } from "../../../components/claims/ClaimStatusTimeline";
 import { ClaimantClaimControls } from "../../../components/claims/ClaimantClaimControls";
 import { FinderClaimControls } from "../../../components/claims/FinderClaimControls";
+import { TrustSafetyClaimActions } from "../../../components/trust/TrustSafetyClaimActions";
 import { useAuth } from "../../../context/AuthContext";
 import { useClaim, useUpdateClaim } from "../../../lib/claims-api";
 
@@ -137,6 +138,13 @@ export default function ClaimRoomPage() {
         </div>
         <ClaimStatusTimeline status={claim.status} />
       </header>
+
+      <TrustSafetyClaimActions
+        claimId={claim.id}
+        otherUserId={
+          claim.userRole === "claimant" ? claim.finderId : claim.claimantId
+        }
+      />
 
       {!isTerminal && claim.userRole === "claimant" && (
         <ClaimantClaimControls

@@ -5,6 +5,7 @@ import {
   useSubmitVerificationAnswers,
   useUpdateClaim,
 } from "../../lib/claims-api";
+import { useAuth } from "../../context/AuthContext";
 import { ClaimStatus, VerificationQuestion } from "../../types";
 
 interface ClaimantClaimControlsProps {
@@ -18,6 +19,8 @@ export function ClaimantClaimControls({
   status,
   questions,
 }: ClaimantClaimControlsProps) {
+  const { trustStatus } = useAuth();
+  const isTrustRestricted = trustStatus === "FRAUD";
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [confirmCancel, setConfirmCancel] = useState(false);
   const submitMutation = useSubmitVerificationAnswers();
@@ -37,6 +40,7 @@ export function ClaimantClaimControls({
 
   const submitAnswers = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isTrustRestricted) return;
     const submission = openQuestions.map((question) => ({
       questionId: question.id,
       answer: (answers[question.id] || "").trim(),
@@ -71,6 +75,12 @@ export function ClaimantClaimControls({
         </p>
       ) : (
         <form onSubmit={submitAnswers} className="space-y-4">
+          {isTrustRestricted && canAnswer && (
+            <p id="answer-restriction-help" className="text-sm text-slate-700">
+              Your account cannot submit verification answers while this
+              restriction is in place.
+            </p>
+          )}
           {questions.map((question) => {
             const latest = question.answers[question.answers.length - 1];
             const canEdit =
@@ -99,7 +109,10 @@ export function ClaimantClaimControls({
                       maxLength={2000}
                       rows={3}
                       required
-                      disabled={busy}
+                      disabled={busy || isTrustRestricted}
+                      aria-describedby={
+                        isTrustRestricted ? "answer-restriction-help" : undefined
+                      }
                       aria-label={`Answer: ${question.question}`}
                       className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:bg-slate-50"
                     />
@@ -147,11 +160,15 @@ export function ClaimantClaimControls({
               type="submit"
               disabled={
                 busy ||
+                isTrustRestricted ||
                 openQuestions.some(
                   (question) =>
                     (answers[question.id] || "").trim().length === 0 ||
                     (answers[question.id] || "").trim().length > 2000,
                 )
+              }
+              aria-describedby={
+                isTrustRestricted ? "answer-restriction-help" : undefined
               }
               className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
             >

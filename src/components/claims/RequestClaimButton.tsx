@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { useCreateClaim } from "../../lib/claims-api";
+import { useAuth } from "../../context/AuthContext";
 import { ClaimSummary } from "../../types";
 import { ClaimStatusBadge } from "./ClaimStatusBadge";
 
@@ -24,6 +25,8 @@ export function RequestClaimButton({
   role,
 }: RequestClaimButtonProps) {
   const router = useRouter();
+  const { trustStatus } = useAuth();
+  const isTrustRestricted = trustStatus === "FRAUD";
   const [confirmOpen, setConfirmOpen] = useState(false);
   const createClaimMutation = useCreateClaim();
 
@@ -58,11 +61,18 @@ export function RequestClaimButton({
           createClaimMutation.reset();
           setConfirmOpen(true);
         }}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700"
+        disabled={isTrustRestricted || createClaimMutation.isPending}
+        aria-describedby={isTrustRestricted ? "claim-restriction-help" : undefined}
+        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <ShieldCheck className="h-3.5 w-3.5" />
         Request Claim
       </button>
+      {isTrustRestricted && (
+        <p id="claim-restriction-help" className="mt-2 text-xs text-slate-700">
+          Your account cannot request claims while this restriction is in place.
+        </p>
+      )}
 
       {confirmOpen && (
         <div

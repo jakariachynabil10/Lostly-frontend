@@ -3,10 +3,19 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Check, CheckCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Bell,
+  Check,
+  CheckCheck,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  ShieldAlert,
+} from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import {
   getNotifications,
+  getNotificationPresentation,
   getSafeNotificationPath,
   markAllNotificationsRead,
   markNotificationRead,
@@ -132,53 +141,64 @@ export default function NotificationsPage() {
         ) : (
           <>
             <div className="space-y-3">
-              {data.notifications.map((notification) => (
-                <article
-                  key={notification.id}
-                  className={`rounded-2xl border p-4 shadow-sm transition sm:p-5 ${
-                    notification.read
-                      ? "border-slate-200 bg-white"
-                      : "border-indigo-200 bg-indigo-50/60"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    {!notification.read && (
-                      <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-indigo-600" />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <button
-                        type="button"
-                        onClick={() => openNotification(notification.id, notification.link)}
-                        className="text-left"
-                      >
-                        <h2 className="text-sm font-semibold text-slate-900">
-                          {notification.title}
-                        </h2>
-                        <p className="mt-1 text-sm leading-5 text-slate-600">
-                          {notification.message}
+              {data.notifications.map((notification) => {
+                const presentation = getNotificationPresentation(notification);
+                const Icon =
+                  presentation.icon === "account"
+                    ? ShieldAlert
+                    : presentation.icon === "generic"
+                      ? Info
+                      : Bell;
+
+                return (
+                  <article
+                    key={notification.id}
+                    className={`rounded-2xl border p-4 shadow-sm transition sm:p-5 ${
+                      notification.read
+                        ? "border-slate-200 bg-white"
+                        : "border-indigo-200 bg-indigo-50/60"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      {!notification.read && (
+                        <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-indigo-600" />
+                      )}
+                      <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
+                      <div className="min-w-0 flex-1">
+                        <button
+                          type="button"
+                          onClick={() => openNotification(notification.id, notification.link)}
+                          className="text-left"
+                        >
+                          <h2 className="text-sm font-semibold text-slate-900">
+                            {presentation.title}
+                          </h2>
+                          <p className="mt-1 text-sm leading-5 text-slate-600">
+                            {presentation.message}
+                          </p>
+                        </button>
+                        <p className="mt-2 text-xs text-slate-500">
+                          {new Date(notification.createdAt).toLocaleString()}
                         </p>
-                      </button>
-                      <p className="mt-2 text-xs text-slate-400">
-                        {new Date(notification.createdAt).toLocaleString()}
-                      </p>
+                      </div>
+                      {!notification.read && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActionError(null);
+                            markReadMutation.mutate(notification.id);
+                          }}
+                          disabled={markReadMutation.isPending}
+                          aria-label={`Mark ${presentation.title} as read`}
+                          className="shrink-0 rounded-lg p-2 text-indigo-700 transition hover:bg-white disabled:opacity-50"
+                        >
+                          <Check className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
-                    {!notification.read && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActionError(null);
-                          markReadMutation.mutate(notification.id);
-                        }}
-                        disabled={markReadMutation.isPending}
-                        aria-label={`Mark ${notification.title} as read`}
-                        className="shrink-0 rounded-lg p-2 text-indigo-600 transition hover:bg-white hover:text-indigo-700 disabled:opacity-50"
-                      >
-                        <Check className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
 
             <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500">
