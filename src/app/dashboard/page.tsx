@@ -17,6 +17,7 @@ import {
   NotificationItem,
 } from "../../types";
 import {
+  getNotificationPresentation,
   getSafeNotificationPath,
   getUnreadNotificationCount,
   markAllNotificationsRead,
@@ -34,6 +35,7 @@ import {
   Bell,
   ChevronDown,
   Shield,
+  ShieldAlert,
   ArrowRight,
   Activity,
   ThumbsUp,
@@ -600,23 +602,39 @@ export default function DashboardPage() {
                         Loading notifications...
                       </p>
                     ) : stats?.recentNotifications?.length ? (
-                      stats.recentNotifications.slice(0, 5).map((notification) => (
-                        <button
-                          type="button"
-                          key={notification.id}
-                          onClick={() => openDashboardNotification(notification)}
-                          className={`w-full rounded-xl p-2.5 text-left text-xs transition hover:bg-indigo-50 ${
-                            notification.read ? "bg-white" : "bg-indigo-50/50"
-                          }`}
-                        >
-                          <span className="block font-semibold text-slate-900">
-                            {notification.title}
-                          </span>
-                          <span className="mt-0.5 block truncate text-[11px] text-slate-500">
-                            {notification.message}
-                          </span>
-                        </button>
-                      ))
+                      stats.recentNotifications.slice(0, 5).map((notification) => {
+                        const presentation =
+                          getNotificationPresentation(notification);
+                        const Icon =
+                          presentation.icon === "account"
+                            ? ShieldAlert
+                            : presentation.icon === "generic"
+                              ? Info
+                              : Bell;
+
+                        return (
+                          <button
+                            type="button"
+                            key={notification.id}
+                            onClick={() => openDashboardNotification(notification)}
+                            className={`w-full rounded-xl p-2.5 text-left text-xs transition hover:bg-indigo-50 ${
+                              notification.read ? "bg-white" : "bg-indigo-50/50"
+                            }`}
+                          >
+                            <span className="flex items-start gap-2">
+                              <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
+                              <span className="min-w-0">
+                                <span className="block font-semibold text-slate-900">
+                                  {presentation.title}
+                                </span>
+                                <span className="mt-0.5 block truncate text-[11px] text-slate-600">
+                                  {presentation.message}
+                                </span>
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })
                     ) : (
                       <p className="p-3 text-center text-[11px] text-slate-500">
                         No notifications yet.
@@ -1305,33 +1323,45 @@ export default function DashboardPage() {
                     </p>
                   ) : stats?.recentNotifications?.length ? (
                     <div className="space-y-1">
-                      {stats.recentNotifications.slice(0, 5).map((notification) => (
-                        <button
-                          type="button"
-                          key={notification.id}
-                          onClick={() => openDashboardNotification(notification)}
-                          className={`w-full rounded-xl p-3 text-left transition hover:bg-slate-50 ${
-                            notification.read ? "" : "bg-indigo-50/70"
-                          }`}
-                        >
-                          <span className="flex items-start gap-2">
-                            {!notification.read && (
-                              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-600" />
-                            )}
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-xs font-semibold text-slate-900">
-                                {notification.title}
-                              </span>
-                              <span className="mt-1 block text-[11px] leading-4 text-slate-600">
-                                {notification.message}
-                              </span>
-                              <span className="mt-1 block text-[10px] text-slate-400">
-                                {new Date(notification.createdAt).toLocaleString()}
+                      {stats.recentNotifications.slice(0, 5).map((notification) => {
+                        const presentation =
+                          getNotificationPresentation(notification);
+                        const Icon =
+                          presentation.icon === "account"
+                            ? ShieldAlert
+                            : presentation.icon === "generic"
+                              ? Info
+                              : Bell;
+
+                        return (
+                          <button
+                            type="button"
+                            key={notification.id}
+                            onClick={() => openDashboardNotification(notification)}
+                            className={`w-full rounded-xl p-3 text-left transition hover:bg-slate-50 ${
+                              notification.read ? "" : "bg-indigo-50/70"
+                            }`}
+                          >
+                            <span className="flex items-start gap-2">
+                              {!notification.read && (
+                                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-600" />
+                              )}
+                              <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-xs font-semibold text-slate-900">
+                                  {presentation.title}
+                                </span>
+                                <span className="mt-1 block text-[11px] leading-4 text-slate-600">
+                                  {presentation.message}
+                                </span>
+                                <span className="mt-1 block text-[10px] text-slate-500">
+                                  {new Date(notification.createdAt).toLocaleString()}
+                                </span>
                               </span>
                             </span>
-                          </span>
-                        </button>
-                      ))}
+                          </button>
+                        );
+                      })}
                     </div>
                   ) : (
                     <p className="p-3 text-center text-xs text-slate-500">

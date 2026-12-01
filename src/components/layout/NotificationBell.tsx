@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Check, CheckCheck } from "lucide-react";
+import { Bell, Check, CheckCheck, Info, ShieldAlert } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import {
   getNotifications,
+  getNotificationPresentation,
   getSafeNotificationPath,
   getUnreadNotificationCount,
   markAllNotificationsRead,
@@ -124,34 +125,45 @@ export const NotificationBell: React.FC = () => {
                 Notifications could not be loaded.
               </p>
             ) : notificationsQuery.data?.notifications.length ? (
-              notificationsQuery.data.notifications.map((notification) => (
-                <button
-                  type="button"
-                  key={notification.id}
-                  onClick={() => openNotification(notification.id, notification.link)}
-                  className={`w-full rounded-xl p-3 text-left transition hover:bg-slate-50 ${
-                    notification.read ? "bg-white" : "bg-indigo-50/70"
-                  }`}
-                >
-                  <span className="flex items-start gap-2">
-                    {!notification.read && (
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-600" />
-                    )}
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-semibold text-slate-900">
-                        {notification.title}
+              notificationsQuery.data.notifications.map((notification) => {
+                const presentation = getNotificationPresentation(notification);
+                const Icon =
+                  presentation.icon === "account"
+                    ? ShieldAlert
+                    : presentation.icon === "generic"
+                      ? Info
+                      : Bell;
+
+                return (
+                  <button
+                    type="button"
+                    key={notification.id}
+                    onClick={() => openNotification(notification.id, notification.link)}
+                    className={`w-full rounded-xl p-3 text-left transition hover:bg-slate-50 ${
+                      notification.read ? "bg-white" : "bg-indigo-50/70"
+                    }`}
+                  >
+                    <span className="flex items-start gap-2">
+                      {!notification.read && (
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-600" />
+                      )}
+                      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-slate-700" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-xs font-semibold text-slate-900">
+                          {presentation.title}
+                        </span>
+                        <span className="mt-1 block text-[11px] leading-4 text-slate-600">
+                          {presentation.message}
+                        </span>
+                        <span className="mt-1 block text-[10px] text-slate-400">
+                          {new Date(notification.createdAt).toLocaleString()}
+                        </span>
                       </span>
-                      <span className="mt-1 block text-[11px] leading-4 text-slate-600">
-                        {notification.message}
-                      </span>
-                      <span className="mt-1 block text-[10px] text-slate-400">
-                        {new Date(notification.createdAt).toLocaleString()}
-                      </span>
+                      {notification.read && <Check className="h-3.5 w-3.5 text-slate-600" />}
                     </span>
-                    {notification.read && <Check className="h-3.5 w-3.5 text-emerald-500" />}
-                  </span>
-                </button>
-              ))
+                  </button>
+                );
+              })
             ) : (
               <p className="p-4 text-center text-xs text-slate-500">You are all caught up.</p>
             )}
