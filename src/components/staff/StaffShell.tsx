@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { ReactNode } from "react";
-import { ClipboardList, LayoutDashboard, Shield, Users } from "lucide-react";
+import {
+  ClipboardList,
+  LayoutDashboard,
+  Shield,
+  Users,
+  ShieldAlert,
+  Scale,
+} from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
 
@@ -42,6 +49,20 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
             >
               <Users aria-hidden="true" className="h-4 w-4" />
               Users
+            </Link>
+            <Link
+              href={adminOnly ? "/admin/suspicious-activities" : "/moderator/suspicious-activities"}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <ShieldAlert aria-hidden="true" className="h-4 w-4" />
+              Suspicious activity
+            </Link>
+            <Link
+              href={adminOnly ? "/admin/trust-safety" : "/moderator/trust-safety"}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <Scale aria-hidden="true" className="h-4 w-4" />
+              Trust &amp; safety
             </Link>
             {adminOnly && (
               <Link

@@ -45,7 +45,7 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
     const params = new URLSearchParams(query);
     if (value) params.set(key, value);
     else params.delete(key);
-    params.delete("page");
+    if (key !== "page") params.delete("page");
     router.replace(`${pathname}?${params.toString()}`);
   };
 

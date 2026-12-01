@@ -95,3 +95,119 @@ export async function getAuditLogs(query: string): Promise<AuditLogList> {
   );
   return response.data.data;
 }
+
+export interface SuspiciousActivityItem {
+  id: string;
+  userId: string;
+  reportId: string | null;
+  type: string;
+  riskLevel: string;
+  description: string;
+  evidence: unknown;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ActivityList {
+  items: SuspiciousActivityItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export async function listStaffActivities(query: string): Promise<ActivityList> {
+  const response = await api.get<ApiResponse<ActivityList>>(
+    `/staff/suspicious-activities${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function getStaffActivity(id: string): Promise<SuspiciousActivityItem> {
+  const response = await api.get<ApiResponse<SuspiciousActivityItem>>(
+    `/staff/suspicious-activities/${encodeURIComponent(id)}`,
+  );
+  return response.data.data;
+}
+
+export async function reviewStaffActivity(
+  id: string,
+  action: "start_review" | "clear" | "escalate" | "dismiss",
+  notes: string,
+): Promise<void> {
+  await api.post(`/staff/suspicious-activities/${encodeURIComponent(id)}/review`, {
+    action,
+    notes,
+  });
+}
+
+export async function resolveEscalatedActivity(
+  activityId: string,
+  decision: "CONFIRM_FRAUD" | "CLEAR",
+  reason: string,
+): Promise<void> {
+  await api.post("/admin/trust/review", { activityId, decision, reason });
+}
+
+export async function getTrustHistory(
+  userId: string,
+  page = 1,
+): Promise<{
+  items: StaffUserDetails["trustHistory"]["items"];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}> {
+  const response = await api.get<ApiResponse<{
+    items: StaffUserDetails["trustHistory"]["items"];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }>>(`/trust/${encodeURIComponent(userId)}/history?page=${page}&limit=25`);
+  return response.data.data;
+}
+
+export async function listActivityNotes(
+  activityId: string,
+  page = 1,
+): Promise<{
+  items: StaffUserDetails["staffNotes"];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}> {
+  const query = new URLSearchParams({
+    targetType: "ACTIVITY",
+    targetId: activityId,
+    page: String(page),
+    pageSize: "25",
+  });
+  const response = await api.get<ApiResponse<{
+    items: StaffUserDetails["staffNotes"];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  }>>(`/staff/notes?${query.toString()}`);
+  return response.data.data;
+}
+
+export interface TrustOverview {
+  counts: Record<"GOOD" | "POTENTIAL_FRAUD" | "FRAUD", number>;
+  users: StaffUserList["users"];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function getStaffTrustOverview(query: string): Promise<TrustOverview> {
+  const response = await api.get<ApiResponse<TrustOverview>>(
+    `/staff/trust-overview${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
