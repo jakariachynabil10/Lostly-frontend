@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   AccountStatus,
   StaffUserDetails,
+  TrustStatus,
   UserRole,
 } from "../../types";
 import { useAuth } from "../../context/AuthContext";
@@ -13,6 +14,7 @@ import {
   addStaffNote,
   setAdminUserRole,
   setAdminUserStatus,
+  setAdminTrustStatus,
 } from "../../lib/staff-api";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
@@ -25,7 +27,8 @@ interface StaffUserDetailPageProps {
 
 type AdminAction =
   | { kind: "account"; value: AccountStatus; label: string }
-  | { kind: "role"; value: UserRole; label: string };
+  | { kind: "role"; value: UserRole; label: string }
+  | { kind: "trust"; value: TrustStatus; label: string };
 
 export function StaffUserDetailPage({
   userId,
@@ -69,8 +72,10 @@ export function StaffUserDetailPage({
     try {
       if (action.kind === "account") {
         await setAdminUserStatus(userId, action.value, reason);
-      } else {
+      } else if (action.kind === "role") {
         await setAdminUserRole(userId, action.value, reason);
+      } else {
+        await setAdminTrustStatus(userId, action.value, reason);
       }
       setAction(null);
       load();
@@ -101,7 +106,7 @@ export function StaffUserDetailPage({
   if (!detail) return null;
 
   const target = detail.user;
-  const canEdit = adminOnly && viewer?.id !== target.id;
+  const canEdit = adminOnly && viewer?.role === "ADMIN" && viewer.id !== target.id;
   const accountActions: AdminAction[] =
     target.accountStatus === "ACTIVE"
       ? [
@@ -112,6 +117,13 @@ export function StaffUserDetailPage({
   const roleActions = (["USER", "MODERATOR", "ADMIN"] as const)
     .filter((role) => role !== target.role)
     .map((role) => ({ kind: "role" as const, value: role, label: `Set role: ${role}` }));
+  const trustActions = (["GOOD", "POTENTIAL_FRAUD", "FRAUD"] as const)
+    .filter((status) => status !== target.trustStatus)
+    .map((status) => ({
+      kind: "trust" as const,
+      value: status,
+      label: `Set trust status: ${status.replaceAll("_", " ")}`,
+    }));
 
   return (
     <main>
@@ -140,7 +152,7 @@ export function StaffUserDetailPage({
         <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
           <h3 className="font-semibold text-slate-900">Admin actions</h3>
           <div className="mt-3 flex flex-wrap gap-2">
-            {[...accountActions, ...roleActions].map((item) => (
+            {[...accountActions, ...roleActions, ...trustActions].map((item) => (
               <button
                 key={`${item.kind}-${item.value}`}
                 type="button"

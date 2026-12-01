@@ -6,6 +6,7 @@ import {
   StaffUserDetails,
   StaffUserList,
   UserRole,
+  TrustStatus,
 } from "../types";
 
 interface ApiResponse<T> {
@@ -59,6 +60,17 @@ export async function setAdminUserRole(
 ): Promise<void> {
   await api.patch(`/admin/users/${encodeURIComponent(userId)}/role`, {
     role,
+    reason,
+  });
+}
+
+export async function setAdminTrustStatus(
+  userId: string,
+  status: TrustStatus,
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/trust/${encodeURIComponent(userId)}`, {
+    status,
     reason,
   });
 }

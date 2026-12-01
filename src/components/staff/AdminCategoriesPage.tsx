@@ -14,7 +14,10 @@ import { DataTable, DataTableColumn } from "./DataTable";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
 
-type CategoryAction = { kind: "create" } | { kind: "toggle"; category: AdminCategory };
+type CategoryAction =
+  | { kind: "create" }
+  | { kind: "toggle"; category: AdminCategory }
+  | { kind: "rename"; category: AdminCategory };
 
 export function AdminCategoriesPage() {
   const searchParams = useSearchParams();
@@ -24,6 +27,7 @@ export function AdminCategoriesPage() {
   const [data, setData] = useState<AdminCategoryList | null>(null);
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
   const [newName, setNewName] = useState("");
+  const [renameCategory, setRenameCategory] = useState<AdminCategory | null>(null);
   const [action, setAction] = useState<CategoryAction | null>(null);
   const [loading, setLoading] = useState(true);
   const [pending, setPending] = useState(false);
@@ -60,7 +64,7 @@ export function AdminCategoriesPage() {
 
   const confirmAction = async (reason: string) => {
     if (!action) return;
-    if (action.kind === "create" && newName.trim().length < 2) {
+    if ((action.kind === "create" || action.kind === "rename") && newName.trim().length < 2) {
       setError("Category names must contain at least two characters.");
       return;
     }
@@ -70,6 +74,10 @@ export function AdminCategoriesPage() {
       if (action.kind === "create") {
         await createAdminCategory(newName.trim(), reason);
         setNewName("");
+      } else if (action.kind === "rename") {
+        await updateAdminCategory(action.category.id, { name: newName.trim() }, reason);
+        setNewName("");
+        setRenameCategory(null);
       } else {
         await updateAdminCategory(
           action.category.id,
@@ -99,13 +107,25 @@ export function AdminCategoriesPage() {
         key: "action",
         label: "Action",
         render: (row) => (
-          <button
-            type="button"
-            onClick={() => setAction({ kind: "toggle", category: row })}
-            className="font-medium text-indigo-700 underline"
-          >
-            {row.isActive ? "Deactivate" : "Activate"}
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setRenameCategory(row);
+                setNewName(row.name);
+              }}
+              className="font-medium text-indigo-700 underline"
+            >
+              Rename
+            </button>
+            <button
+              type="button"
+              onClick={() => setAction({ kind: "toggle", category: row })}
+              className="font-medium text-indigo-700 underline"
+            >
+              {row.isActive ? "Deactivate" : "Activate"}
+            </button>
+          </div>
         ),
       },
     ],
@@ -143,22 +163,35 @@ export function AdminCategoriesPage() {
           </select>
         </label>
         <label className="grid gap-1 text-xs font-medium text-slate-700">
-          New category name
+          {renameCategory ? `Rename ${renameCategory.name}` : "New category name"}
           <input
             value={newName}
             maxLength={60}
             onChange={(event) => setNewName(event.target.value)}
+            aria-label={renameCategory ? `New name for ${renameCategory.name}` : "New category name"}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </label>
         <button
           type="button"
-          disabled={newName.trim().length < 2}
-          onClick={() => setAction({ kind: "create" })}
+          disabled={newName.trim().length < 2 || (renameCategory !== null && newName.trim() === renameCategory.name)}
+          onClick={() => setAction(renameCategory ? { kind: "rename", category: renameCategory } : { kind: "create" })}
           className="self-end rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
-          Add category
+          {renameCategory ? "Save name" : "Add category"}
         </button>
+        {renameCategory && (
+          <button
+            type="button"
+            onClick={() => {
+              setRenameCategory(null);
+              setNewName("");
+            }}
+            className="self-end rounded-lg border px-4 py-2 text-sm"
+          >
+            Cancel rename
+          </button>
+        )}
       </form>
       {data && (
         <DataTable
@@ -184,7 +217,9 @@ export function AdminCategoriesPage() {
         title={
           action?.kind === "create"
             ? `Create category: ${newName.trim()}`
-            : `${action?.category.isActive ? "Deactivate" : "Activate"} category`
+            : action?.kind === "rename"
+              ? `Rename category to: ${newName.trim()}`
+              : `${action?.category.isActive ? "Deactivate" : "Activate"} category`
         }
         description="This change will be recorded in the audit log. Provide a reason to continue."
         pending={pending}
