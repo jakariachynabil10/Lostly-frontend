@@ -268,3 +268,68 @@ export interface AdminStats {
   confirmedFraudUsers: number;
   openSuspiciousActivities: number;
 }
+
+export interface StaffUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  accountStatus: AccountStatus;
+  trustStatus: TrustStatus;
+  trustScore: number;
+  createdAt: string;
+}
+
+export interface StaffUserDetail extends StaffUser {
+  reportCount: number;
+  claimCount: number;
+}
+
+export interface StaffUserList {
+  users: StaffUser[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface StaffUserDetails {
+  user: StaffUserDetail;
+  trustHistory: {
+    items: Array<{
+      id: string;
+      previousStatus: TrustStatus;
+      newStatus: TrustStatus;
+      previousScore: number;
+      newScore: number;
+      reason: string;
+      createdAt: string;
+    }>;
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  };
+  activeActivities: Array<{
+    id: string;
+    type: string;
+    riskLevel: string;
+    status: string;
+    description: string;
+    createdAt: string;
+  }>;
+  recentAuditEntries: Array<{
+    id: string;
+    action: string;
+    description: string;
+    metadata: unknown;
+    createdAt: string;
+    actor: { id: string; name: string } | null;
+  }>;
+  staffNotes: Array<{
+    id: string;
+    body: string;
+    createdAt: string;
+    author: { id: string; name: string };
+  }>;
+}
