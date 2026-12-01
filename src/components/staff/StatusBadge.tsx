@@ -6,6 +6,7 @@ interface StatusBadgeProps {
 
 const styles: Record<string, { className: string; label: string; icon: typeof Circle }> = {
   ACTIVE: { className: "bg-emerald-50 text-emerald-800", label: "Active", icon: CircleCheck },
+  INACTIVE: { className: "bg-slate-100 text-slate-700", label: "Inactive", icon: CircleX },
   OPEN: { className: "bg-amber-50 text-amber-800", label: "Open", icon: Clock3 },
   UNDER_REVIEW: {
     className: "bg-blue-50 text-blue-800",

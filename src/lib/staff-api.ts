@@ -211,3 +211,37 @@ export async function getStaffTrustOverview(query: string): Promise<TrustOvervie
   );
   return response.data.data;
 }
+
+export interface AdminCategory {
+  id: string;
+  name: string;
+  isActive: boolean;
+  usageCount: number;
+}
+
+export interface AdminCategoryList {
+  categories: AdminCategory[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function listAdminCategories(query: string): Promise<AdminCategoryList> {
+  const response = await api.get<ApiResponse<AdminCategoryList>>(
+    `/admin/categories${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function createAdminCategory(name: string, reason: string): Promise<void> {
+  await api.post("/admin/categories", { name, reason });
+}
+
+export async function updateAdminCategory(
+  id: string,
+  changes: { name?: string; isActive?: boolean },
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/categories/${encodeURIComponent(id)}`, { ...changes, reason });
+}
