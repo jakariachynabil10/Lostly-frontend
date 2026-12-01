@@ -44,11 +44,9 @@ import {
   Zap,
   Info,
   CheckCircle2,
-  AlertCircle,
   TrendingUp,
   X,
   Menu,
-  Check,
   PlusCircle,
   Trash2,
   ExternalLink,
@@ -1435,69 +1433,6 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              {/* Section: Identity & Trust */}
-              <div className="space-y-3.5">
-                <h2 className="text-base font-bold text-slate-900">
-                  Identity & Trust
-                </h2>
-
-                <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4">
-                  {/* Item 1: Verified ID */}
-                  <div className="flex items-center justify-between py-1">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">Verified ID</p>
-                        <p className="text-[11px] text-slate-400">
-                          {user?.email ? "Email Verified" : "Passport Confirmed"}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      Active
-                    </span>
-                  </div>
-
-                  {/* Item 2: Ownership History */}
-                  <div className="flex items-center justify-between py-1">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">Ownership History</p>
-                        <p className="text-[11px] text-slate-400">
-                          {recoveredItemsCount > 0 ? "Clean Recovery Record" : "Standard Rating"}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      Excellent
-                    </span>
-                  </div>
-
-                  {/* Item 3: Location Access */}
-                  <div className="flex items-center justify-between py-1">
-                    <div className="flex items-center gap-3">
-                      <AlertCircle className="w-5 h-5 text-amber-500 shrink-0" />
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">Location Access</p>
-                        <p className="text-[11px] text-slate-400">Background Sync</p>
-                      </div>
-                    </div>
-                    <span className="bg-amber-50 text-amber-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                      Pending
-                    </span>
-                  </div>
-
-                  {/* Action Button */}
-                  <button
-                    onClick={() => setTrustModalOpen(true)}
-                    className="w-full mt-2 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors text-center block cursor-pointer"
-                  >
-                    View Trust Settings
-                  </button>
-                </div>
-              </div>
-
               {/* Section: Need Assistance? */}
               <div className="bg-slate-50/70 border border-slate-200/60 rounded-2xl p-5 text-center space-y-2">
                 <div className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 flex items-center justify-center mx-auto">
@@ -1661,25 +1596,6 @@ export default function DashboardPage() {
                 isError={trustStatusQuery.isError}
                 onRetry={() => void trustStatusQuery.refetch()}
               />
-            </div>
-
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div>
-                  <p className="text-slate-800 font-medium">User Account</p>
-                  <p className="text-[11px] text-slate-400">{user?.email || "alex.rivers@lostly.com"}</p>
-                </div>
-                <span className="text-emerald-600 font-bold flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" /> Active
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div>
-                  <p className="text-slate-800 font-medium">Verified Recoveries</p>
-                  <p className="text-[11px] text-slate-400">{recoveredItemsCount} items recovered</p>
-                </div>
-                <span className="text-emerald-600 font-bold">100% Rate</span>
-              </div>
             </div>
 
             <button
