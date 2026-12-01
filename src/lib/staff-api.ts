@@ -70,3 +70,28 @@ export async function addStaffNote(input: {
 }): Promise<void> {
   await api.post("/staff/notes", input);
 }
+
+export interface AuditLogList {
+  auditLogs: Array<{
+    id: string;
+    actorId: string | null;
+    actor: { id: string; name: string; email: string } | null;
+    action: string;
+    targetType: string;
+    targetId: string;
+    description: string;
+    metadata: unknown;
+    createdAt: string;
+  }>;
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function getAuditLogs(query: string): Promise<AuditLogList> {
+  const response = await api.get<ApiResponse<AuditLogList>>(
+    `/admin/audit-logs${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}

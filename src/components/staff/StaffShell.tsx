@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ReactNode } from "react";
-import { LayoutDashboard, Shield, Users } from "lucide-react";
+import { ClipboardList, LayoutDashboard, Shield, Users } from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
 
@@ -43,6 +43,15 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
               <Users aria-hidden="true" className="h-4 w-4" />
               Users
             </Link>
+            {adminOnly && (
+              <Link
+                href="/admin/audit-logs"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <ClipboardList aria-hidden="true" className="h-4 w-4" />
+                Audit logs
+              </Link>
+            )}
           </nav>
         </aside>
         <section className="min-w-0 flex-1">{children}</section>
