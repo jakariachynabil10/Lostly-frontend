@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { TrustOwnerStatus, TrustPublicBadge } from "../types";
@@ -36,4 +37,56 @@ export function usePublicTrustBadge(userId: string, enabled = true) {
     enabled: Boolean(userId) && enabled,
     retry: false,
   });
+}
+
+export interface UserReportInput {
+  claimId: string;
+  reason: string;
+  details: string;
+}
+
+export async function reportUser(
+  userId: string,
+  input: UserReportInput,
+): Promise<void> {
+  await api.post(`/users/${encodeURIComponent(userId)}/report`, input);
+}
+
+export async function flagClaim(
+  claimId: string,
+  reason: string,
+): Promise<void> {
+  await api.patch(`/claims/${encodeURIComponent(claimId)}`, {
+    action: "flag",
+    reason,
+  });
+}
+
+export function getFriendlyTrustActionError(
+  error: unknown,
+  action: "report" | "flag",
+): string {
+  const status = axios.isAxiosError<{ message?: string }>(error)
+    ? error.response?.status
+    : undefined;
+  const message = axios.isAxiosError<{ message?: string }>(error)
+    ? error.response?.data?.message || ""
+    : error instanceof Error
+      ? error.message
+      : "";
+  const normalized = message.toLowerCase();
+
+  if (status === 409) {
+    return "You have already sent a concern about this person for this claim.";
+  }
+  if (status === 429) {
+    return "There have been too many submissions. Please wait before trying again.";
+  }
+  if (normalized.includes("participant") || normalized.includes("unauthorized")) {
+    return "Only participants in this claim can take this action.";
+  }
+  if (normalized.includes("restricted accounts cannot")) {
+    return "Your account cannot submit this request at this time.";
+  }
+  return message || `Could not ${action === "report" ? "send the concern" : "flag the claim"}. Please try again.`;
 }

@@ -95,7 +95,7 @@ function PublicStatus({
   isError,
   isUnavailable,
 }: PublicTrustBadgeProps) {
-  if (isUnavailable || (isError && !isLoading)) return null;
+  if (isUnavailable) return null;
 
   if (isLoading) {
     return (
@@ -105,7 +105,7 @@ function PublicStatus({
     );
   }
 
-  if (!badge || !publicMessages.has(badge)) {
+  if (isError || !badge || !publicMessages.has(badge)) {
     return (
       <div role="status" aria-label="Public account status is unavailable" className="flex items-start gap-2 rounded-xl border border-slate-300 p-3 text-sm text-slate-700">
         <HelpCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
