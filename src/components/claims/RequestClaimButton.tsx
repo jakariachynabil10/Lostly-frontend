@@ -61,7 +61,7 @@ export function RequestClaimButton({
           createClaimMutation.reset();
           setConfirmOpen(true);
         }}
-        disabled={isTrustRestricted}
+        disabled={isTrustRestricted || createClaimMutation.isPending}
         aria-describedby={isTrustRestricted ? "claim-restriction-help" : undefined}
         className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
       >

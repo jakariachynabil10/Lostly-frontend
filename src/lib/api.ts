@@ -11,6 +11,7 @@ export const api = axios.create({
 });
 
 let isAccountRestricted = false;
+let restrictionGeneration = 0;
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (value: string | null) => void;
@@ -30,6 +31,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
 
 export function clearAccountRestriction(): void {
   isAccountRestricted = false;
+  restrictionGeneration += 1;
 }
 
 export function isAccountRestrictedError(error: unknown): boolean {
@@ -42,6 +44,7 @@ export function isAccountRestrictedError(error: unknown): boolean {
 
 function notifyAccountRestricted(): void {
   isAccountRestricted = true;
+  restrictionGeneration += 1;
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("lostly_account_restricted"));
   }
@@ -112,10 +115,17 @@ api.interceptors.response.use(
         return Promise.reject(error);
       }
 
+      const currentRestrictionGeneration = restrictionGeneration;
       try {
         const { data } = await axios.post(`${API_BASE_URL}/auth/refresh`, {
           refreshToken,
         });
+        if (
+          isAccountRestricted ||
+          currentRestrictionGeneration !== restrictionGeneration
+        ) {
+          throw new axios.CanceledError("Account access changed during refresh");
+        }
 
         const newAccessToken = data.data.accessToken;
         const newRefreshToken = data.data.refreshToken;
@@ -137,6 +147,10 @@ api.interceptors.response.use(
         isRefreshing = false;
         if (isAccountRestrictedError(refreshErr)) {
           notifyAccountRestricted();
+        } else if (
+          currentRestrictionGeneration !== restrictionGeneration
+        ) {
+          return Promise.reject(refreshErr);
         } else if (typeof window !== "undefined") {
           localStorage.removeItem("lostly_access_token");
           localStorage.removeItem("lostly_refresh_token");

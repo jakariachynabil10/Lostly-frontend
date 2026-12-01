@@ -9,8 +9,8 @@ import {
   flagClaim,
   getFriendlyTrustActionError,
   reportUser,
+  usePublicTrustBadge,
 } from "../../lib/trust-api";
-import { usePublicTrustBadge } from "../../lib/trust-api";
 import { TrustStatusBadge } from "./TrustStatusBadge";
 
 interface TrustSafetyClaimActionsProps {
