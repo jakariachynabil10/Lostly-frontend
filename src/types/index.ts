@@ -247,3 +247,24 @@ export interface User {
   trustStatus?: TrustStatus;
   accountStatus?: AccountStatus;
 }
+
+export interface StaffOverview {
+  openActivities: number;
+  highRiskActivities: number;
+  flaggedClaims: number;
+  reportsLast24h: number;
+  pendingClaims: number;
+}
+
+export interface AdminStats {
+  totalUsers: number;
+  activeUsers: number;
+  lostReports: number;
+  foundReports: number;
+  possibleMatches: number;
+  pendingClaims: number;
+  successfulRecoveries: number;
+  potentialFraudUsers: number;
+  confirmedFraudUsers: number;
+  openSuspiciousActivities: number;
+}

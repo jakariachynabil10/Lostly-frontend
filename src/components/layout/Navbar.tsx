@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { NotificationBell } from "./NotificationBell";
@@ -19,7 +20,7 @@ import {
 // work on navbar
 
 export const Navbar: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, role, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -46,6 +47,11 @@ export const Navbar: React.FC = () => {
           { name: "My Claims", href: "/my-claims" },
         ]
       : []),
+    ...(role === "ADMIN"
+      ? [{ name: "Admin Panel", href: "/admin" }]
+      : role === "MODERATOR"
+        ? [{ name: "Moderator Panel", href: "/moderator" }]
+        : []),
   ];
 
   return (
@@ -118,9 +124,12 @@ export const Navbar: React.FC = () => {
                 >
                   <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-medium text-xs flex items-center justify-center shadow-xs">
                     {user.profileImage ? (
-                      <img
+                      <Image
                         src={user.profileImage}
                         alt={user.name}
+                        width={32}
+                        height={32}
+                        unoptimized
                         className="w-full h-full object-cover rounded-full"
                       />
                     ) : (

@@ -1,0 +1,45 @@
+"use client";
+
+import Link from "next/link";
+import { ReactNode } from "react";
+import { LayoutDashboard, Shield } from "lucide-react";
+import { RoleGuard } from "../auth/RoleGuard";
+import { UserRole } from "../../types";
+
+interface StaffShellProps {
+  children: ReactNode;
+  adminOnly?: boolean;
+}
+
+export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
+  const allowedRoles: readonly UserRole[] = adminOnly
+    ? ["ADMIN"]
+    : ["MODERATOR", "ADMIN"];
+  const title = adminOnly ? "Admin Panel" : "Moderator Panel";
+
+  return (
+    <RoleGuard allowedRoles={allowedRoles}>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-8 sm:px-6 lg:px-8">
+        <aside
+          aria-label={`${title} navigation`}
+          className="hidden w-60 shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:block"
+        >
+          <div className="mb-5 flex items-center gap-2 px-2">
+            <Shield aria-hidden="true" className="h-5 w-5 text-indigo-600" />
+            <h1 className="font-semibold text-slate-900">{title}</h1>
+          </div>
+          <nav className="space-y-1">
+            <Link
+              href={adminOnly ? "/admin" : "/moderator"}
+              className="flex items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
+            >
+              <LayoutDashboard aria-hidden="true" className="h-4 w-4" />
+              Overview
+            </Link>
+          </nav>
+        </aside>
+        <section className="min-w-0 flex-1">{children}</section>
+      </div>
+    </RoleGuard>
+  );
+}
