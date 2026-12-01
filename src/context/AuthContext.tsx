@@ -2,7 +2,11 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { User } from "../types";
-import { api } from "../lib/api";
+import {
+  api,
+  clearAccountRestriction,
+  isAccountRestrictedError,
+} from "../lib/api";
 import {
   loginUser,
   registerUser,
@@ -17,6 +21,7 @@ interface AuthContextType {
   role: UserRole | null;
   trustStatus: TrustStatus | null;
   accountStatus: AccountStatus | null;
+  accountRestricted: boolean;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<RegisterResponse>;
@@ -32,6 +37,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [accountRestricted, setAccountRestricted] = useState(false);
 
   const fetchCurrentUser = useCallback(async () => {
     const token = localStorage.getItem("lostly_access_token");
@@ -46,10 +52,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (response.data?.success) {
         setUser(response.data.data);
       }
-    } catch {
-      localStorage.removeItem("lostly_access_token");
-      localStorage.removeItem("lostly_refresh_token");
-      setUser(null);
+    } catch (error) {
+      if (isAccountRestrictedError(error)) {
+        setAccountRestricted(true);
+      } else {
+        localStorage.removeItem("lostly_access_token");
+        localStorage.removeItem("lostly_refresh_token");
+        setUser(null);
+      }
     } finally {
       setLoading(false);
     }
@@ -61,10 +71,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const handleLogoutEvent = () => {
       setUser(null);
     };
+    const handleAccountRestricted = () => setAccountRestricted(true);
 
     window.addEventListener("lostly_logout", handleLogoutEvent);
+    window.addEventListener("lostly_account_restricted", handleAccountRestricted);
     return () => {
       window.removeEventListener("lostly_logout", handleLogoutEvent);
+      window.removeEventListener("lostly_account_restricted", handleAccountRestricted);
     };
   }, [fetchCurrentUser]);
 
@@ -74,6 +87,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const { user: userData, accessToken, refreshToken } = res.data;
       localStorage.setItem("lostly_access_token", accessToken);
       localStorage.setItem("lostly_refresh_token", refreshToken);
+      clearAccountRestriction();
+      setAccountRestricted(false);
       setUser(userData);
     }
   };
@@ -89,6 +104,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const { user: userData, accessToken, refreshToken } = res.data;
       localStorage.setItem("lostly_access_token", accessToken);
       localStorage.setItem("lostly_refresh_token", refreshToken);
+      clearAccountRestriction();
+      setAccountRestricted(false);
       setUser(userData);
     }
   };
@@ -108,6 +125,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       localStorage.removeItem("lostly_access_token");
       localStorage.removeItem("lostly_refresh_token");
+      clearAccountRestriction();
+      setAccountRestricted(false);
       setUser(null);
     }
   };
@@ -126,6 +145,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         role: user?.role ?? null,
         trustStatus: user?.trustStatus ?? null,
         accountStatus: user?.accountStatus ?? null,
+        accountRestricted,
         loading,
         login,
         register,

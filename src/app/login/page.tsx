@@ -35,6 +35,10 @@ export default function LoginPage() {
         router.push(`/verify-email?email=${encodeURIComponent(email)}`);
         return;
       }
+      if (code === "ACCOUNT_RESTRICTED") {
+        setError("This account cannot sign in");
+        return;
+      }
       setError(
         responseData?.message || "Failed to log in. Please check your credentials."
       );

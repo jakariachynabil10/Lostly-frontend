@@ -90,3 +90,24 @@ export function getFriendlyTrustActionError(
   }
   return message || `Could not ${action === "report" ? "send the concern" : "flag the claim"}. Please try again.`;
 }
+
+export function getFriendlyRestrictedActionMessage(
+  error: unknown,
+  action: "claims" | "answers" | "reports",
+): string | null {
+  if (!axios.isAxiosError<{ message?: string }>(error)) return null;
+
+  const expectedMessages = {
+    claims: "Restricted accounts cannot create claims",
+    answers: "Restricted accounts cannot submit verification answers",
+    reports: "Restricted accounts cannot create reports",
+  };
+  if (
+    error.response?.status !== 403 ||
+    error.response.data?.message !== expectedMessages[action]
+  ) {
+    return null;
+  }
+
+  return `Your account cannot ${action === "claims" ? "request claims" : action === "answers" ? "submit verification answers" : "create reports"} at this time.`;
+}

@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../../context/AuthContext";
 import { api } from "../../../lib/api";
+import { getFriendlyRestrictedActionMessage } from "../../../lib/trust-api";
 import { Category } from "../../../types";
 import {
   PlusCircle,
@@ -20,7 +22,8 @@ import {
 export default function ReportLostPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { user, loading: authLoading } = useAuth();
+  const { user, trustStatus, loading: authLoading } = useAuth();
+  const isTrustRestricted = trustStatus === "FRAUD";
 
   const [itemName, setItemName] = useState("");
   const [categoryId, setCategoryId] = useState("");
@@ -62,6 +65,11 @@ export default function ReportLostPage() {
 
     if (!user) {
       router.push("/login?redirect=/report/lost");
+      return;
+    }
+
+    if (isTrustRestricted) {
+      setError("Your account cannot create reports while this restriction is in place.");
       return;
     }
 
@@ -118,7 +126,9 @@ export default function ReportLostPage() {
         ? err.response?.data?.message
         : undefined;
       setError(
-        message || "Failed to submit lost item report. Please check fields."
+        getFriendlyRestrictedActionMessage(err, "reports") ||
+          message ||
+          "Failed to submit lost item report. Please check fields."
       );
     } finally {
       setIsSubmitting(false);
@@ -196,11 +206,21 @@ export default function ReportLostPage() {
         </div>
       )}
 
+      {isTrustRestricted && (
+        <p role="status" className="rounded-2xl border border-slate-300 bg-white p-4 text-sm text-slate-800">
+          Your account cannot create reports while this restriction is in place.
+        </p>
+      )}
+
       {/* Form */}
       <form
         onSubmit={handleSubmit}
         className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6"
       >
+        <fieldset
+          disabled={isTrustRestricted}
+          className="min-w-0 space-y-6 border-0 p-0 disabled:opacity-60"
+        >
         {/* Section 1: Basic info */}
         <div className="space-y-4">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100">
@@ -377,9 +397,12 @@ export default function ReportLostPage() {
 
             {imagePreview ? (
               <div className="w-full sm:w-1/2 relative aspect-4/3 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
-                <img
+                <Image
                   src={imagePreview}
                   alt="Preview"
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  unoptimized
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -406,6 +429,7 @@ export default function ReportLostPage() {
             </>
           )}
         </button>
+        </fieldset>
       </form>
     </div>
   );

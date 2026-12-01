@@ -10,6 +10,7 @@ export const api = axios.create({
   },
 });
 
+let isAccountRestricted = false;
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (value: string | null) => void;
@@ -27,10 +28,32 @@ const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue = [];
 };
 
+export function clearAccountRestriction(): void {
+  isAccountRestricted = false;
+}
+
+export function isAccountRestrictedError(error: unknown): boolean {
+  return (
+    axios.isAxiosError<{ code?: string }>(error) &&
+    error.response?.status === 403 &&
+    error.response.data?.code === "ACCOUNT_RESTRICTED"
+  );
+}
+
+function notifyAccountRestricted(): void {
+  isAccountRestricted = true;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("lostly_account_restricted"));
+  }
+}
+
 // Request interceptor to attach Bearer token
 api.interceptors.request.use(
   (config) => {
     if (typeof window !== "undefined") {
+      if (isAccountRestricted && !config.url?.includes("/auth/logout")) {
+        return Promise.reject(new axios.CanceledError("Account restricted"));
+      }
       const token = localStorage.getItem("lostly_access_token");
       if (token && config.headers) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -46,6 +69,14 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+    const isLoginRequest = originalRequest?.url?.includes("/auth/login");
+
+    if (isAccountRestrictedError(error) && !isLoginRequest) {
+      processQueue(error, null);
+      isRefreshing = false;
+      notifyAccountRestricted();
+      return Promise.reject(error);
+    }
 
     // Do not attempt refresh on auth login/register/refresh endpoints
     if (
@@ -104,7 +135,9 @@ api.interceptors.response.use(
       } catch (refreshErr) {
         processQueue(refreshErr, null);
         isRefreshing = false;
-        if (typeof window !== "undefined") {
+        if (isAccountRestrictedError(refreshErr)) {
+          notifyAccountRestricted();
+        } else if (typeof window !== "undefined") {
           localStorage.removeItem("lostly_access_token");
           localStorage.removeItem("lostly_refresh_token");
           localStorage.removeItem("lostly_user");

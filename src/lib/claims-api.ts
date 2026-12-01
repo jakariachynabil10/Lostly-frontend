@@ -117,6 +117,16 @@ export function getFriendlyClaimError(error: unknown): string {
       : "";
   const normalized = message.toLowerCase();
 
+  if (normalized.includes("restricted accounts cannot create claims")) {
+    return "Your account cannot request claims at this time.";
+  }
+  if (
+    normalized.includes(
+      "restricted accounts cannot submit verification answers",
+    )
+  ) {
+    return "Your account cannot submit verification answers at this time.";
+  }
   if (normalized.includes("already have an active claim")) {
     return "You already requested this claim. Open My Claims to check its status.";
   }
