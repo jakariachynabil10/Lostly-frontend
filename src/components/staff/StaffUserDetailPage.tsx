@@ -10,6 +10,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import {
   getStaffUser,
+  addStaffNote,
   setAdminUserRole,
   setAdminUserStatus,
 } from "../../lib/staff-api";
@@ -36,6 +37,7 @@ export function StaffUserDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [action, setAction] = useState<AdminAction | null>(null);
   const [pending, setPending] = useState(false);
+  const [noteBody, setNoteBody] = useState("");
   const [historyPage, setHistoryPage] = useState(1);
   const query = `page=${historyPage}&pageSize=25`;
 
@@ -74,6 +76,21 @@ export function StaffUserDetailPage({
       load();
     } catch {
       setError("The staff action failed. Check permissions and try again.");
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const submitNote = async () => {
+    if (noteBody.trim().length < 10) return;
+    setPending(true);
+    setError(null);
+    try {
+      await addStaffNote({ targetType: "USER", targetId: userId, body: noteBody.trim() });
+      setNoteBody("");
+      load();
+    } catch {
+      setError("The staff note could not be saved.");
     } finally {
       setPending(false);
     }
@@ -224,6 +241,26 @@ export function StaffUserDetailPage({
       </section>
       <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
         <h3 className="font-semibold text-slate-900">Staff notes</h3>
+        <label htmlFor="staff-note-body" className="mt-3 block text-sm font-medium text-slate-700">
+          Add an internal note (minimum 10 characters)
+        </label>
+        <textarea
+          id="staff-note-body"
+          value={noteBody}
+          onChange={(event) => setNoteBody(event.target.value)}
+          minLength={10}
+          maxLength={2000}
+          rows={3}
+          className="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm"
+        />
+        <button
+          type="button"
+          disabled={pending || noteBody.trim().length < 10}
+          onClick={() => void submitNote()}
+          className="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        >
+          Add note
+        </button>
         <ul className="mt-3 space-y-3">
           {detail.staffNotes.map((note) => (
             <li key={note.id} className="border-t border-slate-100 pt-3 text-sm">

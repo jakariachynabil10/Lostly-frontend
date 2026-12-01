@@ -62,3 +62,11 @@ export async function setAdminUserRole(
     reason,
   });
 }
+
+export async function addStaffNote(input: {
+  targetType: "USER" | "CLAIM" | "REPORT" | "ACTIVITY";
+  targetId: string;
+  body: string;
+}): Promise<void> {
+  await api.post("/staff/notes", input);
+}
