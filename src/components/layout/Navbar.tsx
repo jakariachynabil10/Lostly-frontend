@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { NotificationBell } from "./NotificationBell";
@@ -14,12 +15,13 @@ import {
   Menu,
   X,
   Sparkles,
+  Settings as SettingsIcon,
 } from "lucide-react";
 
 // work on navbar
 
 export const Navbar: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, role, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -46,6 +48,11 @@ export const Navbar: React.FC = () => {
           { name: "My Claims", href: "/my-claims" },
         ]
       : []),
+    ...(role === "ADMIN"
+      ? [{ name: "Admin Panel", href: "/admin" }]
+      : role === "MODERATOR"
+        ? [{ name: "Moderator Panel", href: "/moderator" }]
+        : []),
   ];
 
   return (
@@ -118,9 +125,12 @@ export const Navbar: React.FC = () => {
                 >
                   <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-medium text-xs flex items-center justify-center shadow-xs">
                     {user.profileImage ? (
-                      <img
+                      <Image
                         src={user.profileImage}
                         alt={user.name}
+                        width={32}
+                        height={32}
+                        unoptimized
                         className="w-full h-full object-cover rounded-full"
                       />
                     ) : (
@@ -159,6 +169,14 @@ export const Navbar: React.FC = () => {
                     >
                       <UserIcon className="w-4 h-4 text-slate-400" />
                       My Profile
+                    </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                    >
+                      <SettingsIcon className="w-4 h-4 text-slate-400" />
+                      Settings
                     </Link>
 
                     <div className="border-t border-slate-100 my-1"></div>
@@ -242,6 +260,13 @@ export const Navbar: React.FC = () => {
                   <p className="text-xs font-semibold text-slate-900">{user.name}</p>
                   <p className="text-[11px] text-slate-500">{user.email}</p>
                 </div>
+                <Link
+                  href="/settings"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-md px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                >
+                  Settings
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="px-3 py-1.5 text-xs text-rose-600 bg-rose-50 rounded-md font-medium"

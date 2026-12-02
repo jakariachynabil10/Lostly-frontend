@@ -494,7 +494,7 @@ export default function DashboardPage() {
         {/* Bottom Navigation */}
         <div className="space-y-1.5 pt-6 border-t border-slate-100">
           <Link
-            href="/profile"
+            href="/settings"
             className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition-colors"
           >
             <Settings className="w-4 h-4 text-slate-400" />
@@ -694,7 +694,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <Link
-                    href="/profile"
+                    href="/settings"
                     onClick={() => setProfileDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"
                   >

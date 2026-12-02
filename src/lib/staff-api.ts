@@ -1,0 +1,259 @@
+import { api } from "./api";
+import {
+  AccountStatus,
+  AdminStats,
+  StaffOverview,
+  StaffUserDetails,
+  StaffUserList,
+  UserRole,
+  TrustStatus,
+} from "../types";
+
+interface ApiResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+}
+
+export async function getStaffOverview(): Promise<StaffOverview> {
+  const response = await api.get<ApiResponse<StaffOverview>>("/staff/overview");
+  return response.data.data;
+}
+
+export async function getAdminStats(): Promise<AdminStats> {
+  const response = await api.get<ApiResponse<AdminStats>>("/admin/stats");
+  return response.data.data;
+}
+
+export async function listStaffUsers(query: string): Promise<StaffUserList> {
+  const response = await api.get<ApiResponse<StaffUserList>>(
+    `/staff/users${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function getStaffUser(
+  userId: string,
+  query: string,
+): Promise<StaffUserDetails> {
+  const response = await api.get<ApiResponse<StaffUserDetails>>(
+    `/staff/users/${encodeURIComponent(userId)}${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function setAdminUserStatus(
+  userId: string,
+  accountStatus: AccountStatus,
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/users/${encodeURIComponent(userId)}/account-status`, {
+    accountStatus,
+    reason,
+  });
+}
+
+export async function setAdminUserRole(
+  userId: string,
+  role: UserRole,
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/users/${encodeURIComponent(userId)}/role`, {
+    role,
+    reason,
+  });
+}
+
+export async function setAdminTrustStatus(
+  userId: string,
+  status: TrustStatus,
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/trust/${encodeURIComponent(userId)}`, {
+    status,
+    reason,
+  });
+}
+
+export async function addStaffNote(input: {
+  targetType: "USER" | "CLAIM" | "REPORT" | "ACTIVITY";
+  targetId: string;
+  body: string;
+}): Promise<void> {
+  await api.post("/staff/notes", input);
+}
+
+export interface AuditLogList {
+  auditLogs: Array<{
+    id: string;
+    actorId: string | null;
+    actor: { id: string; name: string; email: string } | null;
+    action: string;
+    targetType: string;
+    targetId: string;
+    description: string;
+    metadata: unknown;
+    createdAt: string;
+  }>;
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function getAuditLogs(query: string): Promise<AuditLogList> {
+  const response = await api.get<ApiResponse<AuditLogList>>(
+    `/admin/audit-logs${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export interface SuspiciousActivityItem {
+  id: string;
+  userId: string;
+  reportId: string | null;
+  type: string;
+  riskLevel: string;
+  description: string;
+  evidence: unknown;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ActivityList {
+  items: SuspiciousActivityItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export async function listStaffActivities(query: string): Promise<ActivityList> {
+  const response = await api.get<ApiResponse<ActivityList>>(
+    `/staff/suspicious-activities${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function getStaffActivity(id: string): Promise<SuspiciousActivityItem> {
+  const response = await api.get<ApiResponse<SuspiciousActivityItem>>(
+    `/staff/suspicious-activities/${encodeURIComponent(id)}`,
+  );
+  return response.data.data;
+}
+
+export async function reviewStaffActivity(
+  id: string,
+  action: "start_review" | "clear" | "escalate" | "dismiss",
+  notes: string,
+): Promise<void> {
+  await api.post(`/staff/suspicious-activities/${encodeURIComponent(id)}/review`, {
+    action,
+    notes,
+  });
+}
+
+export async function resolveEscalatedActivity(
+  activityId: string,
+  decision: "CONFIRM_FRAUD" | "CLEAR",
+  reason: string,
+): Promise<void> {
+  await api.post("/admin/trust/review", { activityId, decision, reason });
+}
+
+export async function getTrustHistory(
+  userId: string,
+  page = 1,
+): Promise<{
+  items: StaffUserDetails["trustHistory"]["items"];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}> {
+  const response = await api.get<ApiResponse<{
+    items: StaffUserDetails["trustHistory"]["items"];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }>>(`/trust/${encodeURIComponent(userId)}/history?page=${page}&limit=25`);
+  return response.data.data;
+}
+
+export async function listActivityNotes(
+  activityId: string,
+  page = 1,
+): Promise<{
+  items: StaffUserDetails["staffNotes"];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}> {
+  const query = new URLSearchParams({
+    targetType: "ACTIVITY",
+    targetId: activityId,
+    page: String(page),
+    pageSize: "25",
+  });
+  const response = await api.get<ApiResponse<{
+    items: StaffUserDetails["staffNotes"];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  }>>(`/staff/notes?${query.toString()}`);
+  return response.data.data;
+}
+
+export interface TrustOverview {
+  counts: Record<"GOOD" | "POTENTIAL_FRAUD" | "FRAUD", number>;
+  users: StaffUserList["users"];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function getStaffTrustOverview(query: string): Promise<TrustOverview> {
+  const response = await api.get<ApiResponse<TrustOverview>>(
+    `/staff/trust-overview${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export interface AdminCategory {
+  id: string;
+  name: string;
+  isActive: boolean;
+  usageCount: number;
+}
+
+export interface AdminCategoryList {
+  categories: AdminCategory[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function listAdminCategories(query: string): Promise<AdminCategoryList> {
+  const response = await api.get<ApiResponse<AdminCategoryList>>(
+    `/admin/categories${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function createAdminCategory(name: string, reason: string): Promise<void> {
+  await api.post("/admin/categories", { name, reason });
+}
+
+export async function updateAdminCategory(
+  id: string,
+  changes: { name?: string; isActive?: boolean },
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/categories/${encodeURIComponent(id)}`, { ...changes, reason });
+}
