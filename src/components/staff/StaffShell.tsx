@@ -12,6 +12,7 @@ import {
   Tags,
   FileText,
   MessageSquare,
+  GitCompareArrows,
 } from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
@@ -81,6 +82,15 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
               <Scale aria-hidden="true" className="h-4 w-4" />
               Trust &amp; safety
             </Link>
+            {adminOnly && (
+              <Link
+                href="/admin/matches"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <GitCompareArrows aria-hidden="true" className="h-4 w-4" />
+                Matches
+              </Link>
+            )}
             {adminOnly && (
               <Link
                 href="/admin/audit-logs"

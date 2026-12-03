@@ -401,3 +401,53 @@ export async function forceCancelStaffClaim(id: string, reason: string): Promise
     reason,
   });
 }
+
+export interface StaffMatch {
+  id: string;
+  status: "ACTIVE" | "DISMISSED";
+  similarityScore: number;
+  createdAt: string;
+  lostReport: {
+    id: string;
+    itemName: string;
+    user: { id: string; name: string; email: string };
+  };
+  foundReport: {
+    id: string;
+    itemName: string;
+    user: { id: string; name: string; email: string };
+  };
+}
+
+export interface StaffMatchList {
+  matches: StaffMatch[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export async function listStaffMatches(query: string): Promise<StaffMatchList> {
+  const response = await api.get<ApiResponse<StaffMatchList>>(
+    `/staff/matches${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function updateAdminMatch(
+  id: string,
+  action: "dismiss" | "restore",
+  reason: string,
+): Promise<void> {
+  await api.patch(`/admin/matches/${encodeURIComponent(id)}`, { action, reason });
+}
+
+export async function recomputeAdminReportMatches(
+  reportId: string,
+  reason: string,
+): Promise<void> {
+  await api.post(
+    `/admin/reports/${encodeURIComponent(reportId)}/recompute-matches`,
+    { reason },
+  );
+}
