@@ -476,3 +476,35 @@ export async function getAdminAnalytics(
   );
   return response.data.data;
 }
+
+export interface AdminSystemSettings {
+  MIN_MATCH_SCORE_TO_STORE: number;
+  MATCH_NOTIFY_THRESHOLD: number;
+  MAX_ACTIVE_CLAIMS_PER_USER: number;
+  SUSPICIOUS_CLAIM_BURST_24H_MEDIUM: number;
+  SUSPICIOUS_CLAIM_BURST_24H_HIGH: number;
+  SUSPICIOUS_REJECTIONS_7D_MEDIUM: number;
+  SUSPICIOUS_REJECTIONS_7D_HIGH: number;
+  SUSPICIOUS_FAILED_VERIFICATION_7D_MEDIUM: number;
+  SUSPICIOUS_FAILED_VERIFICATION_7D_HIGH: number;
+  SUSPICIOUS_NEW_ACCOUNT_HOURS: number;
+  SUSPICIOUS_NEW_ACCOUNT_CLAIMS: number;
+  SUSPICIOUS_MULTIPLE_CLAIMS_ON_ITEM: number;
+  SUSPICIOUS_USER_REPORTED_30D: number;
+}
+
+export async function getAdminSettings(): Promise<AdminSystemSettings> {
+  const response = await api.get<ApiResponse<AdminSystemSettings>>("/admin/settings");
+  return response.data.data;
+}
+
+export async function updateAdminSettings(
+  settings: AdminSystemSettings,
+  reason: string,
+): Promise<AdminSystemSettings> {
+  const response = await api.patch<ApiResponse<AdminSystemSettings>>(
+    "/admin/settings",
+    { settings, reason },
+  );
+  return response.data.data;
+}
