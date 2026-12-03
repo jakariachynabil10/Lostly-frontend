@@ -257,3 +257,70 @@ export async function updateAdminCategory(
 ): Promise<void> {
   await api.patch(`/admin/categories/${encodeURIComponent(id)}`, { ...changes, reason });
 }
+
+export interface StaffReport {
+  id: string;
+  type: "LOST" | "FOUND";
+  itemName: string;
+  brand: string | null;
+  color: string | null;
+  description: string;
+  location: string;
+  date: string;
+  status: string;
+  createdAt: string;
+  category: { id: string; name: string };
+  user: { id: string; name: string; email: string };
+}
+
+export interface StaffReportList {
+  reports: StaffReport[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface StaffReportDetail extends StaffReport {
+  identifyingFeatures: string | null;
+  imageUrl: string | null;
+  lostMatches: Array<{
+    id: string;
+    similarityScore: number;
+    status: string;
+    foundReport: { id: string; itemName: string; status: string };
+  }>;
+  foundMatches: Array<{
+    id: string;
+    similarityScore: number;
+    status: string;
+    lostReport: { id: string; itemName: string; status: string };
+  }>;
+}
+
+export async function listStaffReports(query: string): Promise<StaffReportList> {
+  const response = await api.get<ApiResponse<StaffReportList>>(
+    `/staff/reports${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function getStaffReport(id: string): Promise<StaffReportDetail> {
+  const response = await api.get<ApiResponse<StaffReportDetail>>(
+    `/staff/reports/${encodeURIComponent(id)}`,
+  );
+  return response.data.data;
+}
+
+export async function updateStaffReport(
+  id: string,
+  action: "reject" | "remove" | "restore" | "close" | "resolve",
+  reason: string,
+  markFalseReport = false,
+): Promise<void> {
+  await api.patch(`/staff/reports/${encodeURIComponent(id)}`, {
+    action,
+    reason,
+    ...(markFalseReport ? { markFalseReport: true } : {}),
+  });
+}
