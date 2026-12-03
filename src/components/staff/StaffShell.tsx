@@ -11,6 +11,7 @@ import {
   Scale,
   Tags,
   FileText,
+  MessageSquare,
 } from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
@@ -51,6 +52,13 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
             >
               <FileText aria-hidden="true" className="h-4 w-4" />
               Reports
+            </Link>
+            <Link
+              href={adminOnly ? "/admin/claims" : "/moderator/claims"}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <MessageSquare aria-hidden="true" className="h-4 w-4" />
+              Claims
             </Link>
             <Link
               href={adminOnly ? "/admin/users" : "/moderator/users"}

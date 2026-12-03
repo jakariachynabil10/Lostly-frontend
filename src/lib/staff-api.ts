@@ -324,3 +324,80 @@ export async function updateStaffReport(
     ...(markFalseReport ? { markFalseReport: true } : {}),
   });
 }
+
+export interface StaffClaim {
+  id: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  claimant: { id: string; name: string; email: string; trustStatus: TrustStatus };
+  finder: { id: string; name: string; email: string; trustStatus: TrustStatus };
+  match: {
+    id: string;
+    similarityScore: number;
+    status: string;
+    lostReport: { id: string; itemName: string; status: string };
+    foundReport: { id: string; itemName: string; status: string };
+  };
+  _count: { questions: number };
+  flagged?: boolean;
+}
+
+export interface StaffClaimList {
+  claims: StaffClaim[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface StaffClaimDetail extends StaffClaim {
+  reviewedAt: string | null;
+  completedAt: string | null;
+  questions: Array<{
+    id: string;
+    question: string;
+    answers: Array<{
+      id: string;
+      claimantId: string;
+      answer: string;
+      reviewStatus: string;
+      createdAt: string;
+    }>;
+  }>;
+  history: Array<{
+    id: string;
+    action: string;
+    description: string;
+    metadata: unknown;
+    createdAt: string;
+    actor: { id: string; name: string } | null;
+  }>;
+  staffNotes: Array<{
+    id: string;
+    body: string;
+    createdAt: string;
+    author: { id: string; name: string };
+  }>;
+}
+
+export async function listStaffClaims(query: string): Promise<StaffClaimList> {
+  const response = await api.get<ApiResponse<StaffClaimList>>(
+    `/staff/claims${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+}
+
+export async function getStaffClaim(id: string): Promise<StaffClaimDetail> {
+  const response = await api.get<ApiResponse<StaffClaimDetail>>(
+    `/staff/claims/${encodeURIComponent(id)}`,
+  );
+  return response.data.data;
+}
+
+export async function forceCancelStaffClaim(id: string, reason: string): Promise<void> {
+  await api.patch(`/staff/claims/${encodeURIComponent(id)}`, {
+    action: "force_cancel",
+    reason,
+  });
+}
