@@ -56,6 +56,26 @@ export const Footer: React.FC = () => {
                   File Found Report
                 </Link>
               </li>
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Lostly
+                </Link>
+              </li>
+              <li>
+                <Link href="/how-it-works" className="hover:text-white transition-colors">
+                  How it works
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-white transition-colors">
+                  Frequently asked questions
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
