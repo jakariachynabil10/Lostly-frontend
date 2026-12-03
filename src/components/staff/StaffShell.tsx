@@ -13,6 +13,7 @@ import {
   FileText,
   MessageSquare,
   GitCompareArrows,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
@@ -89,6 +90,15 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
               >
                 <GitCompareArrows aria-hidden="true" className="h-4 w-4" />
                 Matches
+              </Link>
+            )}
+            {adminOnly && (
+              <Link
+                href="/admin/analytics"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <ChartNoAxesCombined aria-hidden="true" className="h-4 w-4" />
+                Analytics
               </Link>
             )}
             {adminOnly && (

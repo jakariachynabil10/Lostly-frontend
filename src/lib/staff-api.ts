@@ -451,3 +451,28 @@ export async function recomputeAdminReportMatches(
     { reason },
   );
 }
+
+export interface AdminAnalytics {
+  range: "30d" | "90d" | "365d";
+  totals: { reports: number; claims: number; recoveries: number };
+  reportsPerMonth: Array<{ month: string; lost: number; found: number }>;
+  recoveriesPerMonth: Array<{ month: string; recoveries: number }>;
+  topCategories: Array<{ name: string; count: number }>;
+  topLocations: Array<{ location: string; count: number }>;
+  claimStats: {
+    byStatus: Array<{ status: string; count: number }>;
+    approvalRate: number;
+    averageHoursToCompletion: number;
+  };
+  trustStatusDistribution: Array<{ status: string; count: number }>;
+  suspiciousActivityTrend: Array<{ week: string; risk: string; count: number }>;
+}
+
+export async function getAdminAnalytics(
+  range: AdminAnalytics["range"],
+): Promise<AdminAnalytics> {
+  const response = await api.get<ApiResponse<AdminAnalytics>>(
+    `/admin/analytics?range=${range}`,
+  );
+  return response.data.data;
+}
