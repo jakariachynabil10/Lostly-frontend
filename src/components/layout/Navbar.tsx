@@ -39,8 +39,12 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "Explore", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "How it works", href: "/how-it-works" },
     { name: "Lost Items", href: "/lost-items" },
     { name: "Found Items", href: "/found-items" },
+    { name: "FAQ", href: "/faq" },
+    { name: "Contact", href: "/contact" },
     ...(user
       ? [
           { name: "Dashboard", href: "/dashboard" },

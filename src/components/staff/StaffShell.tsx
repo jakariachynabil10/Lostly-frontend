@@ -10,6 +10,11 @@ import {
   ShieldAlert,
   Scale,
   Tags,
+  FileText,
+  MessageSquare,
+  GitCompareArrows,
+  ChartNoAxesCombined,
+  Settings,
 } from "lucide-react";
 import { RoleGuard } from "../auth/RoleGuard";
 import { UserRole } from "../../types";
@@ -45,6 +50,20 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
               Overview
             </Link>
             <Link
+              href={adminOnly ? "/admin/reports" : "/moderator/reports"}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <FileText aria-hidden="true" className="h-4 w-4" />
+              Reports
+            </Link>
+            <Link
+              href={adminOnly ? "/admin/claims" : "/moderator/claims"}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <MessageSquare aria-hidden="true" className="h-4 w-4" />
+              Claims
+            </Link>
+            <Link
               href={adminOnly ? "/admin/users" : "/moderator/users"}
               className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
             >
@@ -65,6 +84,33 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
               <Scale aria-hidden="true" className="h-4 w-4" />
               Trust &amp; safety
             </Link>
+            {adminOnly && (
+              <Link
+                href="/admin/matches"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <GitCompareArrows aria-hidden="true" className="h-4 w-4" />
+                Matches
+              </Link>
+            )}
+            {adminOnly && (
+              <Link
+                href="/admin/analytics"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <ChartNoAxesCombined aria-hidden="true" className="h-4 w-4" />
+                Analytics
+              </Link>
+            )}
+            {adminOnly && (
+              <Link
+                href="/admin/settings"
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                <Settings aria-hidden="true" className="h-4 w-4" />
+                Settings
+              </Link>
+            )}
             {adminOnly && (
               <Link
                 href="/admin/audit-logs"

@@ -131,7 +131,10 @@ export function getFriendlyClaimError(error: unknown): string {
     return "You already requested this claim. Open My Claims to check its status.";
   }
   if (normalized.includes("active claim limit reached")) {
-    return "You have reached the limit of 5 active claims. Resolve an existing claim before starting another.";
+    const limit = message.match(/maximum (\d+) concurrent active claims allowed/i)?.[1];
+    return limit
+      ? `You have reached the limit of ${limit} active claims. Resolve an existing claim before starting another.`
+      : "You have reached the active claim limit. Resolve an existing claim before starting another.";
   }
   if (
     normalized.includes("cannot submit an ownership claim against your own") ||
