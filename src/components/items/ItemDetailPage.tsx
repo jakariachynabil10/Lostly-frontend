@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
+import Image from "next/image";
 import { api } from "../../lib/api";
 import { ClaimableMatch, ItemReport } from "../../types";
 import { useAuth } from "../../context/AuthContext";
@@ -168,9 +169,11 @@ export default function ItemDetailPage() {
         <div className="lg:col-span-5 bg-white rounded-3xl p-4 border border-slate-200/80 shadow-xs space-y-3">
           <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-slate-100">
             {report.imageUrl ? (
-              <img
+              <Image
                 src={report.imageUrl}
                 alt={report.itemName}
+                fill
+                unoptimized
                 className="w-full h-full object-cover"
               />
             ) : (
@@ -362,11 +365,13 @@ export default function ItemDetailPage() {
                     <MatchTag lostItem={report.type === "LOST" ? report.itemName : counterpart.itemName} foundItem={report.type === "FOUND" ? report.itemName : counterpart.itemName} score={match.similarityScore} className="mb-3" />
 
                     <div className="flex gap-3 items-center">
-                      <div className="w-16 h-16 rounded-xl bg-slate-200 overflow-hidden shrink-0">
+                      <div className="relative w-16 h-16 rounded-xl bg-slate-200 overflow-hidden shrink-0">
                         {counterpart.imageUrl ? (
-                          <img
+                          <Image
                             src={counterpart.imageUrl}
                             alt={counterpart.itemName}
+                            fill
+                            unoptimized
                             className="w-full h-full object-cover"
                           />
                         ) : (

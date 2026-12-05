@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ItemReport } from "../../types";
 import { Badge } from "../ui/Badge";
 import { MapPin, Calendar, Sparkles, Tag, PackageSearch } from "lucide-react";
@@ -25,9 +26,11 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       {/* Media container */}
       <div className="relative aspect-4/3 bg-mist overflow-hidden">
         {item.imageUrl ? (
-          <img
+          <Image
             src={item.imageUrl}
             alt={item.itemName}
+            fill
+            unoptimized
             className="w-full h-full object-cover"
           />
         ) : (
