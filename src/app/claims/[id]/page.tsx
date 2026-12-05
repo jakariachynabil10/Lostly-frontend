@@ -13,6 +13,7 @@ import { FinderClaimControls } from "../../../components/claims/FinderClaimContr
 import { TrustSafetyClaimActions } from "../../../components/trust/TrustSafetyClaimActions";
 import { useAuth } from "../../../context/AuthContext";
 import { useClaim, useUpdateClaim } from "../../../lib/claims-api";
+import { MatchTag } from "../../../components/items/MatchTag";
 
 export default function ClaimRoomPage() {
   const { id } = useParams<{ id: string }>();
@@ -99,7 +100,7 @@ export default function ClaimRoomPage() {
         <ArrowLeft className="h-4 w-4" /> My Claims
       </Link>
 
-      <header className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <header className="space-y-4 rounded-xl border border-hairline bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
@@ -111,7 +112,8 @@ export default function ClaimRoomPage() {
           </div>
           <ClaimStatusBadge status={claim.status} size="md" />
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4">
+        <MatchTag lostItem={claim.match.lostReport.itemName} foundItem={claim.match.foundReport.itemName} />
+        <div className="flex items-center gap-3 rounded-xl bg-mist p-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-200">
             {item.imageUrl ? (
               <Image

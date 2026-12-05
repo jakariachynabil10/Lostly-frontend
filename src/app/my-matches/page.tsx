@@ -8,7 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import { RequestClaimButton } from "../../components/claims/RequestClaimButton";
 import { ClaimStatusBadge } from "../../components/claims/ClaimStatusBadge";
 import { MatchFactorsList } from "../../components/items/MatchFactorsList";
-import { SimilarityMeter } from "../../components/items/SimilarityMeter";
+import { MatchTag } from "../../components/items/MatchTag";
 import { useMyMatches } from "../../lib/claims-api";
 
 const PAGE_SIZE = 10;
@@ -112,7 +112,7 @@ export default function MyMatchesPage() {
               return (
                 <article
                   key={match.id}
-                  className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-[minmax(0,1fr)_220px]"
+                  className="grid gap-5 rounded-xl border border-hairline bg-white p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_250px]"
                 >
                   <div className="min-w-0 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -156,11 +156,8 @@ export default function MyMatchesPage() {
                     </div>
                   </div>
 
-                  <aside className="flex flex-col items-center justify-center rounded-2xl bg-slate-50 p-4">
-                    <SimilarityMeter score={match.similarityScore} size="lg" />
-                    <p className="mt-3 text-center text-xs text-slate-600">
-                      Possible match for {match.matchedItem.itemName}
-                    </p>
+                  <aside className="flex items-center">
+                    <MatchTag lostItem={match.myItem.type === "LOST" ? match.myItem.itemName : match.matchedItem.itemName} foundItem={match.myItem.type === "FOUND" ? match.myItem.itemName : match.matchedItem.itemName} score={match.similarityScore} className="w-full" />
                   </aside>
                 </article>
               );
