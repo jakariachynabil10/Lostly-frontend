@@ -26,9 +26,9 @@ export function AccountRestrictionGate({
       <main
         role="alert"
         aria-labelledby="account-restricted-title"
-        className="flex min-h-screen w-full items-center justify-center bg-slate-50 px-4 py-12"
+        className="flex min-h-screen w-full items-center justify-center bg-mist px-4 py-12"
       >
-        <section className="w-full max-w-lg space-y-5 rounded-3xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8">
+        <section className="w-full max-w-lg space-y-5 rounded-xl border border-hairline bg-white p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <AlertTriangle aria-hidden="true" className="mt-1 h-6 w-6 shrink-0" />
             <div className="space-y-2">
@@ -48,7 +48,7 @@ export function AccountRestrictionGate({
             type="button"
             onClick={() => void handleLogout()}
             disabled={isLoggingOut}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-harbor px-4 py-2.5 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-tide disabled:cursor-not-allowed disabled:opacity-50"
           >
             <LogOut aria-hidden="true" className="h-4 w-4" />
             {isLoggingOut ? "Signing out..." : "Log out"}
