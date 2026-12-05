@@ -32,10 +32,10 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
 
   return (
     <RoleGuard allowedRoles={allowedRoles}>
-      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-5 px-4 py-5 sm:px-6 lg:px-7">
         <aside
           aria-label={`${title} navigation`}
-          className="hidden w-60 shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:block"
+          className="hidden w-56 shrink-0 border-r border-hairline bg-surface p-3 md:block"
         >
           <div className="mb-5 flex items-center gap-2 px-2">
             <Shield aria-hidden="true" className="h-5 w-5 text-indigo-600" />
@@ -44,7 +44,7 @@ export function StaffShell({ children, adminOnly = false }: StaffShellProps) {
           <nav className="space-y-1">
             <Link
               href={adminOnly ? "/admin" : "/moderator"}
-              className="flex items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
+              className="flex min-h-11 items-center gap-2 rounded-md bg-mist px-3 py-2 text-sm font-semibold text-tide"
             >
               <LayoutDashboard aria-hidden="true" className="h-4 w-4" />
               Overview

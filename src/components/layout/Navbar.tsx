@@ -60,20 +60,17 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+    <nav aria-label="Main navigation" className="sticky top-0 z-50 bg-surface border-b border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-harbor flex items-center justify-center text-white">
               <Compass className="w-5 h-5 text-white stroke-[2.2]" />
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text text-transparent">
-                Lost<span className="text-indigo-600">ly</span>
-              </span>
-              <span className="hidden sm:inline-block ml-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 rounded-md border border-indigo-200/60">
-                Match AI
+              <span className="font-heading text-xl font-bold tracking-tight text-harbor">
+                Lostly
               </span>
             </div>
           </Link>
@@ -122,7 +119,11 @@ export const Navbar: React.FC = () => {
             {/* User Profile / Login */}
             {user ? (
               <div className="relative">
-                <button
+              <button
+                type="button"
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Open user menu"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   className="flex items-center gap-2 p-1.5 rounded-full hover:bg-slate-100 border border-slate-200 transition-all"
                   id="user-menu-btn"
@@ -149,7 +150,8 @@ export const Navbar: React.FC = () => {
                 {/* Dropdown Menu */}
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-200/80 py-1.5 z-50 animate-fade-in"
+                    role="menu"
+                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-hairline py-1.5 z-50"
                     onMouseLeave={() => setUserMenuOpen(false)}
                   >
                     <div className="px-4 py-2 border-b border-slate-100">
@@ -185,7 +187,10 @@ export const Navbar: React.FC = () => {
 
                     <div className="border-t border-slate-100 my-1"></div>
 
-                    <button
+              <button
+                type="button"
+                aria-expanded={mobileMenuOpen}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                       onClick={handleLogout}
                       className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-600 hover:bg-rose-50 transition-colors text-left"
                     >
