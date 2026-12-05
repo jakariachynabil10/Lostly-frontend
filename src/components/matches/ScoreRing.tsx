@@ -42,7 +42,7 @@ export function ScoreRing({ score }: ScoreRingProps) {
     >
       <div className="relative grid h-28 w-28 place-items-center">
         <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90">
-          <circle cx="50" cy="50" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="7" />
+          <circle cx="50" cy="50" r={radius} fill="none" stroke="#8794a2" strokeWidth="7" />
           <circle
             cx="50"
             cy="50"
