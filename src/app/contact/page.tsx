@@ -8,10 +8,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Contact</p>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">How can we help?</h1>
-      <p className="mt-4 leading-7 text-slate-600">Send the Lostly team a message using the form below.</p>
+    <section className="mx-auto w-full max-w-[1120px] px-4 py-14 sm:px-6 lg:px-8">
+      <h1 className="text-4xl font-bold tracking-tight text-harbor sm:text-5xl">How can we help?</h1>
+      <p className="prose-content mt-4 leading-7 text-secondary">Send the Lostly team a message using the form below.</p>
       <ContactForm />
     </section>
   );
