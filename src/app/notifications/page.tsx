@@ -84,11 +84,11 @@ export default function NotificationsPage() {
   const data = notificationsQuery.data;
 
   return (
-    <div className="flex-1 bg-gradient-to-b from-indigo-50/40 via-white to-slate-50 px-4 py-10 sm:px-6">
+    <div className="flex-1 bg-gradient-to-b from-mist via-white to-white px-4 py-10 sm:px-6">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-indigo-600">
+            <div className="mb-2 flex items-center gap-2 text-tide">
               <Bell className="h-5 w-5" />
               <span className="text-xs font-semibold uppercase tracking-wider">Inbox</span>
             </div>
@@ -104,7 +104,7 @@ export default function NotificationsPage() {
               markAllMutation.mutate();
             }}
             disabled={!data?.unreadCount || markAllMutation.isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-4 py-2 text-xs font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-hairline bg-white px-4 py-2 text-xs font-semibold text-tide shadow-sm transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCheck className="h-4 w-4" />
             Mark all as read
@@ -118,7 +118,7 @@ export default function NotificationsPage() {
         )}
 
         {notificationsQuery.isLoading || authLoading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border border-hairline bg-white p-8 text-center text-sm text-secondary">
             Loading notifications...
           </div>
         ) : notificationsQuery.isError ? (
@@ -133,7 +133,7 @@ export default function NotificationsPage() {
             </button>
           </div>
         ) : !data?.notifications.length ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="rounded-xl border border-hairline bg-white p-10 text-center">
             <Bell className="mx-auto h-8 w-8 text-slate-300" />
             <h2 className="mt-3 text-base font-semibold text-slate-800">You&apos;re all caught up</h2>
             <p className="mt-1 text-sm text-slate-500">New updates will appear here.</p>
@@ -153,10 +153,10 @@ export default function NotificationsPage() {
                 return (
                   <article
                     key={notification.id}
-                    className={`rounded-2xl border p-4 shadow-sm transition sm:p-5 ${
+                    className={`rounded-xl border p-4 sm:p-5 ${
                       notification.read
                         ? "border-slate-200 bg-white"
-                        : "border-indigo-200 bg-indigo-50/60"
+                        : "border-hairline bg-mist"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -190,7 +190,7 @@ export default function NotificationsPage() {
                           }}
                           disabled={markReadMutation.isPending}
                           aria-label={`Mark ${presentation.title} as read`}
-                          className="shrink-0 rounded-lg p-2 text-indigo-700 transition hover:bg-white disabled:opacity-50"
+                          className="shrink-0 rounded-lg p-2 text-tide transition hover:bg-white disabled:opacity-50"
                         >
                           <Check className="h-4 w-4" />
                         </button>
