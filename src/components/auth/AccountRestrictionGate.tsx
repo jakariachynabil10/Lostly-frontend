@@ -34,7 +34,7 @@ export function AccountRestrictionGate({
             <div className="space-y-2">
               <h1
                 id="account-restricted-title"
-                className="text-xl font-bold text-slate-900"
+                className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
               >
                 Account restricted
               </h1>
@@ -48,7 +48,7 @@ export function AccountRestrictionGate({
             type="button"
             onClick={() => void handleLogout()}
             disabled={isLoggingOut}
-            className="inline-flex items-center gap-2 rounded-xl bg-harbor px-4 py-2.5 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-tide disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-harbor px-4 py-2.5 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <LogOut aria-hidden="true" className="h-4 w-4" />
             {isLoggingOut ? "Signing out..." : "Log out"}
