@@ -12,24 +12,24 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
   const rounded = Math.round(score);
 
   let colorScheme = {
-    bg: "bg-tag",
-    text: "text-harbor",
-    badgeBg: "bg-tag text-harbor border-tag",
+    bg: "bg-amber-600",
+    text: "text-amber-800",
+    badgeBg: "bg-amber-50 text-amber-800 border-amber-200",
     label: "Possible Match",
   };
 
   if (score >= 90) {
     colorScheme = {
-      bg: "bg-moss",
-      text: "text-moss",
-      badgeBg: "bg-green-50 text-moss border-green-200",
+      bg: "bg-emerald-600",
+      text: "text-emerald-800",
+      badgeBg: "bg-emerald-50 text-emerald-800 border-emerald-200",
       label: "Very Strong Match",
     };
   } else if (score >= 75) {
     colorScheme = {
-      bg: "bg-tide",
-      text: "text-tide",
-      badgeBg: "bg-teal-50 text-tide border-teal-200",
+      bg: "bg-indigo-600",
+      text: "text-indigo-800",
+      badgeBg: "bg-indigo-50 text-indigo-800 border-indigo-200",
       label: "Strong Possible Match",
     };
   }
@@ -50,9 +50,9 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
 
   if (size === "lg") {
     return (
-      <div className="flex flex-col items-center justify-center p-5 bg-white rounded-xl border border-hairline">
+      <div role="img" aria-label={`Similarity score: ${rounded} percent, ${colorScheme.label}`} className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="relative w-28 h-28 flex items-center justify-center">
-          <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+          <svg aria-hidden="true" focusable="false" className="h-full w-full -rotate-90" viewBox="0 0 36 36">
             <path
               className="text-slate-100"
               strokeWidth="3.5"
@@ -61,7 +61,7 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
             <path
-              className={`${score >= 90 ? "text-moss" : score >= 75 ? "text-tide" : "text-tag"}`}
+              className={`${score >= 90 ? "text-emerald-700" : score >= 75 ? "text-indigo-600" : "text-amber-600"}`}
               strokeDasharray={`${rounded}, 100`}
               strokeLinecap="round"
               strokeWidth="3.5"
@@ -71,10 +71,10 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
             />
           </svg>
           <div className="absolute flex flex-col items-center justify-center">
-            <span className="text-2xl font-black tracking-tight text-slate-900">
+            <span className="tabular-nums text-2xl font-bold tracking-tight text-slate-900">
               {rounded}%
             </span>
-            <span className="text-[10px] uppercase font-bold text-slate-400">Match</span>
+            <span className="text-xs font-semibold text-slate-600">Match</span>
           </div>
         </div>
 

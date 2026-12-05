@@ -21,10 +21,10 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <Link
       href={`/${item.type === "LOST" ? "lost-items" : "found-items"}/${item.id}`}
-      className="group block overflow-hidden rounded-xl border border-hairline bg-white hover:border-tide focus-visible:outline-none"
+      className="group block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none"
     >
       {/* Media container */}
-      <div className="relative aspect-4/3 bg-mist overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}
@@ -45,12 +45,12 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
         {/* Top Badges */}
         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
           <Badge variant={isLost ? "lost" : "found"}>
-            {isLost ? "LOST" : "FOUND"}
+            {isLost ? "Lost" : "Found"}
           </Badge>
           {item.status === "MATCH_FOUND" && (
             <span className="inline-flex items-center gap-1 rounded-md bg-tag px-2 py-1 text-xs font-semibold text-harbor">
               <Sparkles className="w-2.5 h-2.5" />
-              {item.matchesCount ? `${item.matchesCount} Match` : "Match Found"}
+              {item.matchesCount ? `${item.matchesCount} matches` : "Match found"}
             </span>
           )}
           {item.status === "RESOLVED" && (
@@ -60,7 +60,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
 
         {/* Category Pill on bottom right of image */}
         <div className="absolute bottom-3 right-3">
-          <span className="px-2 py-1 text-xs font-medium bg-harbor text-white rounded-md flex items-center gap-1">
+          <span className="flex items-center gap-1 rounded-md bg-slate-900/90 px-2 py-1 text-xs font-medium text-white shadow-sm">
             <Tag className="w-2.5 h-2.5" />
             {item.category?.name || "Uncategorized"}
           </span>
@@ -70,27 +70,27 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       {/* Card Body */}
       <div className="p-4 space-y-2.5">
         <div>
-          <h3 className="font-semibold text-harbor text-base line-clamp-1">
+          <h3 className="line-clamp-1 text-base font-semibold text-slate-900">
             {item.itemName}
           </h3>
           {(item.brand || item.color) && (
-            <p className="text-[11px] text-slate-500 line-clamp-1">
-              {[item.brand, item.color].filter(Boolean).join(" • ")}
+            <p className="line-clamp-1 text-sm text-slate-600">
+              {[item.brand, item.color].filter(Boolean).join(", ")}
             </p>
           )}
         </div>
 
-        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+        <p className="line-clamp-2 text-sm leading-5 text-slate-600">
           {item.description}
         </p>
 
         {/* Metadata Footer */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-          <div className="flex items-center gap-1 truncate max-w-[55%]">
+        <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-3 text-xs text-slate-600">
+          <div className="flex max-w-[55%] items-center gap-1 truncate">
             <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <span className="truncate">{item.location}</span>
           </div>
-          <div className="flex items-center gap-1 shrink-0 text-slate-400">
+          <div className="flex shrink-0 items-center gap-1 tabular-nums text-slate-600">
             <Calendar className="w-3.5 h-3.5" />
             <span>{formattedDate}</span>
           </div>

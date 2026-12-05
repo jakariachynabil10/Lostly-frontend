@@ -10,7 +10,7 @@ import { ClaimableMatch, ItemReport } from "../../types";
 import { useAuth } from "../../context/AuthContext";
 import { Badge } from "../ui/Badge";
 import { MatchFactorsList } from "./MatchFactorsList";
-import { MatchTag } from "./MatchTag";
+import { SimilarityMeter } from "./SimilarityMeter";
 import { RequestClaimButton } from "../claims/RequestClaimButton";
 import {
   MapPin,
@@ -25,7 +25,6 @@ import {
   RotateCcw,
   ShieldCheck,
   AlertCircle,
-  ExternalLink,
 } from "lucide-react";
 
 export default function ItemDetailPage() {
@@ -351,21 +350,22 @@ export default function ItemDetailPage() {
                 const isSelected = selectedMatch?.id === match.id;
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={match.id}
                     onClick={() => {
                       setSelectedMatch(match);
                     }}
-                    className={`cursor-pointer rounded-2xl p-4 border transition-all ${
+                    aria-pressed={isSelected}
+                    className={`w-full rounded-xl border p-4 text-left shadow-sm transition-all duration-150 ${
                       isSelected
-                        ? "border-indigo-600 bg-indigo-50/20 shadow-md ring-2 ring-indigo-500/20"
-                        : "border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-slate-300 hover:shadow-xs"
+                        ? "border-indigo-300 bg-indigo-50 ring-2 ring-indigo-100"
+                        : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-md"
                     }`}
                   >
-                    <MatchTag lostItem={report.type === "LOST" ? report.itemName : counterpart.itemName} foundItem={report.type === "FOUND" ? report.itemName : counterpart.itemName} score={match.similarityScore} className="mb-3" />
-
-                    <div className="flex gap-3 items-center">
-                      <div className="relative w-16 h-16 rounded-xl bg-slate-200 overflow-hidden shrink-0">
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-start gap-3">
+                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                         {counterpart.imageUrl ? (
                           <Image
                             src={counterpart.imageUrl}
@@ -375,53 +375,46 @@ export default function ItemDetailPage() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-slate-400 text-[10px]">
+                          <div className="flex h-full w-full items-center justify-center text-xs text-slate-500">
                             No photo
                           </div>
                         )}
                       </div>
 
                       <div className="min-w-0">
-                        <h4 className="text-xs font-bold text-slate-900 truncate">
+                        <Badge size="sm" variant={counterpart.type === "LOST" ? "lost" : "found"}>{counterpart.type === "LOST" ? "Lost" : "Found"}</Badge>
+                        <h4 className="mt-1 truncate text-sm font-semibold text-slate-900">
                           {counterpart.itemName}
                         </h4>
-                        <p className="text-[11px] text-slate-500 truncate">
+                        <p className="truncate text-xs text-slate-600">
                           {counterpart.location}
                         </p>
-                        <p className="text-[10px] text-slate-400">
+                        <p className="text-xs tabular-nums text-slate-500">
                           {new Date(counterpart.date).toLocaleDateString()}
                         </p>
                       </div>
                     </div>
-
-                    <div className="mt-3 pt-3 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
-                      <span className="text-indigo-600 font-semibold">
-                        {isSelected ? "Inspecting factors below ↓" : "Click to view analysis"}
-                      </span>
-                      <ExternalLink className="w-3 h-3 text-slate-400" />
+                      <SimilarityMeter score={match.similarityScore} size="sm" />
                     </div>
-                  </div>
+                    <p className="border-t border-slate-200 pt-3 text-xs font-semibold text-indigo-700">{isSelected ? "Showing match details" : "Review match details"}</p>
+                  </button>
                 );
               })}
             </div>
 
             {/* Selected Match In-Depth Inspection Card */}
             {selectedMatch && selectedMatch.counterpart && (
-              <div className="bg-slate-50/70 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 animate-fade-in">
+              <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
-                      Match Inspection Details
-                    </span>
-                    <h3 className="text-lg font-bold text-slate-900">
-                      Pairing: &quot;{report.itemName}&quot; ↔ &quot;{selectedMatch.counterpart.itemName}&quot;
-                    </h3>
+                    <h3 className="text-lg font-semibold text-slate-900">Possible match details</h3>
+                    <p className="mt-1 text-sm text-slate-600">Compare this report with {selectedMatch.counterpart.itemName}.</p>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/${selectedMatch.counterpart.type === "LOST" ? "lost-items" : "found-items"}/${selectedMatch.counterpart.id}`}
-                      className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                     >
                       Open Matched Item
                     </Link>
@@ -446,8 +439,8 @@ export default function ItemDetailPage() {
                 </div>
 
                 {/* Similarity meter & comparison summary */}
-                <div className="space-y-5">
-                  <MatchTag lostItem={report.type === "LOST" ? report.itemName : selectedMatch.counterpart.itemName} foundItem={report.type === "FOUND" ? report.itemName : selectedMatch.counterpart.itemName} score={selectedMatch.similarityScore} />
+                <div className="grid gap-5 md:grid-cols-[220px_minmax(0,1fr)] md:items-start">
+                  <SimilarityMeter score={selectedMatch.similarityScore} size="lg" />
                   <MatchFactorsList factors={selectedMatch.matchingFactors} />
                 </div>
               </div>
