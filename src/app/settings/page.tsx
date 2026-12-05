@@ -91,7 +91,7 @@ export default function SettingsPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 space-y-8 px-4 py-12">
       <h1 className="text-3xl font-bold text-slate-900">Settings</h1>
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-hairline bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-slate-900">Profile</h2>
         <form onSubmit={saveProfile} className="mt-4 space-y-4">
           <label htmlFor="settings-name" className="block text-sm font-medium text-slate-700">
@@ -129,7 +129,7 @@ export default function SettingsPage() {
           </button>
         </form>
       </section>
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-hairline bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-slate-900">Change password</h2>
         <form onSubmit={savePassword} className="mt-4 space-y-4">
           <PasswordField

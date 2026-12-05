@@ -101,7 +101,7 @@ export default function ProfilePage() {
 
       <section
         aria-labelledby="profile-trust-status-title"
-        className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        className="space-y-3 rounded-xl border border-hairline bg-white p-5 sm:p-6"
       >
         <h2
           id="profile-trust-status-title"
@@ -119,7 +119,7 @@ export default function ProfilePage() {
       </section>
 
       {/* Main Profile Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-8">
+      <div className="bg-white rounded-xl border border-hairline p-5 sm:p-7 space-y-7">
         {/* Avatar banner */}
         <div className="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100">
           <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-md overflow-hidden">
