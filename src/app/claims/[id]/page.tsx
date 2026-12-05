@@ -106,7 +106,7 @@ export default function ClaimRoomPage() {
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
               Ownership verification
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Claim for {item.itemName}
             </h1>
           </div>

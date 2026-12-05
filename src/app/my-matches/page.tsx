@@ -50,7 +50,7 @@ export default function MyMatchesPage() {
             Your recovery matches
           </span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">My Matches</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">My matches</h1>
         <p className="text-sm text-slate-500">
           Compare possible matches and track any ownership claims.
         </p>
@@ -112,7 +112,7 @@ export default function MyMatchesPage() {
               return (
                 <article
                   key={match.id}
-                  className="grid gap-5 rounded-xl border border-hairline bg-white p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_250px]"
+                  className="grid min-w-0 gap-5 rounded-xl border border-hairline bg-white p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_250px]"
                 >
                   <div className="min-w-0 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
