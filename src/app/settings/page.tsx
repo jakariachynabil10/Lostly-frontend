@@ -85,12 +85,12 @@ export default function SettingsPage() {
   };
 
   if (loading || !user) {
-    return <main className="flex-1 p-8 text-center text-sm text-slate-600">Loading settings...</main>;
+    return <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 text-center text-sm text-slate-600 sm:px-6">Loading settings...</main>;
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 space-y-8 px-4 py-12">
-      <h1 className="text-3xl font-bold text-slate-900">Settings</h1>
+    <main className="mx-auto w-full max-w-2xl flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Settings</h1>
       <section className="rounded-xl border border-hairline bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-slate-900">Profile</h2>
         <form onSubmit={saveProfile} className="mt-4 space-y-4">

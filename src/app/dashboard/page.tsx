@@ -726,7 +726,7 @@ export default function DashboardPage() {
         </header>
 
         {/* Dashboard Body Content */}
-        <main className="flex-1 p-6 sm:p-8 max-w-[1500px] w-full mx-auto space-y-7">
+        <main className="mx-auto w-full max-w-6xl flex-1 space-y-7 px-4 py-6 sm:px-6 sm:py-8">
           {/* Guest Warning Banner if not logged in */}
           {!authLoading && !user && (
             <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200/70 flex items-center justify-between text-xs text-indigo-900">

@@ -73,7 +73,7 @@ export default function ProfilePage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-8">
       {/* Header */}
       <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Account Profile
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
