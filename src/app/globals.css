@@ -58,6 +58,7 @@
 .tabular-nums { font-variant-numeric: tabular-nums; }
 .landing-hero { background: linear-gradient(135deg, #eef2ff 0%, #fff 76%); }
 .landing-hero-enter { animation: landing-fade-up 450ms ease-out both; }
+footer li a { display: inline-flex; align-items: center; }
 @keyframes landing-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (prefers-reduced-motion: reduce) {

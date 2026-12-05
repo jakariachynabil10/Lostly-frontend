@@ -14,7 +14,7 @@ Cards use 12px corners, a 1px Slate border, and a soft shadow. Use hover elevati
 
 ## Components
 
-The shared primitives in `src/components/ui` include Button, Input, Textarea, Select, Label, Badge, Card, Dialog, DropdownMenu, Tabs, Tooltip, Accordion, Popover, Checkbox, Skeleton, Table, Pagination, Avatar, and Toast. `src/lib/utils.ts` provides `cn()`.
+The shared primitives in `src/components/ui` include Button, Input, Textarea, Select, Label, Badge, Card, Dialog, DropdownMenu, Tabs, Tooltip, Accordion, Popover, Checkbox, Skeleton, Table, Pagination, Avatar, and Toast. `src/components/layout` provides PageContainer and SectionHeader. `src/lib/utils.ts` provides `cn()`.
 
 ## Copy and accessibility
 
