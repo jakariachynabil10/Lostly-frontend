@@ -82,7 +82,7 @@ export function MyMatchCard({ match, isSignedIn }: MyMatchCardProps) {
           report={match.myItem}
           heading={isLostOwner ? "Your lost item" : "Your found item"}
         />
-        <div className="order-last md:order-none">
+        <div className="md:order-none">
           <ScoreRing score={match.similarityScore} />
         </div>
         <ReportSummary
@@ -107,13 +107,14 @@ export function MyMatchCard({ match, isSignedIn }: MyMatchCardProps) {
             View matched item
           </Link>
           {isSignedIn && (isLostOwner ? !match.claim : true) && (
-            <span className="[&_button]:min-h-11 [&_button]:rounded-lg [&_button]:text-sm">
+            <span className="block sm:inline-block [&_button]:min-h-11 [&_button]:w-full [&_button]:justify-center [&_button]:rounded-lg [&_button]:text-sm">
               <RequestClaimButton
                 matchId={match.id}
                 itemName={match.matchedItem.itemName}
                 claim={match.claim}
                 claimsReceivedCount={match.claimsReceivedCount}
                 role={isLostOwner ? "claimant" : "finder"}
+                buttonLabel="Request claim"
               />
             </span>
           )}

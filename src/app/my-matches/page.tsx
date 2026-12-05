@@ -18,8 +18,17 @@ function MatchCardSkeleton() {
       className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5"
     >
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_128px_minmax(0,1fr)] md:items-center md:gap-5">
-        {[0, 1].map((item) => (
-          <div key={item} className="flex min-w-0 gap-3">
+        <div className="flex min-w-0 gap-3">
+          <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-slate-200 sm:h-24 sm:w-24" />
+          <div className="min-w-0 flex-1 space-y-2 py-1">
+            <div className="h-3 w-28 animate-pulse rounded bg-slate-200" />
+            <div className="h-5 w-4/5 animate-pulse rounded bg-slate-200" />
+            <div className="h-5 w-16 animate-pulse rounded-full bg-slate-200" />
+            <div className="h-3 w-3/5 animate-pulse rounded bg-slate-200" />
+          </div>
+        </div>
+        <div className="mx-auto h-28 w-28 animate-pulse rounded-full border-[7px] border-slate-300" />
+        <div className="flex min-w-0 gap-3">
             <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-slate-200 sm:h-24 sm:w-24" />
             <div className="min-w-0 flex-1 space-y-2 py-1">
               <div className="h-3 w-28 animate-pulse rounded bg-slate-200" />
@@ -27,9 +36,7 @@ function MatchCardSkeleton() {
               <div className="h-5 w-16 animate-pulse rounded-full bg-slate-200" />
               <div className="h-3 w-3/5 animate-pulse rounded bg-slate-200" />
             </div>
-          </div>
-        ))}
-        <div className="order-last mx-auto h-28 w-28 animate-pulse rounded-full border-[7px] border-slate-200 md:order-none" />
+        </div>
       </div>
       <div className="mt-5 border-t border-slate-300 pt-4">
         <div className="h-4 w-32 animate-pulse rounded bg-slate-200" />
@@ -152,7 +159,7 @@ export default function MyMatchesPage() {
         <section className="rounded-xl border border-dashed border-slate-400 bg-white p-6 sm:p-8">
           <h2 className="text-xl font-bold text-slate-900">No matches yet</h2>
           <p className="mt-2 max-w-[68ch] text-sm leading-6 text-slate-700">
-            No matches yet. When a report of yours matches another, it will show up here.
+            When a report of yours matches another, it will show up here.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link
