@@ -19,16 +19,16 @@ import { EmptyState } from "./EmptyState";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 
 const colors = {
-  lost: "#e11d48",
-  found: "#059669",
-  recoveries: "#4f46e5",
-  category: "#7c3aed",
-  location: "#0891b2",
-  claim: "#d97706",
-  trust: "#2563eb",
-  low: "#10b981",
-  medium: "#f59e0b",
-  high: "#dc2626",
+  lost: "#b42318",
+  found: "#1f7a4d",
+  recoveries: "#1b6b73",
+  category: "#10243a",
+  location: "#4a5b6b",
+  claim: "#f2c230",
+  trust: "#1b6b73",
+  low: "#1f7a4d",
+  medium: "#4a5b6b",
+  high: "#b42318",
 };
 
 function hasValue(rows: Array<Record<string, string | number>>, fields: string[]) {
@@ -37,7 +37,7 @@ function hasValue(rows: Array<Record<string, string | number>>, fields: string[]
 
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-hairline bg-white p-5">
       <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
       {children}
     </section>

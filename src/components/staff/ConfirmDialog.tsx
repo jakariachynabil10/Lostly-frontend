@@ -41,7 +41,7 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
-        className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl"
+        className="w-full max-w-lg rounded-xl border border-hairline bg-white p-6 shadow-xl"
       >
         <h2 id="confirm-dialog-title" className="text-lg font-semibold text-slate-900">
           {title}
@@ -56,14 +56,14 @@ export function ConfirmDialog({
           onChange={(event) => setReason(event.target.value)}
           minLength={10}
           rows={4}
-          className="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          className="mt-2 w-full rounded-lg border border-hairline p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-tide"
         />
         <div className="mt-5 flex justify-end gap-3">
           <button
             type="button"
             onClick={onCancel}
             disabled={pending}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+            className="min-h-11 rounded-lg border border-hairline px-4 py-2 text-sm font-medium text-harbor"
           >
             Cancel
           </button>
@@ -71,7 +71,7 @@ export function ConfirmDialog({
             type="button"
             onClick={() => void onConfirm(reason.trim())}
             disabled={!validReason || pending}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-lg bg-tide px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             Confirm
           </button>

@@ -35,10 +35,10 @@ export function DataTable<T>({
   const totalPages = Math.ceil(total / pageSize);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+    <div className="overflow-hidden rounded-md border border-hairline bg-white">
+      <div className="max-h-[70vh] overflow-auto">
+        <table className="min-w-full divide-y divide-hairline text-left text-[13px]">
+          <thead className="sticky top-0 z-10 bg-mist text-xs font-semibold tracking-wide text-harbor">
             <tr>
               {columns.map((column) => (
                 <th
@@ -56,7 +56,7 @@ export function DataTable<T>({
                   {column.sortable && onSortChange ? (
                     <button
                       type="button"
-                      className="hover:text-indigo-700"
+                      className="min-h-11 hover:text-tide"
                       onClick={() => onSortChange(column.key)}
                     >
                       {column.label}
@@ -70,7 +70,7 @@ export function DataTable<T>({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.map((row) => (
-              <tr key={getRowKey(row)} className="text-slate-700">
+              <tr key={getRowKey(row)} className="min-h-12 text-secondary">
                 {columns.map((column) => (
                   <td key={column.key} className="px-4 py-3">
                     {column.render(row)}
@@ -91,7 +91,7 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
+      <div className="flex items-center justify-between border-t border-hairline px-4 py-3 text-sm text-secondary">
         <span>
           {total === 0
             ? "0 records"
