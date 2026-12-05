@@ -39,7 +39,7 @@ export default function ResetPasswordForm() {
 
   return (
     <main className="flex-1 px-4 py-12">
-      <section className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900">Reset password</h1>
         {complete ? (
           <div role="status" className="mt-4 space-y-4 text-sm text-slate-600">
@@ -59,15 +59,16 @@ export default function ResetPasswordForm() {
               autoComplete="new-password"
               minLength={6}
               required
+              aria-describedby={passwordError ? "new-password-error" : error ? "reset-error" : undefined}
               value={password}
               onChange={(event) => {
                 setPassword(event.target.value);
                 setPasswordError(null);
                 setError(null);
               }}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
             />
-            {passwordError && <p role="alert" className="text-sm text-rose-700">{passwordError}</p>}
+            {passwordError && <p id="new-password-error" role="alert" aria-live="polite" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{passwordError}</p>}
             <label htmlFor="confirm-password" className="block text-sm font-medium text-slate-700">
               Confirm new password
             </label>
@@ -76,20 +77,21 @@ export default function ResetPasswordForm() {
               type="password"
               autoComplete="new-password"
               required
+              aria-describedby={confirmError ? "confirm-password-error" : error ? "reset-error" : undefined}
               value={confirmPassword}
               onChange={(event) => {
                 setConfirmPassword(event.target.value);
                 setConfirmError(null);
                 setError(null);
               }}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
             />
-            {confirmError && <p role="alert" className="text-sm text-rose-700">{confirmError}</p>}
-            {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+            {confirmError && <p id="confirm-password-error" role="alert" aria-live="polite" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{confirmError}</p>}
+            {error && <p id="reset-error" role="alert" aria-live="polite" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="min-h-11 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-50"
             >
               {submitting ? "Updating..." : "Reset password"}
             </button>

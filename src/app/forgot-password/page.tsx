@@ -26,7 +26,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="flex-1 px-4 py-12">
-      <section className="mx-auto max-w-md border border-hairline bg-white p-6 sm:p-8 rounded-xl">
+      <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h1 className="text-2xl font-bold text-slate-900">Forgot password?</h1>
         {submitted ? (
           <div role="status" className="mt-4 space-y-4 text-sm text-slate-600">
@@ -52,15 +52,16 @@ export default function ForgotPasswordPage() {
               type="email"
               autoComplete="email"
               required
+              aria-describedby={error ? "forgot-email-error" : undefined}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
             />
-            {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+            {error && <p id="forgot-email-error" role="alert" aria-live="polite" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="min-h-11 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-50"
             >
               {submitting ? "Sending..." : "Send reset link"}
             </button>
