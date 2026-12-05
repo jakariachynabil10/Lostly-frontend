@@ -23,7 +23,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply min-h-screen bg-slate-50 font-sans text-slate-900 antialiased;
+    @apply min-h-screen bg-mist font-sans text-harbor antialiased;
     font-size: 16px;
     line-height: 1.6;
   }
@@ -31,15 +31,15 @@
     font-family: var(--font-schibsted), Inter, ui-sans-serif, system-ui, sans-serif;
     font-weight: 600;
     line-height: 1.2;
-    color: #0f172a;
+    color: var(--color-harbor);
   }
   h1 { letter-spacing: -0.035em; }
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-tide);
     outline-offset: 2px;
   }
   input, textarea, select { border-radius: 8px; }
-  ::selection { color: #0f172a; background: #c7d2fe; }
+  ::selection { color: var(--color-harbor); background: var(--color-primary-tint); }
 }
 
 .skip-link {
