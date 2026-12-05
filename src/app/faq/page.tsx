@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../components/ui/Accordion";
+import { PageContainer } from "../../components/layout/PageContainer";
 
 export const metadata: Metadata = {
   title: "Lostly FAQ",
@@ -15,17 +17,12 @@ const questions = [
 
 export default function FaqPage() {
   return (
-    <article className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Help center</p>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">Frequently asked questions</h1>
-      <dl className="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6">
-        {questions.map(([question, answer]) => (
-          <div key={question} className="py-6">
-            <dt className="font-semibold text-slate-900">{question}</dt>
-            <dd className="mt-2 leading-7 text-slate-600">{answer}</dd>
-          </div>
-        ))}
-      </dl>
-    </article>
+    <PageContainer as="article" className="max-w-4xl py-12 sm:py-16">
+      <h1 className="text-4xl font-bold tracking-tight text-slate-900">Frequently asked questions</h1>
+      <p className="mt-3 max-w-[68ch] leading-7 text-slate-600">Answers about claims, private verification, and possible matches.</p>
+      <Accordion type="single" collapsible className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+        {questions.map(([question, answer], index) => <AccordionItem key={question} value={`faq-${index}`} className="border-0"><AccordionTrigger>{question}</AccordionTrigger><AccordionContent className="max-w-[68ch] pb-5 leading-7">{answer}</AccordionContent></AccordionItem>)}
+      </Accordion>
+    </PageContainer>
   );
 }

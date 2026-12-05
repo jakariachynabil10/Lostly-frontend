@@ -1,8 +1,9 @@
 import React from "react";
+import type { ElementType } from "react";
 import { cn } from "../../lib/utils";
 
-export function PageContainer({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)} {...props} />;
+export function PageContainer({ as: Component = "div", className, ...props }: React.HTMLAttributes<HTMLDivElement> & { as?: ElementType }) {
+  return <Component className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)} {...props} />;
 }
 
 interface SectionHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
