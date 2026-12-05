@@ -12,6 +12,8 @@
   --color-slate: #4a5b6b;
   --color-moss: #1f7a4d;
   --color-alert: #b42318;
+  --font-public-sans: Arial, Helvetica, sans-serif;
+  --font-schibsted: "Arial", Helvetica, sans-serif;
   color-scheme: light;
 }
 

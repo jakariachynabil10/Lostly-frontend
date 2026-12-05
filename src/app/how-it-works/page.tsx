@@ -21,7 +21,6 @@ export default function HowItWorksPage() {
         {steps.map(([title, description], index) => (
           <li key={title} className="border-t-2 border-tide py-4">
             <span className="font-semibold tabular-nums text-tide">0{index + 1}</span>
-            </span>
             <div>
               <h2 className="mt-2 text-xl font-semibold text-harbor">{title}</h2>
               <p className="prose-content mt-2 leading-7 text-secondary">{description}</p>

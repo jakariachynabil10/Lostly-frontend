@@ -8,7 +8,7 @@ White on Harbor is 15.2:1; white on Tide is 6.2:1; Harbor on Tag is 10.4:1; Harb
 
 ## Type
 
-Schibsted Grotesk, weights 600 and 700, is for headings. Public Sans, weights 400 and 600, is for body text. The type scale is 14, 16, 20, 25, 31, 39, and 49px. Body line height is 1.6; headings use 1.15–1.25. Keep prose to 68ch and use tabular numbers for scores, counts, and dates.
+Schibsted Grotesk, weights 600 and 700, is the heading role; Public Sans, weights 400 and 600, is the body role. Google Fonts could not be fetched in the build environment, so the app uses Arial and Helvetica system stacks for those roles. The type scale is 14, 16, 20, 25, 31, 39, and 49px. Body line height is 1.6; headings use 1.15–1.25. Keep prose to 68ch and use tabular numbers for scores, counts, and dates.
 
 ## Shape and depth
 
