@@ -8,8 +8,8 @@ import { api } from "../../lib/api";
 import { ClaimableMatch, ItemReport } from "../../types";
 import { useAuth } from "../../context/AuthContext";
 import { Badge } from "../ui/Badge";
-import { SimilarityMeter } from "./SimilarityMeter";
 import { MatchFactorsList } from "./MatchFactorsList";
+import { MatchTag } from "./MatchTag";
 import { RequestClaimButton } from "../claims/RequestClaimButton";
 import {
   MapPin,
@@ -359,22 +359,7 @@ export default function ItemDetailPage() {
                         : "border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-slate-300 hover:shadow-xs"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        Opposite: {counterpart.type}
-                      </span>
-                      <span
-                        className={`text-xs font-black px-2.5 py-0.5 rounded-full ${
-                          match.similarityScore >= 90
-                            ? "bg-emerald-100 text-emerald-800"
-                            : match.similarityScore >= 75
-                            ? "bg-indigo-100 text-indigo-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {Math.round(match.similarityScore)}% Match
-                      </span>
-                    </div>
+                    <MatchTag lostItem={report.type === "LOST" ? report.itemName : counterpart.itemName} foundItem={report.type === "FOUND" ? report.itemName : counterpart.itemName} score={match.similarityScore} className="mb-3" />
 
                     <div className="flex gap-3 items-center">
                       <div className="w-16 h-16 rounded-xl bg-slate-200 overflow-hidden shrink-0">
@@ -456,13 +441,9 @@ export default function ItemDetailPage() {
                 </div>
 
                 {/* Similarity meter & comparison summary */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                  <div className="md:col-span-1">
-                    <SimilarityMeter score={selectedMatch.similarityScore} size="lg" />
-                  </div>
-                  <div className="md:col-span-2">
-                    <MatchFactorsList factors={selectedMatch.matchingFactors} />
-                  </div>
+                <div className="space-y-5">
+                  <MatchTag lostItem={report.type === "LOST" ? report.itemName : selectedMatch.counterpart.itemName} foundItem={report.type === "FOUND" ? report.itemName : selectedMatch.counterpart.itemName} score={selectedMatch.similarityScore} />
+                  <MatchFactorsList factors={selectedMatch.matchingFactors} />
                 </div>
               </div>
             )}

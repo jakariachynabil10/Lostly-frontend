@@ -12,24 +12,24 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
   const rounded = Math.round(score);
 
   let colorScheme = {
-    bg: "bg-amber-500",
-    text: "text-amber-700",
-    badgeBg: "bg-amber-50 text-amber-700 border-amber-200",
+    bg: "bg-tag",
+    text: "text-harbor",
+    badgeBg: "bg-tag text-harbor border-tag",
     label: "Possible Match",
   };
 
   if (score >= 90) {
     colorScheme = {
-      bg: "bg-emerald-500",
-      text: "text-emerald-700",
-      badgeBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      bg: "bg-moss",
+      text: "text-moss",
+      badgeBg: "bg-green-50 text-moss border-green-200",
       label: "Very Strong Match",
     };
   } else if (score >= 75) {
     colorScheme = {
-      bg: "bg-indigo-600",
-      text: "text-indigo-700",
-      badgeBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
+      bg: "bg-tide",
+      text: "text-tide",
+      badgeBg: "bg-teal-50 text-tide border-teal-200",
       label: "Strong Possible Match",
     };
   }
@@ -50,7 +50,7 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
 
   if (size === "lg") {
     return (
-      <div className="flex flex-col items-center justify-center p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col items-center justify-center p-5 bg-white rounded-xl border border-hairline">
         <div className="relative w-28 h-28 flex items-center justify-center">
           <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
             <path
@@ -61,7 +61,7 @@ export const SimilarityMeter: React.FC<SimilarityMeterProps> = ({
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
             <path
-              className={`${score >= 90 ? "text-emerald-500" : score >= 75 ? "text-indigo-600" : "text-amber-500"} transition-all duration-1000 ease-out`}
+              className={`${score >= 90 ? "text-moss" : score >= 75 ? "text-tide" : "text-tag"}`}
               strokeDasharray={`${rounded}, 100`}
               strokeLinecap="round"
               strokeWidth="3.5"

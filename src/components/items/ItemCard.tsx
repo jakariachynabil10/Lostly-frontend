@@ -20,15 +20,15 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <Link
       href={`/${item.type === "LOST" ? "lost-items" : "found-items"}/${item.id}`}
-      className="group block bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 hover:-translate-y-0.5"
+      className="group block overflow-hidden rounded-xl border border-hairline bg-white hover:border-tide focus-visible:outline-none"
     >
       {/* Media container */}
-      <div className="relative aspect-4/3 bg-slate-100 overflow-hidden">
+      <div className="relative aspect-4/3 bg-mist overflow-hidden">
         {item.imageUrl ? (
           <img
             src={item.imageUrl}
             alt={item.itemName}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 text-slate-400 p-4 text-center">
@@ -45,7 +45,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
             {isLost ? "LOST" : "FOUND"}
           </Badge>
           {item.status === "MATCH_FOUND" && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white shadow-xs animate-pulse">
+            <span className="inline-flex items-center gap-1 rounded-md bg-tag px-2 py-1 text-xs font-semibold text-harbor">
               <Sparkles className="w-2.5 h-2.5" />
               {item.matchesCount ? `${item.matchesCount} Match` : "Match Found"}
             </span>
@@ -57,7 +57,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
 
         {/* Category Pill on bottom right of image */}
         <div className="absolute bottom-3 right-3">
-          <span className="px-2 py-1 text-[11px] font-medium bg-slate-900/75 backdrop-blur-md text-white rounded-md shadow-xs flex items-center gap-1">
+          <span className="px-2 py-1 text-xs font-medium bg-harbor text-white rounded-md flex items-center gap-1">
             <Tag className="w-2.5 h-2.5" />
             {item.category?.name || "Uncategorized"}
           </span>
@@ -67,7 +67,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       {/* Card Body */}
       <div className="p-4 space-y-2.5">
         <div>
-          <h3 className="font-semibold text-slate-900 text-sm group-hover:text-indigo-600 transition-colors line-clamp-1">
+          <h3 className="font-semibold text-harbor text-base line-clamp-1">
             {item.itemName}
           </h3>
           {(item.brand || item.color) && (
