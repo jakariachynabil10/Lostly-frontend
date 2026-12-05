@@ -37,8 +37,8 @@ export function DataTable<T>({
   return (
     <div className="overflow-hidden rounded-md border border-hairline bg-white">
       <div className="max-h-[70vh] overflow-auto">
-        <table className="min-w-full divide-y divide-hairline text-left text-[13px]">
-          <thead className="sticky top-0 z-10 bg-mist text-xs font-semibold tracking-wide text-harbor">
+        <table className="min-w-full divide-y divide-hairline text-left text-[13px] tabular-nums">
+          <thead className="sticky top-0 z-10 bg-slate-50 text-xs font-semibold tracking-wide text-harbor">
             <tr>
               {columns.map((column) => (
                 <th
@@ -70,7 +70,7 @@ export function DataTable<T>({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.map((row) => (
-              <tr key={getRowKey(row)} className="min-h-12 text-secondary">
+              <tr key={getRowKey(row)} className="min-h-12 text-secondary transition-colors hover:bg-slate-50">
                 {columns.map((column) => (
                   <td key={column.key} className="px-4 py-3">
                     {column.render(row)}
@@ -102,7 +102,7 @@ export function DataTable<T>({
             type="button"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
-            className="rounded-md border border-slate-300 px-3 py-1.5 disabled:opacity-50"
+            className="min-h-11 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 disabled:opacity-50"
           >
             Previous
           </button>
@@ -110,7 +110,7 @@ export function DataTable<T>({
             type="button"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
-            className="rounded-md border border-slate-300 px-3 py-1.5 disabled:opacity-50"
+            className="min-h-11 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 disabled:opacity-50"
           >
             Next
           </button>
