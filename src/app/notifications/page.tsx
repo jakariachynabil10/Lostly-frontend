@@ -92,7 +92,7 @@ export default function NotificationsPage() {
               <Bell className="h-5 w-5" />
               <span className="text-xs font-semibold uppercase tracking-wider">Inbox</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Notifications</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Notifications</h1>
             <p className="mt-1 text-sm text-slate-500">
               Updates about matches, claims, and item recovery.
             </p>
