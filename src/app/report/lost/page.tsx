@@ -207,7 +207,7 @@ export default function ReportLostPage() {
       )}
 
       {isTrustRestricted && (
-        <p role="status" className="rounded-2xl border border-slate-300 bg-white p-4 text-sm text-slate-800">
+        <p role="status" className="rounded-xl border border-hairline bg-white p-4 text-sm text-harbor">
           Your account cannot create reports while this restriction is in place.
         </p>
       )}
@@ -215,7 +215,7 @@ export default function ReportLostPage() {
       {/* Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6"
+        className="bg-white p-5 sm:p-7 rounded-xl border border-hairline space-y-6"
       >
         <fieldset
           disabled={isTrustRestricted}
