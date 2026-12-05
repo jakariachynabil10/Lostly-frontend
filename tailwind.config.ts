@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 const config: Config = {
   content: [
@@ -18,18 +19,6 @@ const config: Config = {
         secondary: "var(--color-slate)",
         moss: "var(--color-moss)",
         alert: "var(--color-alert)",
-        indigo: {
-          50: "#eff7f7", 100: "#d7edef", 200: "#b6dcdf", 300: "#87c2c7", 400: "#47949b",
-          500: "#1b6b73", 600: "#1b6b73", 700: "#15545b", 800: "#10243a", 900: "#10243a", 950: "#10243a",
-        },
-        rose: {
-          50: "#fbefee", 100: "#f5d9d7", 200: "#e8b0ac", 300: "#dc8881", 400: "#d05f56",
-          500: "#c23d32", 600: "#b42318", 700: "#991f16", 800: "#781c16", 900: "#5a1814", 950: "#421411",
-        },
-        emerald: {
-          50: "#edf6f1", 100: "#d6eadf", 200: "#add5be", 300: "#7dbb99", 400: "#4a9d70",
-          500: "#1f7a4d", 600: "#1f7a4d", 700: "#1a6442", 800: "#145137", 900: "#103e2e", 950: "#0d3025",
-        },
         brand: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -43,20 +32,12 @@ const config: Config = {
           900: "#312e81",
           950: "#1e1b4b",
         },
-        lost: {
-          light: "#fee2e2",
-          DEFAULT: "#ef4444",
-          dark: "#b91c1c",
-        },
-        found: {
-          light: "#dcfce7",
-          DEFAULT: "#10b981",
-          dark: "#047857",
-        },
+        lost: { light: "#fff1f2", DEFAULT: "#e11d48", dark: "#be123c" },
+        found: { light: "#ecfdf5", DEFAULT: "#059669", dark: "#047857" },
       },
       fontFamily: {
-        sans: ["var(--font-public-sans)", "Arial", "sans-serif"],
-        heading: ["var(--font-schibsted)", "Arial", "sans-serif"],
+        sans: ["var(--font-public-sans)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-schibsted)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         "2xs": "0 1px 2px 0 rgba(0, 0, 0, 0.02)",
@@ -79,7 +60,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [animate],
 };
 
 export default config;

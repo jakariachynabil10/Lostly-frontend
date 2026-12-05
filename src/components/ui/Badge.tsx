@@ -1,4 +1,5 @@
 import React from "react";
+import { Check, CircleHelp, PackageCheck, PackageX, X } from "lucide-react";
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -25,21 +26,23 @@ export const Badge: React.FC<BadgeProps> = ({
   const sizeClasses = size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs";
 
   const variantClasses = {
-    lost: "bg-red-50 text-alert border-red-200 font-semibold",
-    found: "bg-green-50 text-moss border-green-200 font-semibold",
-    active: "bg-teal-50 text-tide border-teal-200 font-semibold",
-    match_found: "bg-tag text-harbor border-tag font-semibold",
-    resolved: "bg-green-50 text-moss border-green-200 font-semibold",
+    lost: "bg-rose-50 text-rose-700 border-rose-200 font-semibold",
+    found: "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold",
+    active: "bg-indigo-50 text-indigo-700 border-indigo-200 font-semibold",
+    match_found: "bg-amber-50 text-amber-800 border-amber-200 font-semibold",
+    resolved: "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold",
     closed: "bg-mist text-secondary border-hairline font-medium",
-    strong: "bg-green-50 text-moss border-green-200 font-bold",
-    possible: "bg-teal-50 text-tide border-teal-200 font-bold",
-    neutral: "bg-mist text-secondary border-hairline font-medium",
+    strong: "bg-emerald-50 text-emerald-800 border-emerald-200 font-bold",
+    possible: "bg-indigo-50 text-indigo-800 border-indigo-200 font-bold",
+    neutral: "bg-slate-100 text-slate-700 border-slate-200 font-medium",
   }[variant];
+  const StatusIcon = variant === "lost" ? PackageX : variant === "found" ? PackageCheck : variant === "resolved" || variant === "strong" ? Check : variant === "closed" ? X : variant === "possible" ? CircleHelp : null;
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md border ${sizeClasses} ${variantClasses} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border ${sizeClasses} ${variantClasses} ${className}`}
     >
+      {StatusIcon && <StatusIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
       {children}
     </span>
   );
