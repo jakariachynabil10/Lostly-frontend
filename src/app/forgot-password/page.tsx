@@ -25,8 +25,8 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex-1 px-4 py-16">
-      <section className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <main className="flex-1 px-4 py-12">
+      <section className="mx-auto max-w-md border border-hairline bg-white p-6 sm:p-8 rounded-xl">
         <h1 className="text-2xl font-bold text-slate-900">Forgot password?</h1>
         {submitted ? (
           <div role="status" className="mt-4 space-y-4 text-sm text-slate-600">

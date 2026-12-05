@@ -140,7 +140,7 @@ function VerifyEmailContent() {
   const resendLabel = resendSeconds > 0 ? `Resend code (${resendSeconds}s)` : "Resend code";
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-16 bg-gradient-to-b from-indigo-50 via-white to-slate-50">
+    <div className="flex-1 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-indigo-500/5 sm:p-10">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/20">
@@ -223,7 +223,7 @@ export default function VerifyEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex-1 flex items-center justify-center px-4 py-16 bg-gradient-to-b from-indigo-50 via-white to-slate-50">
+        <div className="flex-1 flex items-center justify-center px-4 py-12">
           <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-indigo-500/5 sm:p-10 animate-pulse">
             <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-indigo-100" />
             <div className="mx-auto h-6 w-40 rounded bg-slate-200" />

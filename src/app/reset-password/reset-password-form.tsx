@@ -38,7 +38,7 @@ export default function ResetPasswordForm() {
   };
 
   return (
-    <main className="flex-1 px-4 py-16">
+    <main className="flex-1 px-4 py-12">
       <section className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">Reset password</h1>
         {complete ? (
