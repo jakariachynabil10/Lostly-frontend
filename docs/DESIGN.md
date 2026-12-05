@@ -2,7 +2,7 @@
 
 ## Colors
 
-Use Indigo `#4F46E5` for primary actions, Indigo `#4338CA` for hover, and Indigo tint `#EEF2FF`. Use Slate `#F8FAFC` for page backgrounds, white for surfaces, Slate `#E2E8F0` for borders, `#0F172A` for primary text, and `#475569` for secondary text. Lost reports use Rose `#E11D48` with `#FFF1F2`; found reports use Emerald `#059669` with `#ECFDF5`. Amber `#D97706` indicates warnings, Red `#DC2626` indicates errors, and Emerald indicates success. Lost and Found always pair color with an icon and text.
+Use Indigo `#4F46E5` for primary actions, Indigo `#4338CA` for hover, and Indigo tint `#EEF2FF`. Use Slate `#F8FAFC` for page backgrounds, white for surfaces, Slate `#8794A2` for visible borders, `#0F172A` for primary text, and `#475569` for secondary text. Lost reports use Rose `#E11D48` with `#FFF1F2`; found reports use Emerald `#059669` with `#ECFDF5`. Amber `#D97706` indicates warnings, Red `#DC2626` indicates errors, and Emerald indicates success. Lost and Found always pair color with an icon and text.
 
 ## Type
 
