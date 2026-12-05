@@ -23,8 +23,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${publicSans.variable} ${schibsted.variable} min-h-screen flex flex-col`}>
         <AppProviders>
-          <Navbar />
           <a className="skip-link" href="#main-content">Skip to content</a>
+          <Navbar />
           <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
           <Footer />
         </AppProviders>
