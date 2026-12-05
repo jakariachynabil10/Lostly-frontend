@@ -9,6 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        harbor: "var(--color-harbor)",
+        tide: "var(--color-tide)",
+        tag: "var(--color-tag)",
+        mist: "var(--color-mist)",
+        surface: "var(--color-surface)",
+        hairline: "var(--color-hairline)",
+        secondary: "var(--color-slate)",
+        moss: "var(--color-moss)",
+        alert: "var(--color-alert)",
         brand: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -32,6 +41,10 @@ const config: Config = {
           DEFAULT: "#10b981",
           dark: "#047857",
         },
+      },
+      fontFamily: {
+        sans: ["var(--font-public-sans)", "Arial", "sans-serif"],
+        heading: ["var(--font-schibsted)", "Arial", "sans-serif"],
       },
       boxShadow: {
         "2xs": "0 1px 2px 0 rgba(0, 0, 0, 0.02)",
