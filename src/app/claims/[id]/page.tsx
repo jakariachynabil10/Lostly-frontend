@@ -13,9 +13,11 @@ import { FinderClaimControls } from "../../../components/claims/FinderClaimContr
 import { TrustSafetyClaimActions } from "../../../components/trust/TrustSafetyClaimActions";
 import { useAuth } from "../../../context/AuthContext";
 import { useClaim, useUpdateClaim } from "../../../lib/claims-api";
+import { usePageTitle } from "../../../lib/use-page-title";
 import { MatchTag } from "../../../components/items/MatchTag";
 
 export default function ClaimRoomPage() {
+  usePageTitle("Claim Room | Lostly");
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();

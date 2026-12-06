@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { api } from "../../lib/api";
+import { usePageTitle } from "../../lib/use-page-title";
 import { Category, PaginatedReports } from "../../types";
 import { ItemCard } from "../../components/items/ItemCard";
 import {
@@ -18,6 +19,7 @@ import {
 import { Pagination } from "../../components/ui/Pagination";
 
 function FoundItemsContent() {
+  usePageTitle("Found Items | Lostly");
   const searchParams = useSearchParams();
   const initialSearch = searchParams.get("search") || "";
 

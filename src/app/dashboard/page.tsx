@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../context/AuthContext";
 import { api } from "../../lib/api";
+import { usePageTitle } from "../../lib/use-page-title";
 import { TrustStatusBadge } from "../../components/trust/TrustStatusBadge";
 import { useOwnerTrustStatus } from "../../lib/trust-api";
 import {
@@ -148,6 +149,7 @@ function generateSplinePath(
 }
 
 export default function DashboardPage() {
+  usePageTitle("Dashboard | Lostly");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, logout, loading: authLoading } = useAuth();

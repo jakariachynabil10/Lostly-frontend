@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { requestPasswordReset } from "../../lib/password-api";
+import { usePageTitle } from "../../lib/use-page-title";
 
 export default function ForgotPasswordPage() {
+  usePageTitle("Forgot Password | Lostly");
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);

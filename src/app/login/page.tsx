@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import { usePageTitle } from "../../lib/use-page-title";
 import { Compass, Mail, Lock, ArrowRight, AlertCircle, Sparkles } from "lucide-react";
 
 export default function LoginPage() {
+  usePageTitle("Sign In | Lostly");
   const router = useRouter();
   const { login } = useAuth();
   const [email, setEmail] = useState("");

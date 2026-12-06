@@ -13,6 +13,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { usePageTitle } from "../../lib/use-page-title";
 import {
   getNotifications,
   getNotificationPresentation,
@@ -24,6 +25,7 @@ import {
 const PAGE_SIZE = 10;
 
 export default function NotificationsPage() {
+  usePageTitle("Notifications | Lostly");
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const queryClient = useQueryClient();

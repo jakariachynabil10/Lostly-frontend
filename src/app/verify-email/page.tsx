@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import axios from "axios";
 import { AlertCircle, ArrowRight, CheckCircle2, Mail, RefreshCw } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { usePageTitle } from "../../lib/use-page-title";
 
 const CODE_LENGTH = 6;
 
@@ -18,6 +19,7 @@ function maskEmail(email: string) {
 }
 
 function VerifyEmailContent() {
+  usePageTitle("Verify Email | Lostly");
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = useMemo(() => {

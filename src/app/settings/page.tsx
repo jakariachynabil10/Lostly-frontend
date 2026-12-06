@@ -5,6 +5,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { changePassword } from "../../lib/password-api";
+import { usePageTitle } from "../../lib/use-page-title";
 
 function errorMessage(error: unknown, fallback: string): string {
   if (axios.isAxiosError<{ message?: string }>(error)) {
@@ -14,6 +15,7 @@ function errorMessage(error: unknown, fallback: string): string {
 }
 
 export default function SettingsPage() {
+  usePageTitle("Settings | Lostly");
   const router = useRouter();
   const { user, loading, updateProfile } = useAuth();
   const [name, setName] = useState("");

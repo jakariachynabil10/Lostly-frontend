@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { TrustStatusBadge } from "../../components/trust/TrustStatusBadge";
 import { useOwnerTrustStatus } from "../../lib/trust-api";
+import { usePageTitle } from "../../lib/use-page-title";
 import {
   User as UserIcon,
   Mail,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 
 export default function ProfilePage() {
+  usePageTitle("Profile | Lostly");
   const router = useRouter();
   const { user, loading: authLoading, updateProfile } = useAuth();
   const trustStatusQuery = useOwnerTrustStatus(Boolean(user) && !authLoading);
@@ -31,6 +33,12 @@ export default function ProfilePage() {
   } | null>(null);
 
   useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/login?redirect=/profile");
+    }
+  }, [authLoading, router, user]);
+
+  useEffect(() => {
     if (user) {
       setName(user.name || "");
       setProfileImage(user.profileImage || "");
@@ -38,7 +46,6 @@ export default function ProfilePage() {
   }, [user]);
 
   if (!authLoading && !user) {
-    router.push("/login?redirect=/profile");
     return null;
   }
 

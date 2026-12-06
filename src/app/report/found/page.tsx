@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../../context/AuthContext";
 import { api } from "../../../lib/api";
+import { usePageTitle } from "../../../lib/use-page-title";
 import { getFriendlyRestrictedActionMessage } from "../../../lib/trust-api";
 import { Category } from "../../../types";
 import {
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 
 export default function ReportFoundPage() {
+  usePageTitle("Report Found Item | Lostly");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, trustStatus, loading: authLoading } = useAuth();

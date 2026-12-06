@@ -14,6 +14,7 @@ import {
 import { ClaimStatusBadge } from "../../components/claims/ClaimStatusBadge";
 import { useAuth } from "../../context/AuthContext";
 import { useMyClaims } from "../../lib/claims-api";
+import { usePageTitle } from "../../lib/use-page-title";
 import { ClaimRole, ClaimStatus } from "../../types";
 
 const CLAIM_STATUSES: ClaimStatus[] = [
@@ -26,6 +27,7 @@ const CLAIM_STATUSES: ClaimStatus[] = [
 ];
 
 export default function MyClaimsPage() {
+  usePageTitle("My Claims | Lostly");
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [role, setRole] = useState<ClaimRole>("claimant");
