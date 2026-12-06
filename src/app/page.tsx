@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, CircleHelp, Clock3, MapPin, PackageCheck, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
-import { ItemReport } from "../types";
+import { ItemReport, PublicStats } from "../types";
 import { ItemCard } from "../components/items/ItemCard";
 import { Badge } from "../components/ui/Badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/Accordion";
@@ -42,6 +42,14 @@ export default function HomePage() {
       const res = await api.get("/reports", { params: { type: "FOUND", limit: 4, sortBy: "createdAt", sortOrder: "desc" } });
       return res.data?.data?.reports as ItemReport[];
     },
+  });
+  const { data: publicStats, isLoading: loadingStats } = useQuery({
+    queryKey: ["public-stats"],
+    queryFn: async () => {
+      const res = await api.get("/public/stats");
+      return res.data?.data as PublicStats;
+    },
+    staleTime: 60 * 1000,
   });
 
   const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -96,8 +104,40 @@ export default function HomePage() {
       </section>
 
       <PageContainer>
-        <section className="border-b border-slate-200 py-8" aria-label="Community updates">
-          <div className="flex items-start gap-3"><CircleHelp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" /><div><h2 className="text-sm font-semibold text-slate-900">Community updates</h2><p className="mt-1 text-sm text-slate-600">Stats will appear here when a public stats feed is available.</p></div></div>
+        <section className="border-b border-slate-200 py-8" aria-label="Community statistics">
+          {loadingStats ? (
+            <div role="status" aria-label="Loading community statistics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[1, 2, 3, 4].map((key) => (
+                <div key={key} className="h-24 animate-pulse rounded-xl bg-slate-200" />
+              ))}
+            </div>
+          ) : publicStats &&
+            (publicStats.totalReports > 0 ||
+              publicStats.activeReports > 0 ||
+              publicStats.recoveries > 0 ||
+              publicStats.categoriesCount > 0) ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { label: "Total reports", value: publicStats.totalReports },
+                { label: "Active reports", value: publicStats.activeReports },
+                { label: "Successful recoveries", value: publicStats.recoveries },
+                { label: "Categories covered", value: publicStats.categoriesCount },
+              ].map(({ label, value }) => (
+                <div key={label} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p className="text-xs font-semibold text-slate-500">{label}</p>
+                  <p className="mt-2 tabular-nums text-3xl font-bold text-slate-900">{value}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex items-start gap-3">
+              <CircleHelp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900">Community updates</h2>
+                <p className="mt-1 text-sm text-slate-600">Be the first to report a lost or found item and help grow the community.</p>
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="py-14 sm:py-16">
