@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AuditLogList, getAuditLogs } from "../../lib/staff-api";
 import { DataTable, DataTableColumn } from "./DataTable";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
+import { FilterBar, PageHeader } from "./StaffKit";
 
 interface Filters {
   actorId: string;
@@ -35,6 +36,7 @@ export function AuditLogsPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => setFilters(filtersFromQuery(query)), [query]);
   useEffect(() => {
@@ -54,7 +56,7 @@ export function AuditLogsPage() {
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   const applyFilters = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -89,12 +91,13 @@ export function AuditLogsPage() {
             type="button"
             aria-expanded={expanded === row.id}
             onClick={() => setExpanded((current) => current === row.id ? null : row.id)}
-            className="font-medium text-indigo-700 underline"
+            aria-controls={`audit-metadata-${row.id}`}
+            className="min-h-11 font-semibold text-[#315FC4] underline underline-offset-2"
           >
             {expanded === row.id ? "Hide" : "View"}
           </button>
           {expanded === row.id && (
-            <pre className="mt-2 max-w-md overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-3 text-left text-xs text-slate-700">
+            <pre id={`audit-metadata-${row.id}`} className="mt-2 max-w-md overflow-auto whitespace-pre-wrap rounded-lg bg-[#F1F4F9] p-3 text-left text-xs text-[#384252]">
               {JSON.stringify(row.metadata, null, 2)}
             </pre>
           )}
@@ -104,22 +107,21 @@ export function AuditLogsPage() {
   ];
 
   if (loading && !result) return <StaffSkeleton label="Loading audit logs" />;
-  if (error) return <StaffErrorState message={error} />;
+  if (error) return <StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
 
   return (
     <main>
-      <h2 className="text-2xl font-bold text-slate-900">Audit logs</h2>
-      <p className="mt-1 text-sm text-slate-600">Read-only record of administrative actions.</p>
-      <form onSubmit={applyFilters} className="my-5 flex flex-wrap items-end gap-3">
+      <PageHeader title="Audit logs" description="Read-only record of administrative actions." />
+      <FilterBar onSubmit={applyFilters}>
         <FilterField label="Actor ID" value={filters.actorId} onChange={(actorId) => setFilters({ ...filters, actorId })} />
         <FilterField label="Action" value={filters.action} onChange={(action) => setFilters({ ...filters, action })} />
         <FilterField label="Target type" value={filters.targetType} onChange={(targetType) => setFilters({ ...filters, targetType })} />
         <FilterField label="From" type="date" value={filters.startDate} onChange={(startDate) => setFilters({ ...filters, startDate })} />
         <FilterField label="To" type="date" value={filters.endDate} onChange={(endDate) => setFilters({ ...filters, endDate })} />
-        <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white">
+        <button className="min-h-11 rounded-lg bg-[#315FC4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#244B9F]">
           Apply filters
         </button>
-      </form>
+      </FilterBar>
       {result && (
         <DataTable
           rows={result.auditLogs}
@@ -151,13 +153,13 @@ function FilterField({
   type?: string;
 }) {
   return (
-    <label className="grid gap-1 text-xs font-medium text-slate-700">
+    <label className="grid gap-1 text-xs font-semibold text-[#4D5868]">
       {label}
       <input
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
       />
     </label>
   );
