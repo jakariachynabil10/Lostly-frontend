@@ -35,10 +35,10 @@ export function DataTable<T>({
   const totalPages = Math.ceil(total / pageSize);
 
   return (
-    <div className="overflow-hidden rounded-md border border-hairline bg-white">
+    <div className="staff-card overflow-hidden">
       <div className="max-h-[70vh] overflow-auto">
-        <table className="min-w-full divide-y divide-hairline text-left text-[13px] tabular-nums">
-          <thead className="sticky top-0 z-10 bg-slate-50 text-xs font-semibold tracking-wide text-harbor">
+        <table className="min-w-full divide-y divide-[#E6E9F0] text-left text-sm tabular-nums">
+          <thead className="sticky top-0 z-10 bg-[#F1F4F9] text-xs font-semibold tracking-wide text-[#4D5868]">
             <tr>
               {columns.map((column) => (
                 <th
@@ -56,7 +56,7 @@ export function DataTable<T>({
                   {column.sortable && onSortChange ? (
                     <button
                       type="button"
-                      className="min-h-11 hover:text-tide"
+                      className="min-h-11 hover:text-[#244B9F]"
                       onClick={() => onSortChange(column.key)}
                     >
                       {column.label}
@@ -68,9 +68,9 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#E6E9F0]">
             {rows.map((row) => (
-              <tr key={getRowKey(row)} className="min-h-12 text-secondary transition-colors hover:bg-slate-50">
+              <tr key={getRowKey(row)} className="h-14 text-[#555E6B] transition-colors hover:bg-[#F7F9FC]">
                 {columns.map((column) => (
                   <td key={column.key} className="px-4 py-3">
                     {column.render(row)}
@@ -82,7 +82,7 @@ export function DataTable<T>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-4 py-8 text-center text-slate-600"
+                  className="px-4 py-8 text-center text-[#555E6B]"
                 >
                   No records found.
                 </td>
@@ -91,7 +91,7 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between border-t border-hairline px-4 py-3 text-sm text-secondary">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E9F0] px-4 py-3 text-sm text-[#555E6B]">
         <span>
           {total === 0
             ? "0 records"
@@ -102,7 +102,7 @@ export function DataTable<T>({
             type="button"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
-            className="min-h-11 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 disabled:opacity-50"
+            className="min-h-11 rounded-lg border border-[#D7DDE7] px-3 py-1.5 text-sm font-semibold text-[#384252] hover:bg-[#F5F6FA] disabled:opacity-50"
           >
             Previous
           </button>
@@ -110,7 +110,7 @@ export function DataTable<T>({
             type="button"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
-            className="min-h-11 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 disabled:opacity-50"
+            className="min-h-11 rounded-lg border border-[#D7DDE7] px-3 py-1.5 text-sm font-semibold text-[#384252] hover:bg-[#F5F6FA] disabled:opacity-50"
           >
             Next
           </button>
