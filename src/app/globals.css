@@ -101,6 +101,47 @@ footer li a { display: inline-flex; align-items: center; }
   background: var(--staff-surface);
   box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(72, 128, 255, .06);
 }
+.staff-theme main > h2,
+.staff-theme main > div > h2 {
+  color: var(--staff-text);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 36px;
+}
+.staff-theme main > p,
+.staff-theme main > div > p { color: var(--staff-muted); }
+.staff-theme main input:not([type="checkbox"]),
+.staff-theme main select,
+.staff-theme main textarea {
+  min-height: 44px;
+  border-color: #c9d0dc;
+  border-radius: 8px;
+  color: var(--staff-text);
+}
+.staff-theme main button {
+  min-height: 44px;
+  border-radius: 8px;
+}
+.staff-theme main button[class~="bg-indigo-600"] {
+  background-color: var(--staff-primary);
+  font-weight: 700;
+}
+.staff-theme main button[class~="bg-indigo-600"]:hover { background-color: var(--staff-primary-hover); }
+.staff-theme main [class~="rounded-xl"][class~="border"][class~="bg-white"] {
+  border-color: var(--staff-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(72, 128, 255, .06);
+}
+.staff-theme main [class~="border-slate-200"] { border-color: var(--staff-border); }
+.staff-theme main [class~="border-slate-300"] { border-color: #c9d0dc; }
+.staff-theme main [class~="bg-slate-50"] { background-color: var(--staff-header); }
+.staff-theme main [class~="text-slate-900"] { color: var(--staff-text); }
+.staff-theme main [class~="text-slate-700"] { color: #384252; }
+.staff-theme main [class~="text-slate-600"] { color: var(--staff-muted); }
+.staff-theme main [class~="text-slate-500"] { color: #596474; }
+.staff-theme main [class~="text-indigo-700"] { color: #244b9f; }
+.staff-theme main [class~="bg-indigo-600"] { background-color: var(--staff-primary); }
+.staff-theme main [class~="bg-indigo-600"]:hover { background-color: var(--staff-primary-hover); }
 @media (prefers-reduced-motion: reduce) {
   .staff-theme *, .staff-theme *::before, .staff-theme *::after {
     scroll-behavior: auto !important;

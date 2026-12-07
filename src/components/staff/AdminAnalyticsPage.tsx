@@ -243,9 +243,9 @@ export function AdminAnalyticsPage() {
   };
 
   if (analyticsQuery.isLoading) return <StaffSkeleton label="Loading analytics" />;
-  if (analyticsQuery.isError) return <StaffErrorState message="Analytics could not be loaded." />;
+  if (analyticsQuery.isError) return <StaffErrorState message="Analytics could not be loaded." onRetry={() => void analyticsQuery.refetch()} />;
   const data = analyticsQuery.data;
-  if (!data) return <StaffErrorState message="Analytics could not be loaded." />;
+  if (!data) return <StaffErrorState message="Analytics could not be loaded." onRetry={() => void analyticsQuery.refetch()} />;
 
   return (
     <main>

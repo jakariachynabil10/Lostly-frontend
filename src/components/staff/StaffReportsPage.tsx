@@ -33,6 +33,7 @@ export function StaffReportsPage({ adminOnly = false }: { adminOnly?: boolean })
   const [action, setAction] = useState<ReportAction | null>(null);
   const [markFalseReport, setMarkFalseReport] = useState(false);
   const [pending, setPending] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   const updateQuery = (key: string, value: string) => {
     const params = new URLSearchParams(query);
@@ -59,7 +60,7 @@ export function StaffReportsPage({ adminOnly = false }: { adminOnly?: boolean })
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   useEffect(() => {
     let active = true;
@@ -128,7 +129,7 @@ export function StaffReportsPage({ adminOnly = false }: { adminOnly?: boolean })
     <main>
       <h2 className="text-2xl font-bold text-slate-900">Report management</h2>
       <p className="mt-1 text-sm text-slate-600">Search, review, and moderate lost and found reports.</p>
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} /></div>}
       <form
         onSubmit={(event: FormEvent<HTMLFormElement>) => {
           event.preventDefault();

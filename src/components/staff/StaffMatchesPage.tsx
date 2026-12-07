@@ -30,6 +30,7 @@ export function StaffMatchesPage() {
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
   const [action, setAction] = useState<MatchAction | null>(null);
   const [pending, setPending] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   const updateQuery = (key: string, value: string) => {
     const params = new URLSearchParams(query);
@@ -56,7 +57,7 @@ export function StaffMatchesPage() {
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   const confirmAction = async (reason: string) => {
     if (!action) return;
@@ -109,7 +110,7 @@ export function StaffMatchesPage() {
     <main>
       <h2 className="text-2xl font-bold text-slate-900">Match management</h2>
       <p className="mt-1 text-sm text-slate-600">Review similarity suggestions and manage their availability.</p>
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} /></div>}
       <form onSubmit={(event: FormEvent<HTMLFormElement>) => { event.preventDefault(); updateQuery("search", search.trim()); }} className="my-5 flex flex-wrap gap-3">
         <label className="sr-only" htmlFor="staff-match-search">Search matches</label>
         <input id="staff-match-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reports or owners" className="min-w-60 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
