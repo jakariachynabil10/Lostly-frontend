@@ -66,6 +66,7 @@ footer li a { display: inline-flex; align-items: center; }
   --staff-page: #f5f6fa;
   --staff-surface: #ffffff;
   --staff-border: #e6e9f0;
+  --staff-control-border: #7d8798;
   --staff-header: #f1f4f9;
   --staff-text: #202224;
   --staff-muted: #555e6b;
@@ -79,7 +80,7 @@ footer li a { display: inline-flex; align-items: center; }
   --staff-danger: #b42318;
   color: var(--staff-text);
   background: var(--staff-page);
-  font-family: var(--font-staff-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
   line-height: 1.5;
   min-height: 100vh;
@@ -95,6 +96,7 @@ footer li a { display: inline-flex; align-items: center; }
 .staff-theme textarea {
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
+.staff-theme button { border-color: var(--staff-control-border); }
 .staff-theme .staff-card {
   border: 1px solid var(--staff-border);
   border-radius: 14px;
@@ -114,7 +116,7 @@ footer li a { display: inline-flex; align-items: center; }
 .staff-theme main select,
 .staff-theme main textarea {
   min-height: 44px;
-  border-color: #c9d0dc;
+  border-color: var(--staff-control-border);
   border-radius: 8px;
   color: var(--staff-text);
 }

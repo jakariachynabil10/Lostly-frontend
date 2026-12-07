@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, FileText, GitCompareArrows, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import { AdminStats, StaffOverview } from "../../types";
 import { getAdminStats, getStaffOverview } from "../../lib/staff-api";
-import { StaffErrorState, StaffSkeleton } from "./StaffStates";
+import { StaffErrorState } from "./StaffStates";
 import { PageHeader, StatCard } from "./StaffKit";
 
 interface StaffDashboardProps { adminOnly?: boolean }

@@ -29,6 +29,7 @@ export function ConfirmDialog({
 
   useEffect(() => {
     if (open) {
+      const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setReason("");
       reasonRef.current?.focus();
       const onKeyDown = (event: KeyboardEvent) => {
@@ -42,7 +43,10 @@ export function ConfirmDialog({
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       };
       document.addEventListener("keydown", onKeyDown);
-      return () => document.removeEventListener("keydown", onKeyDown);
+      return () => {
+        document.removeEventListener("keydown", onKeyDown);
+        previousFocus?.focus();
+      };
     }
     return undefined;
   }, [open]);

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Activity, Bell, ChartNoAxesCombined, ChevronDown, ClipboardList, FileText,
+  Activity, ChartNoAxesCombined, ChevronDown, ClipboardList, FileText,
   GitCompareArrows, LayoutDashboard, LogOut, Menu, MessageSquare, Scale,
   Settings, Shield, ShieldAlert, Tags, Users, X,
 } from "lucide-react";
@@ -113,7 +113,16 @@ export function StaffShell({ children, adminOnly = false, className = "" }: Staf
 
   useEffect(() => {
     if (!profileOpen) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setProfileOpen(false); };
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setProfileOpen(false); return; }
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+      const items = [...(profileRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+      if (!items.length) return;
+      event.preventDefault();
+      const current = items.indexOf(document.activeElement as HTMLElement);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : event.key === "ArrowDown" ? (current + 1) % items.length : (current - 1 + items.length) % items.length;
+      items[next].focus();
+    };
     const outside = (event: MouseEvent) => { if (!profileRef.current?.contains(event.target as Node)) setProfileOpen(false); };
     document.addEventListener("keydown", close);
     document.addEventListener("mousedown", outside);
