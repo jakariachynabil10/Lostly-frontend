@@ -27,6 +27,9 @@ const styles: Record<string, { className: string; label: string; icon: typeof Ci
   APPROVED: { className: "bg-[#E7F5ED] text-[#17623C]", label: "Approved", icon: CircleCheck },
   REJECTED: { className: "bg-[#FDECEA] text-[#A32218]", label: "Rejected", icon: CircleX },
   COMPLETED: { className: "bg-[#E7F5ED] text-[#17623C]", label: "Completed", icon: CircleCheck },
+  ADMIN: { className: "bg-[#EAF0FF] text-[#244B9F]", label: "Admin", icon: Circle },
+  MODERATOR: { className: "bg-[#EFEEFF] text-[#5149B7]", label: "Moderator", icon: Circle },
+  USER: { className: "bg-[#F0F2F5] text-[#424B57]", label: "User", icon: Circle },
 };
 
 export function StatusBadge({ status }: StatusBadgeProps) {
