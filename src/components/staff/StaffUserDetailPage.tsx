@@ -103,7 +103,7 @@ export function StaffUserDetailPage({
   };
 
   if (loading && !detail) return <StaffSkeleton label="Loading user details" />;
-  if (error && !detail) return <StaffErrorState message={error} />;
+  if (error && !detail) return <StaffErrorState message={error} onRetry={() => { load(); }} />;
   if (!detail) return null;
 
   const target = detail.user;
@@ -171,7 +171,7 @@ export function StaffUserDetailPage({
           View this user&apos;s suspicious activities
         </Link>
       )}
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => { load(); }} /></div>}
       <section className="staff-card mt-6 p-5">
         <h3 className="font-semibold text-slate-900">Trust history</h3>
         {detail.trustHistory.items.length === 0 ? (

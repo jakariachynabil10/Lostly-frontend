@@ -152,7 +152,7 @@ export function StaffActivityDetailPage({
           {JSON.stringify(activity.evidence, null, 2)}
         </pre>
       </section>
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => void load()} /></div>}
       {actions.length > 0 && (
         <section className="staff-card mt-5 p-5">
           <h3 className="font-semibold text-slate-900">Review actions</h3>
