@@ -61,6 +61,55 @@
 footer li a { display: inline-flex; align-items: center; }
 @keyframes landing-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
+/* Staff-only palette and type. This wrapper is applied by the admin and moderator layouts. */
+.staff-theme {
+  --staff-page: #f5f6fa;
+  --staff-surface: #ffffff;
+  --staff-border: #e6e9f0;
+  --staff-header: #f1f4f9;
+  --staff-text: #202224;
+  --staff-muted: #555e6b;
+  --staff-primary: #315fc4;
+  --staff-primary-hover: #244b9f;
+  --staff-primary-tint: #eaf0ff;
+  --staff-purple: #655ed5;
+  --staff-yellow: #755500;
+  --staff-green: #187648;
+  --staff-orange: #a8441e;
+  --staff-danger: #b42318;
+  color: var(--staff-text);
+  background: var(--staff-page);
+  font-family: var(--font-staff-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.staff-theme :focus-visible {
+  outline: 2px solid var(--staff-primary);
+  outline-offset: 2px;
+}
+.staff-theme a,
+.staff-theme button,
+.staff-theme input,
+.staff-theme select,
+.staff-theme textarea {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.staff-theme .staff-card {
+  border: 1px solid var(--staff-border);
+  border-radius: 14px;
+  background: var(--staff-surface);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(72, 128, 255, .06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-theme *, .staff-theme *::before, .staff-theme *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
