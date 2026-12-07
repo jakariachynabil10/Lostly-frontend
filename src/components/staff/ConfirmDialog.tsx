@@ -22,13 +22,17 @@ export function ConfirmDialog({
   const [reason, setReason] = useState("");
   const dialogRef = useRef<HTMLElement>(null);
   const reasonRef = useRef<HTMLTextAreaElement>(null);
+  const cancelRef = useRef(onCancel);
+  const pendingRef = useRef(pending);
+  cancelRef.current = onCancel;
+  pendingRef.current = pending;
 
   useEffect(() => {
     if (open) {
       setReason("");
       reasonRef.current?.focus();
       const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape" && !pending) onCancel();
+        if (event.key === "Escape" && !pendingRef.current) cancelRef.current();
         if (event.key !== "Tab" || !dialogRef.current) return;
         const elements = [...dialogRef.current.querySelectorAll<HTMLElement>('textarea, button:not([disabled])')];
         if (!elements.length) return;
@@ -41,7 +45,7 @@ export function ConfirmDialog({
       return () => document.removeEventListener("keydown", onKeyDown);
     }
     return undefined;
-  }, [open, pending, onCancel]);
+  }, [open]);
 
   if (!open) return null;
 

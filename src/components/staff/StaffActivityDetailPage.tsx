@@ -16,6 +16,7 @@ import { StaffUserDetails } from "../../types";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
+import { PageHeader } from "./StaffKit";
 
 interface StaffActivityDetailPageProps {
   activityId: string;
@@ -108,7 +109,7 @@ export function StaffActivityDetailPage({
   };
 
   if (loading && !activity) return <StaffSkeleton label="Loading activity" />;
-  if (error && !activity) return <StaffErrorState message={error} />;
+  if (error && !activity) return <StaffErrorState message={error} onRetry={() => void load()} />;
   if (!activity) return null;
 
   const terminal = ["CLEARED", "CONFIRMED", "DISMISSED"].includes(activity.status);
@@ -136,19 +137,16 @@ export function StaffActivityDetailPage({
 
   return (
     <main>
-      <Link href={backPath} className="text-sm text-indigo-700 hover:underline">
+      <Link href={backPath} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#315FC4] hover:underline">
         Back to suspicious activities
       </Link>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-bold text-slate-900">
-          {activity.type.replaceAll("_", " ")}
-        </h2>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <PageHeader title={activity.type.replaceAll("_", " ")} description={activity.description} />
         <StatusBadge status={activity.riskLevel} />
         <StatusBadge status={activity.status} />
       </div>
-      <p className="mt-2 text-sm text-slate-700">{activity.description}</p>
-      <p className="mt-1 text-xs text-slate-500">User ID: {activity.userId}</p>
-      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <p className="-mt-4 mb-1 text-xs text-[#555E6B]">User ID: {activity.userId}</p>
+      <section className="staff-card mt-5 p-5">
         <h3 className="font-semibold text-slate-900">Evidence</h3>
         <pre className="mt-3 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-3 text-xs text-slate-700">
           {JSON.stringify(activity.evidence, null, 2)}
@@ -156,7 +154,7 @@ export function StaffActivityDetailPage({
       </section>
       {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
       {actions.length > 0 && (
-        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <section className="staff-card mt-5 p-5">
           <h3 className="font-semibold text-slate-900">Review actions</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {actions.map((item) => {
@@ -175,7 +173,7 @@ export function StaffActivityDetailPage({
           </div>
         </section>
       )}
-      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="staff-card mt-5 p-5">
         <h3 className="font-semibold text-slate-900">User trust history</h3>
         {history?.items.length ? (
           <ul className="mt-3 divide-y divide-slate-100">
@@ -192,7 +190,7 @@ export function StaffActivityDetailPage({
           <p className="mt-3 text-sm text-slate-600">No trust history.</p>
         )}
       </section>
-      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="staff-card mt-5 p-5">
         <h3 className="font-semibold text-slate-900">Internal notes</h3>
         <label htmlFor="activity-note" className="mt-3 block text-sm font-medium">
           Add note (minimum 10 characters)
