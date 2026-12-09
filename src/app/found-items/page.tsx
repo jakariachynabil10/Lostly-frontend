@@ -17,6 +17,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Pagination } from "../../components/ui/Pagination";
+import { PageStyleFrame } from "../../components/layout/PageStyleFrame";
 
 function FoundItemsContent() {
   usePageTitle("Found Items | Lostly");
@@ -70,9 +71,10 @@ function FoundItemsContent() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-7 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <PageStyleFrame>
+    <div className="page-directory page-found-directory mx-auto w-full max-w-7xl space-y-7 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
+        <div className="page-directory-header flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <Sparkles aria-hidden="true" className="h-5 w-5 text-emerald-700" />
@@ -95,7 +97,7 @@ function FoundItemsContent() {
       </div>
 
       {/* Filters Bar */}
-      <div className="sticky top-16 z-30 space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="page-directory-filters sticky top-16 z-30 space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Keyword Search */}
           <div className="relative">
@@ -191,7 +193,7 @@ function FoundItemsContent() {
 
       {/* Grid or Loader */}
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="page-directory-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div
               key={i}
@@ -200,13 +202,13 @@ function FoundItemsContent() {
           ))}
         </div>
       ) : data?.reports && data.reports.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="page-directory-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {data.reports.map((item) => (
             <ItemCard key={item.id} item={item} />
           ))}
         </div>
       ) : (
-        <div className="mx-auto max-w-lg space-y-4 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-10">
+        <div className="page-empty-state mx-auto max-w-lg space-y-4 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-10">
           <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center">
             <Sparkles className="w-8 h-8 stroke-[1.5]" />
           </div>
@@ -236,6 +238,7 @@ function FoundItemsContent() {
         <Pagination page={page} pageCount={data.totalPages} onPageChange={setPage} className="border-t border-slate-200 pt-4" />
       )}
     </div>
+    </PageStyleFrame>
   );
 }
 
