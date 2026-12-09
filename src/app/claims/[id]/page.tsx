@@ -13,8 +13,11 @@ import { FinderClaimControls } from "../../../components/claims/FinderClaimContr
 import { TrustSafetyClaimActions } from "../../../components/trust/TrustSafetyClaimActions";
 import { useAuth } from "../../../context/AuthContext";
 import { useClaim, useUpdateClaim } from "../../../lib/claims-api";
+import { usePageTitle } from "../../../lib/use-page-title";
+import { MatchTag } from "../../../components/items/MatchTag";
 
 export default function ClaimRoomPage() {
+  usePageTitle("Claim Room | Lostly");
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
@@ -99,19 +102,20 @@ export default function ClaimRoomPage() {
         <ArrowLeft className="h-4 w-4" /> My Claims
       </Link>
 
-      <header className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <header className="space-y-4 rounded-xl border border-hairline bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
               Ownership verification
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Claim for {item.itemName}
             </h1>
           </div>
           <ClaimStatusBadge status={claim.status} size="md" />
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4">
+        <MatchTag lostItem={claim.match.lostReport.itemName} foundItem={claim.match.foundReport.itemName} />
+        <div className="flex items-center gap-3 rounded-xl bg-mist p-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-200">
             {item.imageUrl ? (
               <Image

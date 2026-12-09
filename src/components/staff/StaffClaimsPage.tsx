@@ -31,6 +31,8 @@ export function StaffClaimsPage() {
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pending, setPending] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [detailRetry, setDetailRetry] = useState(0);
 
   const updateQuery = (key: string, value: string) => {
     const params = new URLSearchParams(query);
@@ -57,7 +59,7 @@ export function StaffClaimsPage() {
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   useEffect(() => {
     let active = true;
@@ -69,7 +71,7 @@ export function StaffClaimsPage() {
     }
     getStaffClaim(selectedId)
       .then((claim) => {
-        if (active) setDetail(claim);
+        if (active) { setDetail(claim); setError(null); }
       })
       .catch(() => {
         if (active) setError("Claim details could not be loaded.");
@@ -77,7 +79,7 @@ export function StaffClaimsPage() {
     return () => {
       active = false;
     };
-  }, [selectedId]);
+  }, [selectedId, detailRetry]);
 
   const columns: DataTableColumn<StaffClaim>[] = [
     { key: "claimant", label: "Claimant", render: (row) => `${row.claimant.name} (${row.claimant.email})` },
@@ -120,7 +122,7 @@ export function StaffClaimsPage() {
     <main>
       <h2 className="text-2xl font-bold text-slate-900">Claim management</h2>
       <p className="mt-1 text-sm text-slate-600">Review flagged claims, verification, and claim history.</p>
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => { setRetry((value) => value + 1); setDetailRetry((value) => value + 1); }} /></div>}
       <form onSubmit={(event: FormEvent<HTMLFormElement>) => { event.preventDefault(); updateQuery("search", search.trim()); }} className="my-5 flex flex-wrap gap-3">
         <label className="sr-only" htmlFor="staff-claim-search">Search claims</label>
         <input id="staff-claim-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search people or reports" className="min-w-60 rounded-lg border border-slate-300 px-3 py-2 text-sm" />

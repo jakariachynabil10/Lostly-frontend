@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../../context/AuthContext";
 import { api } from "../../../lib/api";
+import { usePageTitle } from "../../../lib/use-page-title";
 import { getFriendlyRestrictedActionMessage } from "../../../lib/trust-api";
 import { Category } from "../../../types";
 import {
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 
 export default function ReportFoundPage() {
+  usePageTitle("Report Found Item | Lostly");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, trustStatus, loading: authLoading } = useAuth();
@@ -153,42 +155,42 @@ export default function ReportFoundPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-          Found Item Report
+        <div className="inline-flex min-h-9 items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">
+          <Sparkles aria-hidden="true" className="h-4 w-4 text-emerald-700" />
+          Report a found item
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-          Report a Discovered Belonging
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Report a found item
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600">
-          Thank you for being an honest finder! Filing this report will automatically cross-check existing lost reports to notify the rightful owner.
+        <p className="max-w-[68ch] text-sm leading-6 text-slate-600">
+          Add the details that can help an owner recognize their item. Lostly checks this report against existing and new lost reports.
         </p>
       </div>
 
       {/* Success Modal / Banner */}
       {successInfo && (
-        <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-3xl space-y-4 animate-fade-in shadow-sm">
+        <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-3">
             <CheckCircle2 className="w-7 h-7 text-emerald-600 shrink-0" />
             <div>
               <h3 className="font-bold text-slate-900 text-base">
-                Found Item Published & Scanned!
+                Report published
               </h3>
-              <p className="text-xs text-slate-600">
+              <p className="text-sm leading-6 text-slate-700">
                 {successInfo.matches > 0
-                  ? `🎉 Instant match! We located ${successInfo.matches} matching lost report${successInfo.matches === 1 ? "" : "s"} looking for this item!`
-                  : "Item listed successfully. Our engine will check every new lost report against it."}
+                  ? `Lostly found ${successInfo.matches} possible match${successInfo.matches === 1 ? "" : "es"} for this report.`
+                  : "Lostly will check this report against new lost items."}
               </p>
             </div>
           </div>
           <button
             onClick={() => router.push(`/found-items/${successInfo.id}`)}
-            className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
           >
-            <span>View Item Details & Matches</span>
+            <span>View report and matches</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -196,14 +198,14 @@ export default function ReportFoundPage() {
 
       {/* Error Banner */}
       {error && (
-        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl flex items-center gap-2.5 text-xs">
+        <div id="found-report-error" role="alert" aria-live="polite" className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {isTrustRestricted && (
-        <p role="status" className="rounded-2xl border border-slate-300 bg-white p-4 text-sm text-slate-800">
+        <p role="status" className="rounded-xl border border-hairline bg-white p-4 text-sm text-harbor">
           Your account cannot create reports while this restriction is in place.
         </p>
       )}
@@ -211,7 +213,7 @@ export default function ReportFoundPage() {
       {/* Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6"
+        className="bg-white p-5 sm:p-7 rounded-xl border border-hairline space-y-6"
       >
         <fieldset
           disabled={isTrustRestricted}
@@ -219,34 +221,38 @@ export default function ReportFoundPage() {
         >
         {/* Section 1: Basic info */}
         <div className="space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100">
-            1. What Did You Find?
+          <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-900">
+            1. Item details
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Item Title <span className="text-rose-500">*</span>
+              <label htmlFor="found-item-name" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Item title <span className="text-rose-700">*</span>
               </label>
               <input
+                id="found-item-name"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="text"
                 required
                 value={itemName}
                 onChange={(e) => setItemName(e.target.value)}
                 placeholder="e.g. Set of car keys with Toyota fob"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Category <span className="text-rose-500">*</span>
+              <label htmlFor="found-category" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Category <span className="text-rose-700">*</span>
               </label>
               <select
+                id="found-category"
+                aria-describedby={error ? "found-report-error" : undefined}
                 required
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus-visible:ring-2 focus-visible:ring-indigo-600"
               >
                 <option value="">Select a category</option>
                 {categories?.map((c) => (
@@ -258,28 +264,32 @@ export default function ReportFoundPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Brand / Logo Visible
+              <label htmlFor="found-brand" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Brand or logo
               </label>
               <input
+                id="found-brand"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="e.g. Toyota, Fossil, Dell"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label htmlFor="found-color" className="mb-1.5 block text-sm font-semibold text-slate-800">
                 Color
               </label>
               <input
+                id="found-color"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="text"
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
                 placeholder="e.g. Silver, Black leather strap"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
           </div>
@@ -287,48 +297,54 @@ export default function ReportFoundPage() {
 
         {/* Section 2: When and Where */}
         <div className="space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100">
-            2. Where & When Did You Find It?
+          <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-900">
+            2. When and where
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-1">
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Date Found <span className="text-rose-500">*</span>
+              <label htmlFor="found-date" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Date found <span className="text-rose-700">*</span>
               </label>
               <input
+                id="found-date"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="date"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
 
             <div className="sm:col-span-1">
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Approximate Time
+              <label htmlFor="found-time" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Approximate time
               </label>
               <input
+                id="found-time"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="text"
                 value={approximateTime}
                 onChange={(e) => setApproximateTime(e.target.value)}
                 placeholder="e.g. 5:00 PM"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
 
             <div className="sm:col-span-1">
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Location Found <span className="text-rose-500">*</span>
+              <label htmlFor="found-location" className="mb-1.5 block text-sm font-semibold text-slate-800">
+                Location found <span className="text-rose-700">*</span>
               </label>
               <input
+                id="found-location"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="text"
                 required
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Campus Cafeteria Table #4"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
               />
             </div>
           </div>
@@ -336,66 +352,72 @@ export default function ReportFoundPage() {
 
         {/* Section 3: Description & Privacy Advice */}
         <div className="space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100">
-            3. Details & Verification Features
+          <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-900">
+            3. Description and identifying features
           </h2>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="found-description" className="mb-1.5 block text-sm font-semibold text-slate-800">
               Description <span className="text-rose-500">*</span>
             </label>
             <textarea
+              id="found-description"
+              aria-describedby={error ? "found-report-error" : undefined}
               required
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="State where you left it or currently safekeep it (e.g. handed to reception desk, or kept safely at office)..."
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Distinctive Features / Withheld Clues
+            <label htmlFor="found-features" className="mb-1.5 block text-sm font-semibold text-slate-800">
+              Identifying features
             </label>
             <textarea
+              id="found-features"
+              aria-describedby={error ? "found-report-error" : undefined}
               rows={2}
               value={identifyingFeatures}
               onChange={(e) => setIdentifyingFeatures(e.target.value)}
               placeholder="Features used for matching but you may ask owner to describe for proof"
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-indigo-600"
             />
           </div>
         </div>
 
         {/* Section 4: Photo attachment */}
         <div className="space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-100">
-            4. Item Photo
+          <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-900">
+            4. Add a photo
           </h2>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <label className="w-full sm:w-1/2 flex flex-col items-center justify-center p-6 border-2 border-dashed border-slate-200 rounded-2xl cursor-pointer hover:border-emerald-400 hover:bg-slate-50 transition-all text-center">
+            <label htmlFor="found-photo" className="relative flex min-h-44 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 p-6 text-center transition-colors hover:border-emerald-400 hover:bg-emerald-50 focus-within:ring-2 focus-within:ring-emerald-700 sm:w-1/2">
               <Upload className="w-8 h-8 text-slate-400 mb-2" />
-              <span className="text-xs font-semibold text-slate-700">
-                Click to upload photo
+              <span className="text-sm font-semibold text-slate-800">
+                Choose a photo
               </span>
-              <span className="text-[10px] text-slate-400 mt-0.5">
-                PNG, JPG or WEBP (Max 5MB)
+              <span className="mt-1 text-xs text-slate-600">
+                PNG, JPG, or WebP. Max 5 MB.
               </span>
               <input
+                id="found-photo"
+                aria-describedby={error ? "found-report-error" : undefined}
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                className="hidden"
+                className="sr-only"
               />
             </label>
 
             {imagePreview ? (
-              <div className="w-full sm:w-1/2 relative aspect-4/3 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:w-1/2">
                 <Image
                   src={imagePreview}
-                  alt="Preview"
+                  alt={`${itemName || "Item"} photo preview`}
                   fill
                   sizes="(min-width: 640px) 50vw, 100vw"
                   unoptimized
@@ -403,7 +425,7 @@ export default function ReportFoundPage() {
                 />
               </div>
             ) : (
-              <div className="w-full sm:w-1/2 aspect-4/3 rounded-2xl border border-slate-100 bg-slate-50 flex items-center justify-center text-slate-300">
+              <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-400 sm:w-1/2">
                 <ImageIcon className="w-12 h-12" />
               </div>
             )}
@@ -414,14 +436,14 @@ export default function ReportFoundPage() {
         <button
           type="submit"
           disabled={isSubmitting || isUploading}
-          className="w-full py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="sticky bottom-0 z-20 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:opacity-50 sm:static"
         >
           {isSubmitting || isUploading ? (
-            <span>Publishing & Matching...</span>
+            <span>Publishing found report...</span>
           ) : (
             <>
               <Sparkles className="w-4 h-4" />
-              <span>Publish Found Report & Run Matching</span>
+              <span>Submit found report</span>
             </>
           )}
         </button>

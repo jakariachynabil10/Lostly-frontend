@@ -141,7 +141,7 @@ export function TrustSafetyClaimActions({
             aria-modal="true"
             aria-labelledby="report-concern-title"
             aria-describedby="report-concern-description"
-            className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-xl border border-hairline bg-white p-6 shadow-2xl"
           >
             <div className="space-y-2">
               <h3 id="report-concern-title" className="text-lg font-bold text-slate-900">
@@ -161,7 +161,7 @@ export function TrustSafetyClaimActions({
                 maxLength={500}
                 required
                 disabled={reportMutation.isPending}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-100"
+                className="w-full rounded-lg border border-hairline px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-tide disabled:bg-slate-100"
               />
               <span className="block text-right text-xs text-slate-500">
                 {reportReason.length}/500
@@ -178,7 +178,7 @@ export function TrustSafetyClaimActions({
                 rows={5}
                 required
                 disabled={reportMutation.isPending}
-                className="w-full resize-y rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-100"
+                className="w-full resize-y rounded-lg border border-hairline px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-tide disabled:bg-slate-100"
               />
               <span className="block text-right text-xs text-slate-500">
                 {reportDetails.length}/2000
@@ -213,7 +213,7 @@ export function TrustSafetyClaimActions({
                   reportDetails.trim().length < 1 ||
                   reportDetails.trim().length > 2000
                 }
-                className="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-tide px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {reportMutation.isPending ? "Sending..." : "Confirm report"}
               </button>
@@ -228,7 +228,7 @@ export function TrustSafetyClaimActions({
             role="dialog"
             aria-modal="true"
             aria-labelledby="flag-claim-title"
-            className="w-full max-w-lg space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="w-full max-w-lg space-y-5 rounded-xl border border-hairline bg-white p-6 shadow-2xl"
           >
             <div className="space-y-2">
               <h3 id="flag-claim-title" className="text-lg font-bold text-slate-900">
@@ -249,7 +249,7 @@ export function TrustSafetyClaimActions({
                 rows={4}
                 required
                 disabled={flagMutation.isPending}
-                className="w-full resize-y rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-100"
+                className="w-full resize-y rounded-lg border border-hairline px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-tide disabled:bg-slate-100"
               />
               <span className="block text-right text-xs text-slate-500">
                 {flagReason.length}/1000
@@ -277,7 +277,7 @@ export function TrustSafetyClaimActions({
                   flagReason.trim().length < 3 ||
                   flagReason.trim().length > 1000
                 }
-                className="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-tide px-4 py-2.5 text-sm font-semibold text-white hover:bg-harbor disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {flagMutation.isPending ? "Sending..." : "Confirm flag"}
               </button>

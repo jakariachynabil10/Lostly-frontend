@@ -3,15 +3,70 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Clock3, Sparkles } from "lucide-react";
+import { Pagination } from "../../components/ui/Pagination";
+import { MyMatchCard } from "../../components/matches/MyMatchCard";
 import { useAuth } from "../../context/AuthContext";
-import { RequestClaimButton } from "../../components/claims/RequestClaimButton";
-import { ClaimStatusBadge } from "../../components/claims/ClaimStatusBadge";
-import { MatchFactorsList } from "../../components/items/MatchFactorsList";
-import { SimilarityMeter } from "../../components/items/SimilarityMeter";
 import { useMyMatches } from "../../lib/claims-api";
 
 const PAGE_SIZE = 10;
+
+function MatchCardSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5"
+    >
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_128px_minmax(0,1fr)] md:items-center md:gap-5">
+        <div className="flex min-w-0 gap-3">
+          <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-slate-200 sm:h-24 sm:w-24" />
+          <div className="min-w-0 flex-1 space-y-2 py-1">
+            <div className="h-3 w-28 animate-pulse rounded bg-slate-200" />
+            <div className="h-5 w-4/5 animate-pulse rounded bg-slate-200" />
+            <div className="h-5 w-16 animate-pulse rounded-full bg-slate-200" />
+            <div className="h-3 w-3/5 animate-pulse rounded bg-slate-200" />
+          </div>
+        </div>
+        <div className="mx-auto h-28 w-28 animate-pulse rounded-full border-[7px] border-slate-300" />
+        <div className="flex min-w-0 gap-3">
+            <div className="h-20 w-20 shrink-0 animate-pulse rounded-lg bg-slate-200 sm:h-24 sm:w-24" />
+            <div className="min-w-0 flex-1 space-y-2 py-1">
+              <div className="h-3 w-28 animate-pulse rounded bg-slate-200" />
+              <div className="h-5 w-4/5 animate-pulse rounded bg-slate-200" />
+              <div className="h-5 w-16 animate-pulse rounded-full bg-slate-200" />
+              <div className="h-3 w-3/5 animate-pulse rounded bg-slate-200" />
+            </div>
+        </div>
+      </div>
+      <div className="mt-5 border-t border-slate-300 pt-4">
+        <div className="h-4 w-32 animate-pulse rounded bg-slate-200" />
+        <div className="mt-3 flex gap-2">
+          <div className="h-9 w-28 animate-pulse rounded-full bg-slate-200" />
+          <div className="h-9 w-32 animate-pulse rounded-full bg-slate-200" />
+          <div className="h-9 w-24 animate-pulse rounded-full bg-slate-200" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatChip({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Sparkles;
+  label: string;
+  value: number;
+}) {
+  return (
+    <div className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700">
+      <Icon aria-hidden="true" className="h-4 w-4 text-indigo-700" />
+      <span>{label}</span>
+      <span className="tabular-nums font-bold text-slate-900">{value}</span>
+    </div>
+  );
+}
 
 export default function MyMatchesPage() {
   const { user, loading: authLoading } = useAuth();
@@ -23,178 +78,117 @@ export default function MyMatchesPage() {
     if (!authLoading && !user) router.replace("/login?redirect=/my-matches");
   }, [authLoading, router, user]);
 
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "My matches | Lostly";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   const matches = matchesQuery.data ?? [];
   const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
   const visibleMatches = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const strongMatchCount = matches.filter((match) => match.similarityScore >= 75).length;
+  const inProgressClaimCount = matches.filter(
+    (match) => match.claim && !["REJECTED", "CANCELLED", "COMPLETED"].includes(match.claim.status),
+  ).length;
 
   if (authLoading || (!user && !matchesQuery.isError)) {
     return (
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10 sm:px-6">
-        <div className="h-8 w-48 animate-pulse rounded bg-slate-200" />
-        {Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-56 animate-pulse rounded-3xl border border-slate-200 bg-white"
-          />
-        ))}
+      <main className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 sm:space-y-5 sm:px-6 sm:py-8" aria-label="Loading matches">
+        <div className="space-y-3 rounded-2xl bg-gradient-to-r from-indigo-50 to-white px-4 py-6 sm:px-6">
+          <div className="h-8 w-48 animate-pulse rounded bg-slate-200" />
+          <div className="h-4 w-3/4 max-w-md animate-pulse rounded bg-slate-200" />
+          <div className="flex flex-wrap gap-2 pt-2">
+            {[0, 1, 2].map((item) => <div key={item} className="h-11 w-36 animate-pulse rounded-full bg-slate-200" />)}
+          </div>
+        </div>
+        <div className="space-y-4">
+          {[0, 1, 2].map((item) => <MatchCardSkeleton key={item} />)}
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10 sm:px-6">
-      <header className="space-y-2 border-b border-slate-200 pb-5">
-        <div className="flex items-center gap-2 text-indigo-600">
-          <Sparkles className="h-5 w-5" />
-          <span className="text-xs font-semibold uppercase tracking-wider">
-            Your recovery matches
-          </span>
+    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-8">
+      <header className="space-y-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-indigo-50/70 to-white px-4 py-6 sm:px-6 sm:py-7">
+        <div className="flex items-center gap-2 text-indigo-700">
+          <Sparkles aria-hidden="true" className="h-5 w-5" />
+          <span className="text-sm font-semibold">Matches from your reports</span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">My Matches</h1>
-        <p className="text-sm text-slate-500">
-          Compare possible matches and track any ownership claims.
-        </p>
+        <div className="space-y-1.5">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">My matches</h1>
+          <p className="max-w-[68ch] text-sm leading-6 text-slate-700 sm:text-base">
+            Possible matches for your lost and found reports. Start a claim to prove ownership.
+          </p>
+        </div>
+        {!matchesQuery.isLoading && !matchesQuery.isError && (
+          <div className="flex flex-wrap gap-2 pt-1" aria-label="Match summary">
+            <StatChip icon={Sparkles} label="Total matches" value={matches.length} />
+            <StatChip icon={CheckCircle2} label="Strong matches" value={strongMatchCount} />
+            <StatChip icon={Clock3} label="Claims in progress" value={inProgressClaimCount} />
+          </div>
+        )}
       </header>
 
       {matchesQuery.isError ? (
         <section
           role="alert"
-          className="rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center"
+          aria-live="polite"
+          className="flex flex-col items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-5 sm:flex-row sm:items-center sm:justify-between"
         >
-          <AlertCircle className="mx-auto h-7 w-7 text-rose-600" />
-          <p className="mt-3 text-sm text-rose-800">
-            Your matches could not be loaded.
-          </p>
+          <div className="flex items-start gap-3">
+            <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-rose-700" />
+            <p className="text-sm text-rose-900">Your matches could not be loaded. Try again.</p>
+          </div>
           <button
             type="button"
             onClick={() => void matchesQuery.refetch()}
-            className="mt-3 text-sm font-semibold text-rose-800 underline"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose-700 px-4 text-sm font-semibold text-rose-800 transition-colors duration-150 hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Try again
           </button>
         </section>
       ) : matchesQuery.isLoading ? (
-        Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-56 animate-pulse rounded-3xl border border-slate-200 bg-white"
-          />
-        ))
+        <div className="space-y-4" aria-label="Loading matches">
+          {[0, 1, 2].map((item) => <MatchCardSkeleton key={item} />)}
+        </div>
       ) : matches.length === 0 ? (
-        <section className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <Sparkles className="mx-auto h-8 w-8 text-indigo-400" />
-          <h2 className="mt-3 text-lg font-bold text-slate-900">
-            No matches yet
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Matching reports will appear here when an opposite report is found.
+        <section className="rounded-xl border border-dashed border-slate-400 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-slate-900">No matches yet</h2>
+          <p className="mt-2 max-w-[68ch] text-sm leading-6 text-slate-700">
+            When a report of yours matches another, it will show up here.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/report/lost"
-              className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-rose-700 px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-rose-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
-              Report a lost item
+              Report a lost item <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link
               href="/report/found"
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
-              Report a found item
+              Report a found item <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
         </section>
       ) : (
         <>
-          <div className="space-y-5">
-            {visibleMatches.map((match) => {
-              const isClaimant = match.myItem.type === "LOST";
-              return (
-                <article
-                  key={match.id}
-                  className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-[minmax(0,1fr)_220px]"
-                >
-                  <div className="min-w-0 space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                          {match.myItem.type} report
-                        </p>
-                        <h2 className="mt-1 text-lg font-bold text-slate-900">
-                          {match.myItem.itemName}{" "}
-                          <span className="font-normal text-slate-400">↔</span>{" "}
-                          {match.matchedItem.itemName}
-                        </h2>
-                        <p className="mt-1 text-xs text-slate-500">
-                          {match.myItem.location} ·{" "}
-                          {new Date(match.myItem.date).toLocaleDateString()}
-                        </p>
-                      </div>
-                      {match.claim && (
-                        <ClaimStatusBadge status={match.claim.status} />
-                      )}
-                    </div>
-
-                    <MatchFactorsList factors={match.matchingFactors} />
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                      <Link
-                        href={`/${match.matchedItem.type === "LOST" ? "lost-items" : "found-items"}/${match.matchedItem.id}`}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-700 hover:text-indigo-900"
-                      >
-                        View matched item <ArrowRight className="h-4 w-4" />
-                      </Link>
-                      {user && (
-                        <RequestClaimButton
-                          matchId={match.id}
-                          itemName={match.matchedItem.itemName}
-                          claim={match.claim}
-                          claimsReceivedCount={match.claimsReceivedCount}
-                          role={isClaimant ? "claimant" : "finder"}
-                        />
-                      )}
-                    </div>
-                  </div>
-
-                  <aside className="flex flex-col items-center justify-center rounded-2xl bg-slate-50 p-4">
-                    <SimilarityMeter score={match.similarityScore} size="lg" />
-                    <p className="mt-3 text-center text-xs text-slate-600">
-                      Possible match for {match.matchedItem.itemName}
-                    </p>
-                  </aside>
-                </article>
-              );
-            })}
+          <div className="space-y-4">
+            {visibleMatches.map((match) => (
+              <MyMatchCard key={match.id} match={match} isSignedIn={Boolean(user)} />
+            ))}
           </div>
-
-          <nav
-            aria-label="My matches pages"
-            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3"
-          >
-            <span className="text-sm text-slate-500">
-              Page {page} of {pageCount}
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setPage((current) => Math.max(1, current - 1))}
-                disabled={page === 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" /> Previous
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setPage((current) => Math.min(pageCount, current + 1))
-                }
-                disabled={page === pageCount}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium disabled:opacity-40"
-              >
-                Next <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </nav>
+          <Pagination
+            page={page}
+            pageCount={pageCount}
+            onPageChange={setPage}
+            className="rounded-xl border border-slate-300 bg-white px-4 py-3"
+          />
         </>
       )}
     </main>

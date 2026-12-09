@@ -14,6 +14,7 @@ import {
 import { ClaimStatusBadge } from "../../components/claims/ClaimStatusBadge";
 import { useAuth } from "../../context/AuthContext";
 import { useMyClaims } from "../../lib/claims-api";
+import { usePageTitle } from "../../lib/use-page-title";
 import { ClaimRole, ClaimStatus } from "../../types";
 
 const CLAIM_STATUSES: ClaimStatus[] = [
@@ -26,6 +27,7 @@ const CLAIM_STATUSES: ClaimStatus[] = [
 ];
 
 export default function MyClaimsPage() {
+  usePageTitle("My Claims | Lostly");
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [role, setRole] = useState<ClaimRole>("claimant");
@@ -57,7 +59,7 @@ export default function MyClaimsPage() {
             Ownership verification
           </span>
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">My Claims</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">My claims</h1>
         <p className="text-sm text-slate-500">
           Follow claims you made and claims on items you found.
         </p>

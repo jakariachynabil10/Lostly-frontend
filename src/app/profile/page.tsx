@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { TrustStatusBadge } from "../../components/trust/TrustStatusBadge";
 import { useOwnerTrustStatus } from "../../lib/trust-api";
+import { usePageTitle } from "../../lib/use-page-title";
 import {
   User as UserIcon,
   Mail,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 
 export default function ProfilePage() {
+  usePageTitle("Profile | Lostly");
   const router = useRouter();
   const { user, loading: authLoading, updateProfile } = useAuth();
   const trustStatusQuery = useOwnerTrustStatus(Boolean(user) && !authLoading);
@@ -31,6 +33,12 @@ export default function ProfilePage() {
   } | null>(null);
 
   useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace("/login?redirect=/profile");
+    }
+  }, [authLoading, router, user]);
+
+  useEffect(() => {
     if (user) {
       setName(user.name || "");
       setProfileImage(user.profileImage || "");
@@ -38,7 +46,6 @@ export default function ProfilePage() {
   }, [user]);
 
   if (!authLoading && !user) {
-    router.push("/login?redirect=/profile");
     return null;
   }
 
@@ -73,7 +80,7 @@ export default function ProfilePage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-8">
       {/* Header */}
       <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Account Profile
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
@@ -101,7 +108,7 @@ export default function ProfilePage() {
 
       <section
         aria-labelledby="profile-trust-status-title"
-        className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        className="space-y-3 rounded-xl border border-hairline bg-white p-5 sm:p-6"
       >
         <h2
           id="profile-trust-status-title"
@@ -119,7 +126,7 @@ export default function ProfilePage() {
       </section>
 
       {/* Main Profile Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-8">
+      <div className="bg-white rounded-xl border border-hairline p-5 sm:p-7 space-y-7">
         {/* Avatar banner */}
         <div className="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100">
           <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-md overflow-hidden">

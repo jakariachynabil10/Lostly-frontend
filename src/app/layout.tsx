@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "../components/providers/AppProviders";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Lostly — AI-Powered Lost & Found Matching Platform",
@@ -20,12 +17,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.className} font-sans antialiased min-h-screen flex flex-col bg-slate-50 text-slate-900`}
-      >
+      <body className="min-h-screen flex flex-col">
         <AppProviders>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
           <Footer />
         </AppProviders>
       </body>

@@ -83,7 +83,7 @@ export const NotificationBell: React.FC = () => {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
         aria-expanded={isOpen}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600"
+        className="relative flex h-9 w-9 items-center justify-center rounded-lg text-secondary hover:bg-mist hover:text-tide"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
@@ -95,7 +95,7 @@ export const NotificationBell: React.FC = () => {
 
       {isOpen && (
         <div
-          className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+          className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-hairline bg-white shadow-xl"
           role="dialog"
           aria-label="Notifications"
         >
@@ -105,7 +105,7 @@ export const NotificationBell: React.FC = () => {
               type="button"
               onClick={() => markAllMutation.mutate()}
               disabled={!unreadCount || markAllMutation.isPending}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-400"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-tide hover:text-tide disabled:cursor-not-allowed disabled:text-slate-400"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               Mark all as read
@@ -175,7 +175,7 @@ export const NotificationBell: React.FC = () => {
               setIsOpen(false);
               router.push("/notifications");
             }}
-            className="w-full border-t border-slate-100 px-4 py-3 text-center text-xs font-semibold text-indigo-600 hover:bg-slate-50"
+            className="w-full border-t border-slate-100 px-4 py-3 text-center text-xs font-semibold text-tide hover:bg-slate-50"
           >
             View all notifications
           </button>

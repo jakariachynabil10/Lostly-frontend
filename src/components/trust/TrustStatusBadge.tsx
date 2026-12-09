@@ -57,10 +57,10 @@ function OwnerStatus({ status, isLoading, isError, onRetry }: TrustStatusBadgePr
           Trust status is temporarily unavailable.
         </span>
         {onRetry && (
-          <button
+            <button
             type="button"
             onClick={onRetry}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            className="min-h-11 rounded-lg border border-hairline px-3 py-1.5 text-sm font-semibold text-harbor focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide"
           >
             Retry
           </button>

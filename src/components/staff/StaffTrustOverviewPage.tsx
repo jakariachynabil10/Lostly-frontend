@@ -7,6 +7,8 @@ import { getStaffTrustOverview, TrustOverview } from "../../lib/staff-api";
 import { DataTable, DataTableColumn } from "./DataTable";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
+import { FilterBar, PageHeader, StatCard } from "./StaffKit";
+import { CircleCheck, ShieldAlert, ShieldX } from "lucide-react";
 
 interface StaffTrustOverviewPageProps {
   adminOnly?: boolean;
@@ -21,6 +23,7 @@ export function StaffTrustOverviewPage({ adminOnly = false }: StaffTrustOverview
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -38,7 +41,7 @@ export function StaffTrustOverviewPage({ adminOnly = false }: StaffTrustOverview
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   const columns = useMemo<DataTableColumn<TrustOverview["users"][number]>[]>(
     () => [
@@ -71,26 +74,23 @@ export function StaffTrustOverviewPage({ adminOnly = false }: StaffTrustOverview
   };
 
   if (loading && !data) return <StaffSkeleton label="Loading trust overview" />;
-  if (error) return <StaffErrorState message={error} />;
+  if (error) return <StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
 
   return (
     <main>
-      <h2 className="text-2xl font-bold text-slate-900">Trust &amp; safety</h2>
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        {(["GOOD", "POTENTIAL_FRAUD", "FRAUD"] as const).map((status) => (
-          <article key={status} className="rounded-xl border border-slate-200 bg-white p-4">
-            <StatusBadge status={status} />
-            <p className="mt-3 text-2xl font-semibold tabular-nums">{data?.counts[status] ?? 0}</p>
-          </article>
-        ))}
+      <PageHeader title="Trust and safety" description="Review trust signals and flagged accounts." />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <StatCard label="Good standing" value={data?.counts.GOOD ?? 0} icon={CircleCheck} tone="green" />
+        <StatCard label="Potential fraud" value={data?.counts.POTENTIAL_FRAUD ?? 0} icon={ShieldAlert} tone="yellow" />
+        <StatCard label="Confirmed fraud" value={data?.counts.FRAUD ?? 0} icon={ShieldX} tone="orange" />
       </div>
-      <div className="my-5 flex flex-wrap gap-3">
+      <FilterBar>
         <label className="grid gap-1 text-xs font-medium text-slate-700">
           Search flagged users
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
           />
         </label>
         <label className="grid gap-1 text-xs font-medium text-slate-700">
@@ -98,7 +98,7 @@ export function StaffTrustOverviewPage({ adminOnly = false }: StaffTrustOverview
           <select
             value={searchParams.get("trustStatus") ?? ""}
             onChange={(event) => updateQuery("trustStatus", event.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
           >
             <option value="">All flagged</option>
             <option value="POTENTIAL_FRAUD">Potential fraud</option>
@@ -108,11 +108,11 @@ export function StaffTrustOverviewPage({ adminOnly = false }: StaffTrustOverview
         <button
           type="button"
           onClick={() => updateQuery("search", search.trim())}
-          className="self-end rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white"
+          className="min-h-11 self-end rounded-lg bg-[#315FC4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#244B9F]"
         >
           Search
         </button>
-      </div>
+      </FilterBar>
       {data && (
         <DataTable
           rows={data.users}

@@ -133,13 +133,13 @@ export function AdminCategoriesPage() {
   );
 
   if (loading && !data) return <StaffSkeleton label="Loading categories" />;
-  if (error && !data) return <StaffErrorState message={error} />;
+  if (error && !data) return <StaffErrorState message={error} onRetry={() => void load()} />;
 
   return (
     <main>
       <h2 className="text-2xl font-bold text-slate-900">Categories</h2>
       <p className="mt-1 text-sm text-slate-600">Deactivation preserves existing reports.</p>
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => void load()} /></div>}
       <form onSubmit={submitSearch} className="my-5 flex flex-wrap gap-3">
         <label className="grid gap-1 text-xs font-medium text-slate-700">
           Search categories

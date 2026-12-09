@@ -15,6 +15,7 @@ interface RequestClaimButtonProps {
   claim?: ClaimSummary | null;
   claimsReceivedCount?: number;
   role: "claimant" | "finder";
+  buttonLabel?: string;
 }
 
 export function RequestClaimButton({
@@ -23,6 +24,7 @@ export function RequestClaimButton({
   claim,
   claimsReceivedCount = 0,
   role,
+  buttonLabel,
 }: RequestClaimButtonProps) {
   const router = useRouter();
   const { trustStatus } = useAuth();
@@ -66,7 +68,7 @@ export function RequestClaimButton({
         className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <ShieldCheck className="h-3.5 w-3.5" />
-        Request Claim
+        {buttonLabel ?? "Request Claim"}
       </button>
       {isTrustRestricted && (
         <p id="claim-restriction-help" className="mt-2 text-xs text-slate-700">

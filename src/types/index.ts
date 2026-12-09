@@ -333,3 +333,10 @@ export interface StaffUserDetails {
     author: { id: string; name: string };
   }>;
 }
+
+export interface PublicStats {
+  totalReports: number;
+  activeReports: number;
+  recoveries: number;
+  categoriesCount: number;
+}

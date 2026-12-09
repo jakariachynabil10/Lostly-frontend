@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../context/AuthContext";
 import { api } from "../../lib/api";
+import { usePageTitle } from "../../lib/use-page-title";
 import { TrustStatusBadge } from "../../components/trust/TrustStatusBadge";
 import { useOwnerTrustStatus } from "../../lib/trust-api";
 import {
@@ -148,6 +149,7 @@ function generateSplinePath(
 }
 
 export default function DashboardPage() {
+  usePageTitle("Dashboard | Lostly");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, logout, loading: authLoading } = useAuth();
@@ -726,7 +728,7 @@ export default function DashboardPage() {
         </header>
 
         {/* Dashboard Body Content */}
-        <main className="flex-1 p-6 sm:p-8 max-w-[1500px] w-full mx-auto space-y-7">
+        <main className="mx-auto w-full max-w-6xl flex-1 space-y-7 px-4 py-6 sm:px-6 sm:py-8">
           {/* Guest Warning Banner if not logged in */}
           {!authLoading && !user && (
             <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200/70 flex items-center justify-between text-xs text-indigo-900">
@@ -831,7 +833,7 @@ export default function DashboardPage() {
           {/* ======================================================= */}
           <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-5">
             {/* Card 1: Active Reports */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+            <div className="bg-white border border-hairline rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <Activity className="w-5 h-5 text-[#6366f1]" />
                 <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -847,7 +849,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Card 2: Potential Matches */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+            <div className="bg-white border border-hairline rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <Search className="w-5 h-5 text-[#06b6d4]" />
                 <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -863,7 +865,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Card 3: Items Recovered */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+            <div className="bg-white border border-hairline rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <ThumbsUp className="w-5 h-5 text-[#10b981]" />
                 <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -879,7 +881,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Card 4: Pending Claims */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+            <div className="bg-white border border-hairline rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <Clock className="w-5 h-5 text-amber-500" />
                 <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -895,7 +897,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Card 5: Successful Recoveries */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+            <div className="bg-white border border-hairline rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                 <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -950,7 +952,7 @@ export default function DashboardPage() {
                 {activeViewTab === "matches" && (
                   <div className="space-y-3">
                     {filteredMatches.length === 0 ? (
-                      <div className="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
+                      <div className="bg-white border border-hairline rounded-xl p-6 text-center space-y-2">
                         <p className="text-xs text-slate-500">No active matches found.</p>
                         <Link
                           href="/report/lost"
@@ -966,7 +968,7 @@ export default function DashboardPage() {
                         return (
                           <div
                             key={item.id}
-                            className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-4.5 shadow-2xs hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                            className="bg-white border border-hairline rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                           >
                             {/* Item Left: Image & Metadata */}
                             <div className="flex items-center gap-3.5">
@@ -1061,7 +1063,7 @@ export default function DashboardPage() {
                 {activeViewTab === "reports" && (
                   <div className="space-y-3">
                     {filteredReports.length === 0 ? (
-                      <div className="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
+                      <div className="bg-white border border-hairline rounded-xl p-6 text-center space-y-2">
                         <p className="text-xs text-slate-500">You haven&apos;t submitted any reports yet.</p>
                         <div className="flex justify-center gap-2 pt-2">
                           <Link
@@ -1082,7 +1084,7 @@ export default function DashboardPage() {
                       filteredReports.map((report) => (
                         <div
                           key={report.id}
-                          className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-2xs hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="bg-white border border-hairline rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div className="flex items-center gap-3.5">
                             {report.imageUrl ? (
@@ -1171,7 +1173,7 @@ export default function DashboardPage() {
                   Matching Activity
                 </h2>
 
-                <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-6">
+                <div className="bg-white border border-hairline rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Card Header */}
                   <div className="flex items-center justify-between">
                     <div>

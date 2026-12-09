@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 const config: Config = {
   content: [
@@ -9,6 +10,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        harbor: "var(--color-harbor)",
+        tide: "var(--color-tide)",
+        tag: "var(--color-tag)",
+        mist: "var(--color-mist)",
+        surface: "var(--color-surface)",
+        hairline: "var(--color-hairline)",
+        secondary: "var(--color-slate)",
+        moss: "var(--color-moss)",
+        alert: "var(--color-alert)",
         brand: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -22,16 +32,12 @@ const config: Config = {
           900: "#312e81",
           950: "#1e1b4b",
         },
-        lost: {
-          light: "#fee2e2",
-          DEFAULT: "#ef4444",
-          dark: "#b91c1c",
-        },
-        found: {
-          light: "#dcfce7",
-          DEFAULT: "#10b981",
-          dark: "#047857",
-        },
+        lost: { light: "#fff1f2", DEFAULT: "#e11d48", dark: "#be123c" },
+        found: { light: "#ecfdf5", DEFAULT: "#059669", dark: "#047857" },
+      },
+      fontFamily: {
+        sans: ["var(--font-public-sans)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-schibsted)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         "2xs": "0 1px 2px 0 rgba(0, 0, 0, 0.02)",
@@ -54,7 +60,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [animate],
 };
 
 export default config;

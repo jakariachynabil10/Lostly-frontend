@@ -8,6 +8,7 @@ import { listStaffUsers } from "../../lib/staff-api";
 import { DataTable, DataTableColumn } from "./DataTable";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
+import { FilterBar, PageHeader } from "./StaffKit";
 
 interface StaffUsersPageProps {
   adminOnly?: boolean;
@@ -22,6 +23,7 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -39,7 +41,7 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   const updateQuery = (key: string, value: string) => {
     const params = new URLSearchParams(query);
@@ -70,7 +72,7 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
         ),
       },
       { key: "email", label: "Email", sortable: true, render: (row) => row.email },
-      { key: "role", label: "Role", render: (row) => row.role },
+      { key: "role", label: "Role", render: (row) => <StatusBadge status={row.role} /> },
       {
         key: "accountStatus",
         label: "Account",
@@ -87,34 +89,31 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
   );
 
   if (loading && !result) return <StaffSkeleton label="Loading users" />;
-  if (error) return <StaffErrorState message={error} />;
+  if (error) return <StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
 
   const sortBy = searchParams.get("sortBy") ?? "createdAt";
   const sortOrder = searchParams.get("sortOrder") === "asc" ? "asc" : "desc";
 
   return (
     <main>
-      <h2 className="text-2xl font-bold text-slate-900">Users</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        Staff-only user records and trust overview.
-      </p>
-      <form onSubmit={onSearch} className="my-5 flex flex-wrap gap-3">
+      <PageHeader title="Users" description="Staff-only user records and trust overview." />
+      <FilterBar onSubmit={onSearch}>
         <label className="sr-only" htmlFor="staff-user-search">Search name or email</label>
         <input
           id="staff-user-search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search name or email"
-          className="min-w-60 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 min-w-60 rounded-lg border border-[#C9D0DC] px-3 py-2 text-sm text-[#202224]"
         />
-        <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white">
+        <button className="min-h-11 rounded-lg bg-[#315FC4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#244B9F]">
           Search
         </button>
         <select
           aria-label="Filter by role"
           value={searchParams.get("role") ?? ""}
           onChange={(event) => updateQuery("role", event.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         >
           <option value="">All roles</option>
           {(["USER", "MODERATOR", "ADMIN"] satisfies UserRole[]).map((role) => (
@@ -125,7 +124,7 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
           aria-label="Filter by account status"
           value={searchParams.get("accountStatus") ?? ""}
           onChange={(event) => updateQuery("accountStatus", event.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         >
           <option value="">All account statuses</option>
           {(["ACTIVE", "SUSPENDED", "BANNED", "DEACTIVATED"] satisfies AccountStatus[]).map((status) => (
@@ -136,14 +135,14 @@ export function StaffUsersPage({ adminOnly = false }: StaffUsersPageProps) {
           aria-label="Filter by trust status"
           value={searchParams.get("trustStatus") ?? ""}
           onChange={(event) => updateQuery("trustStatus", event.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         >
           <option value="">All trust statuses</option>
           {(["GOOD", "POTENTIAL_FRAUD", "FRAUD"] satisfies TrustStatus[]).map((status) => (
             <option key={status} value={status}>{status.replaceAll("_", " ")}</option>
           ))}
         </select>
-      </form>
+      </FilterBar>
       {result && (
         <DataTable
           rows={result.users}

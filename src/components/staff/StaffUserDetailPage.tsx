@@ -19,6 +19,7 @@ import {
 import { ConfirmDialog } from "./ConfirmDialog";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
+import { PageHeader } from "./StaffKit";
 
 interface StaffUserDetailPageProps {
   userId: string;
@@ -102,7 +103,7 @@ export function StaffUserDetailPage({
   };
 
   if (loading && !detail) return <StaffSkeleton label="Loading user details" />;
-  if (error && !detail) return <StaffErrorState message={error} />;
+  if (error && !detail) return <StaffErrorState message={error} onRetry={() => { load(); }} />;
   if (!detail) return null;
 
   const target = detail.user;
@@ -127,20 +128,17 @@ export function StaffUserDetailPage({
 
   return (
     <main>
-      <Link href={adminOnly ? "/admin/users" : "/moderator/users"} className="text-sm text-indigo-700 hover:underline">
+      <Link href={adminOnly ? "/admin/users" : "/moderator/users"} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#315FC4] hover:underline">
         Back to users
       </Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">{target.name}</h2>
-          <p className="mt-1 text-sm text-slate-600">{target.email}</p>
+          <PageHeader title={target.name} description={target.email} />
         </div>
         <div className="flex flex-wrap gap-2">
           <StatusBadge status={target.accountStatus} />
           <StatusBadge status={target.trustStatus} />
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
-            {target.role}
-          </span>
+          <StatusBadge status={target.role} />
         </div>
       </div>
       <section className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -149,7 +147,7 @@ export function StaffUserDetailPage({
         <Metric label="Claims" value={target.claimCount} />
       </section>
       {canEdit && (
-        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <section className="staff-card mt-5 p-5">
           <h3 className="font-semibold text-slate-900">Admin actions</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {[...accountActions, ...roleActions, ...trustActions].map((item) => (
@@ -173,8 +171,8 @@ export function StaffUserDetailPage({
           View this user&apos;s suspicious activities
         </Link>
       )}
-      {error && <div className="mt-4"><StaffErrorState message={error} /></div>}
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+      {error && <div className="mt-4"><StaffErrorState message={error} onRetry={() => { load(); }} /></div>}
+      <section className="staff-card mt-6 p-5">
         <h3 className="font-semibold text-slate-900">Trust history</h3>
         {detail.trustHistory.items.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">No trust history.</p>
@@ -215,7 +213,7 @@ export function StaffUserDetailPage({
           </div>
         </div>
       </section>
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="staff-card mt-6 p-5">
         <h3 className="font-semibold text-slate-900">Active suspicious activities</h3>
         {detail.activeActivities.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">No active activities.</p>
@@ -234,7 +232,7 @@ export function StaffUserDetailPage({
           </ul>
         )}
       </section>
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="staff-card mt-6 p-5">
         <h3 className="font-semibold text-slate-900">Recent audit entries</h3>
         <ul className="mt-3 space-y-3">
           {detail.recentAuditEntries.map((entry) => (
@@ -251,7 +249,7 @@ export function StaffUserDetailPage({
           )}
         </ul>
       </section>
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="staff-card mt-6 p-5">
         <h3 className="font-semibold text-slate-900">Staff notes</h3>
         <label htmlFor="staff-note-body" className="mt-3 block text-sm font-medium text-slate-700">
           Add an internal note (minimum 10 characters)

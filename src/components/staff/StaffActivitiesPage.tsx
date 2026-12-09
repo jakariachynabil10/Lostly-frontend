@@ -7,6 +7,7 @@ import { ActivityList, listStaffActivities } from "../../lib/staff-api";
 import { DataTable, DataTableColumn } from "./DataTable";
 import { StaffErrorState, StaffSkeleton } from "./StaffStates";
 import { StatusBadge } from "./StatusBadge";
+import { FilterBar, PageHeader } from "./StaffKit";
 
 interface StaffActivitiesPageProps {
   adminOnly?: boolean;
@@ -20,6 +21,7 @@ export function StaffActivitiesPage({ adminOnly = false }: StaffActivitiesPagePr
   const [result, setResult] = useState<ActivityList | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -37,7 +39,7 @@ export function StaffActivitiesPage({ adminOnly = false }: StaffActivitiesPagePr
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, retry]);
 
   const setFilter = (key: string, value: string) => {
     const params = new URLSearchParams(query);
@@ -75,26 +77,25 @@ export function StaffActivitiesPage({ adminOnly = false }: StaffActivitiesPagePr
   );
 
   if (loading && !result) return <StaffSkeleton label="Loading suspicious activities" />;
-  if (error) return <StaffErrorState message={error} />;
+  if (error) return <StaffErrorState message={error} onRetry={() => setRetry((value) => value + 1)} />;
 
   return (
     <main>
-      <h2 className="text-2xl font-bold text-slate-900">Suspicious activities</h2>
-      <p className="mt-1 text-sm text-slate-600">Investigative signals for staff review.</p>
-      <form onSubmit={submitSearch} className="my-5 flex flex-wrap gap-3">
+      <PageHeader title="Suspicious activities" description="Investigative signals for staff review." />
+      <FilterBar onSubmit={submitSearch}>
         <label className="sr-only" htmlFor="activity-user-id">Filter by user ID</label>
         <input
           id="activity-user-id"
           name="userId"
           defaultValue={searchParams.get("userId") ?? ""}
           placeholder="User ID"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         />
         <select
           aria-label="Filter by activity status"
           value={searchParams.get("status") ?? ""}
           onChange={(event) => setFilter("status", event.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         >
           <option value="">All statuses</option>
           {["OPEN", "UNDER_REVIEW", "ESCALATED", "CLEARED", "CONFIRMED", "DISMISSED"].map((item) => (
@@ -105,7 +106,7 @@ export function StaffActivitiesPage({ adminOnly = false }: StaffActivitiesPagePr
           aria-label="Filter by risk"
           value={searchParams.get("risk") ?? ""}
           onChange={(event) => setFilter("risk", event.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="min-h-11 rounded-lg border border-[#C9D0DC] bg-white px-3 py-2 text-sm text-[#202224]"
         >
           <option value="">All risk levels</option>
           {["LOW", "MEDIUM", "HIGH"].map((item) => <option key={item}>{item}</option>)}
@@ -123,8 +124,8 @@ export function StaffActivitiesPage({ adminOnly = false }: StaffActivitiesPagePr
             "CLAIM_FLAGGED", "SCORE_THRESHOLD",
           ].map((item) => <option key={item} value={item}>{item.replaceAll("_", " ")}</option>)}
         </select>
-        <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white">Filter user</button>
-      </form>
+        <button className="min-h-11 rounded-lg bg-[#315FC4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#244B9F]">Filter user</button>
+      </FilterBar>
       {result && (
         <DataTable
           rows={result.items}

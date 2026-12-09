@@ -12,67 +12,65 @@ export const Footer: React.FC = () => {
     return null;
   }
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div className="md:col-span-1 space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center text-white shadow-md">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
                 <Compass className="w-4 h-4 text-white stroke-[2.2]" />
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Lost<span className="text-indigo-400">ly</span>
-              </span>
+              <span className="text-xl font-bold tracking-tight text-white">Lostly</span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="max-w-[42ch] text-sm leading-6 text-slate-300">
               Automated multi-factor similarity matching platform bridging the gap between lost belongings and honest finders.
             </p>
           </div>
 
           {/* Quick links */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3">
+            <h4 className="mb-3 text-sm font-semibold text-white">
               Explore
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-1 text-sm text-slate-300">
               <li>
-                <Link href="/lost-items" className="hover:text-white transition-colors">
+                <Link href="/lost-items" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   Lost Items Directory
                 </Link>
               </li>
               <li>
-                <Link href="/found-items" className="hover:text-white transition-colors">
+                <Link href="/found-items" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   Found Items Directory
                 </Link>
               </li>
               <li>
-                <Link href="/report/lost" className="hover:text-white transition-colors">
+                <Link href="/report/lost" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   File Lost Report
                 </Link>
               </li>
               <li>
-                <Link href="/report/found" className="hover:text-white transition-colors">
+                <Link href="/report/found" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   File Found Report
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   About Lostly
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className="hover:text-white transition-colors">
+                <Link href="/how-it-works" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   How it works
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-white transition-colors">
+                <Link href="/faq" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   Frequently asked questions
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="min-h-11 items-center py-2 hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>
@@ -81,10 +79,10 @@ export const Footer: React.FC = () => {
 
           {/* Matching Engine Specs */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3">
-              Matching Intelligence
+            <h4 className="mb-3 text-sm font-semibold text-white">
+              Matching intelligence
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-sm text-slate-300">
               <li className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Jaro-Winkler & Token Similarity
               </li>
@@ -102,14 +100,14 @@ export const Footer: React.FC = () => {
 
           {/* Platform Status */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-              Platform Status
+            <h4 className="text-sm font-semibold text-white">
+              Platform status
             </h4>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-[11px] text-emerald-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
               Matching Engine Active (Phase 1)
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs leading-5 text-slate-400">
               Protected by JWT session authentication and encrypted tokens.
             </p>
           </div>

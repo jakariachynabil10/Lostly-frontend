@@ -44,6 +44,7 @@ export function AdminSettingsPage() {
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -62,7 +63,7 @@ export function AdminSettingsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retry]);
 
   const save = async (reason: string) => {
     if (!settings || !draft) return;
@@ -111,7 +112,7 @@ export function AdminSettingsPage() {
 
   if (loading) return <StaffSkeleton label="Loading system settings" />;
   if (!settings || !draft) {
-    return <StaffErrorState message={error ?? "System settings could not be loaded."} />;
+    return <StaffErrorState message={error ?? "System settings could not be loaded."} onRetry={() => { setLoading(true); setRetry((value) => value + 1); }} />;
   }
 
   return (
