@@ -21,7 +21,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <Link
       href={`/${item.type === "LOST" ? "lost-items" : "found-items"}/${item.id}`}
-      className="group block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none"
+      className="home-glass-card group block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline-none"
     >
       {/* Media container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
